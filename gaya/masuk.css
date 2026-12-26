@@ -1,0 +1,136 @@
+.masuk {
+  & {
+    background: linear-gradient(#052a24 0%, #0a4538 26%, #1d7a5b 46%, #7fbf88 60%, #f4e48b 70%, #23755a 70%);
+    background-attachment: fixed;
+  }
+
+  /* Saat planet 3D tampil, garis cakrawala pengganti tidak diperlukan */
+  &:has(.planet-siap) {
+    background: linear-gradient(#052a24 0%, #0a4538 26%, #1d7a5b 46%, #7fbf88 60%, #f4e48b 72%) fixed;
+  }
+
+  & .atas,
+  & .bawah {
+    background: transparent;
+  }
+
+  & .logo-besar {
+    display: none;
+  }
+
+  & .bawah {
+    position: relative;
+    padding-bottom: 28px;
+    color: var(--putih);
+  }
+
+  /* Bawah planet meredup supaya footer terbaca */
+  &::after {
+    content: "";
+    position: fixed;
+    inset: 70% 0 0;
+    background: linear-gradient(transparent, rgb(7 51 43 / 0.92) 80%);
+    pointer-events: none;
+  }
+
+  & .atas,
+  & .bawah {
+    z-index: 1;
+  }
+
+  #planet {
+    position: fixed;
+    inset: 11vh 0 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  & main {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 1fr minmax(0, 430px);
+    align-items: center;
+    gap: clamp(24px, 6vw, 96px);
+    width: 100%;
+    max-width: calc(var(--lebar) + 2 * var(--tepi));
+    margin: 0 auto;
+    padding: 24px var(--tepi) 48px;
+  }
+
+  .sambutan {
+    align-self: start;
+    padding-top: 7vh;
+    color: var(--putih);
+  }
+
+  .sambutan p {
+    max-width: 30em;
+    margin-top: 14px;
+    font-size: 1.1rem;
+    font-weight: 500;
+  }
+
+  .kartu-masuk {
+    padding: clamp(24px, 4vw, 36px);
+    border-radius: 8px 44px;
+    background: var(--kabut);
+  }
+
+  .kartu-masuk h2 {
+    margin-bottom: 20px;
+  }
+
+  .peran {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+    margin-bottom: 20px;
+    padding: 4px;
+    border: 0;
+    border-radius: 99px;
+    background: var(--hijau-muda);
+  }
+
+  .peran input {
+    position: absolute;
+    opacity: 0;
+  }
+
+  .peran label {
+    padding: 9px;
+    border-radius: 99px;
+    font-weight: 700;
+    text-align: center;
+    cursor: pointer;
+  }
+
+  .peran input:checked + label {
+    background: var(--malam);
+    color: var(--putih);
+  }
+
+  .peran input:focus-visible + label {
+    outline: 3px solid var(--fajar);
+    outline-offset: 2px;
+  }
+
+  .kartu-masuk .tombol {
+    margin-top: 24px;
+  }
+
+  .kartu-masuk .tombol + .tombol {
+    margin-top: 10px;
+  }
+
+  @media (max-width: 820px) {
+    & main {
+      grid-template-columns: 1fr;
+      align-content: start;
+    }
+
+    .sambutan {
+      padding-top: 0;
+    }
+  }
+}

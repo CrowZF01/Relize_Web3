@@ -1,0 +1,145 @@
+.halaman-kartu {
+  & {
+    background: #03231d;
+    color: var(--putih);
+  }
+
+  .kartu-tata {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: clamp(32px, 6vw, 96px);
+    padding-top: 48px;
+  }
+
+  .panggung-kartu {
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    perspective: 1100px;
+    touch-action: pan-y;
+  }
+
+  .kartu {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: min(100%, 390px);
+    aspect-ratio: 3 / 4;
+    padding: 28px;
+    border-radius: 10px 48px;
+    overflow: hidden;
+    isolation: isolate;
+    transform: rotateX(var(--putar-x, 4deg)) rotateY(var(--putar-y, -10deg));
+    transition: transform 0.18s ease-out;
+    box-shadow: 0 40px 80px -24px rgb(0 0 0 / 0.7), 0 0 0 1px rgb(255 255 255 / 0.16);
+  }
+
+  .kartu > img {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .kartu::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(rgb(3 35 29 / 0.72), rgb(3 35 29 / 0.12) 28%, rgb(3 35 29 / 0.76) 58%, rgb(3 35 29 / 0.98));
+  }
+
+  /* Kilau yang bergeser mengikuti kursor, seperti permukaan hologram */
+  .kilau {
+    position: absolute;
+    inset: 0;
+    mix-blend-mode: color-dodge;
+    background:
+      radial-gradient(circle at var(--x, 75%) var(--y, 12%), rgb(255 236 150 / 0.55), transparent 42%),
+      repeating-linear-gradient(115deg, rgb(246 215 58 / 0.16) 0 8%, rgb(79 176 122 / 0.16) 10% 16%, rgb(127 214 208 / 0.16) 18% 24%, transparent 26% 32%);
+    background-position: 0 0, var(--x, 60%) 0;
+    background-size: 100% 100%, 220% 100%;
+    pointer-events: none;
+  }
+
+  .kartu[data-status="DITOLAK"] {
+    filter: grayscale(0.85);
+  }
+
+  .kartu[data-status="DITOLAK"] .kilau {
+    display: none;
+  }
+
+  .kartu-atas,
+  .kartu-baris {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .kartu-logo {
+    width: 112px;
+    height: auto;
+  }
+
+  .kartu-nominal {
+    margin-bottom: 14px;
+    font-family: var(--judul);
+    font-weight: 700;
+    font-size: clamp(1.5rem, 7vw, 2.15rem);
+    line-height: 1;
+    letter-spacing: -0.03em;
+    color: var(--fajar);
+  }
+
+  .kartu h2 {
+    font-size: 1.12rem;
+  }
+
+  .kartu-baris {
+    margin-top: 18px;
+    font-weight: 600;
+    font-size: 0.94rem;
+  }
+
+  .kartu-ket {
+    max-width: 34em;
+    margin: 18px 0;
+    font-size: 1.12rem;
+    color: #d8efe2;
+  }
+
+  & blockquote {
+    max-width: 34em;
+    margin-bottom: 28px;
+    padding: 16px 20px;
+    border-radius: 6px 22px;
+    background: var(--malam-terang);
+  }
+
+  .kartu-aksi {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  & .tombol-garis {
+    color: var(--putih);
+    box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / 0.5);
+  }
+
+  & .tombol-garis:hover {
+    background: var(--malam-terang);
+  }
+
+  @media (max-width: 860px) {
+    .kartu-tata {
+      grid-template-columns: 1fr;
+    }
+  }
+}

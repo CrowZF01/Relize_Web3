@@ -1,0 +1,33 @@
+# Paket dan hasil build
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+next-env.d.ts
+
+# Rahasia: kunci, password, dan wallet. Jangan pernah di-push.
+.env*
+!.env.example
+*.pem
+*.key
+*.keystore
+keystore/
+mnemonic*
+seed-phrase*
+
+# Catatan, belum dipublikasikan dulu
+*.md
+
+# Hasil compile smart contract
+artifacts/
+cache/
+typechain-types/
+
+# Alat dan sistem
+.vercel/
+.supabase/
+.vscode/
+.idea/
+*.log
+.DS_Store
+Thumbs.db

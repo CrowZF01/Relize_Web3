@@ -1,0 +1,205 @@
+/* Dipakai bersama oleh halaman kampanye dan panel pengelola */
+.rinci,
+.panel-pengelola {
+  .detail {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    gap: 32px clamp(28px, 4vw, 64px);
+    align-items: start;
+  }
+
+  .detail-judul {
+    margin-bottom: 28px;
+  }
+
+  .detail-judul p {
+    max-width: 62ch;
+    margin-top: 12px;
+    font-size: 1.12rem;
+    color: var(--tinta-pudar);
+  }
+
+  /* Foto sampul memenuhi layar, header mengambang di atasnya */
+  &.rinci .atas {
+    margin-bottom: -76px;
+  }
+
+  .sampul {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    min-height: min(76svh, 760px);
+    padding: 140px 0 56px;
+    background: var(--malam);
+    color: var(--putih);
+    overflow: hidden;
+    isolation: isolate;
+  }
+
+  .sampul img {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .sampul::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(rgb(3 32 27 / 0.35), transparent 30%, rgb(3 32 27 / 0.72) 68%, rgb(3 32 27 / 0.95));
+  }
+
+  .sampul-isi {
+    width: 100%;
+    max-width: calc(var(--lebar) + 2 * var(--tepi));
+    margin: 0 auto;
+    padding: 0 var(--tepi);
+  }
+
+  .sampul h1 {
+    max-width: 15em;
+    font-size: clamp(1.8rem, 4.6vw, 4rem);
+    font-weight: 700;
+    line-height: 1.08;
+  }
+
+  .sampul p {
+    max-width: 34em;
+    margin-top: 16px;
+    font-size: 1.15rem;
+  }
+
+  .sampul .kembali {
+    margin-bottom: 16px;
+    text-decoration-color: rgb(255 255 255 / 0.5);
+  }
+
+  .detail-bersampul .cerita {
+    margin-top: 8px;
+    font-size: 1.15rem;
+  }
+
+  /* Panel dana naik menindih foto sampul */
+  @media (min-width: 901px) {
+    .detail-bersampul .panel {
+      margin-top: -150px;
+      z-index: 2;
+    }
+
+    .sampul h1,
+    .sampul p {
+      max-width: min(60%, 15em);
+    }
+
+    .sampul p {
+      max-width: min(56%, 34em);
+    }
+  }
+
+  .poster {
+    display: block;
+    width: 100%;
+    max-height: 520px;
+    object-fit: cover;
+    border-radius: 8px 48px;
+    background: var(--hijau-muda);
+  }
+
+  .cerita {
+    max-width: 68ch;
+    margin-top: 28px;
+    font-size: 1.06rem;
+    line-height: 1.75;
+  }
+
+  .panel {
+    position: sticky;
+    top: 100px;
+    padding: 28px;
+    border-radius: 8px 36px;
+    background: var(--malam);
+    color: var(--putih);
+  }
+
+  .panel .persen {
+    font-family: var(--judul);
+    font-weight: 700;
+    font-size: clamp(2.6rem, 5vw, 3.8rem);
+    line-height: 1;
+    letter-spacing: -0.03em;
+  }
+
+  .panel .terkumpul {
+    margin: 10px 0 16px;
+  }
+
+  .panel .progres {
+    background: var(--malam-terang);
+  }
+
+  .fakta {
+    margin: 24px 0;
+  }
+
+  .fakta div {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 11px 0;
+    border-top: 1px solid rgb(255 255 255 / 0.18);
+  }
+
+  .fakta dt {
+    color: #bfe0cf;
+  }
+
+  .fakta dd {
+    font-weight: 600;
+    text-align: right;
+  }
+
+  .panel .catatan {
+    margin-top: 14px;
+    font-size: 0.88rem;
+    color: #bfe0cf;
+  }
+
+  .panel .info-status {
+    padding: 14px 18px;
+    border-radius: 12px;
+    background: var(--malam-terang);
+    font-weight: 600;
+  }
+
+  .detail-jejak {
+    margin-top: 64px;
+  }
+
+  .detail-jejak h2 {
+    margin-bottom: 20px;
+  }
+
+  .halaman-pesan {
+    padding-top: 96px;
+  }
+
+  .halaman-pesan p {
+    max-width: 56ch;
+    margin: 14px 0 28px;
+    font-size: 1.1rem;
+  }
+
+  @media (max-width: 900px) {
+    .detail {
+      grid-template-columns: 1fr;
+    }
+
+    .panel {
+      position: static;
+    }
+  }
+}
