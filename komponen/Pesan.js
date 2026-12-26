@@ -8,7 +8,7 @@ export default function Pesan({ judul, isi }) {
       <main className="isi halaman-pesan">
         <h1>{judul}</h1>
         <p>{isi}</p>
-        <Link href="/" className="tombol">Kembali ke beranda</Link>
+        <Link href="/" className="tombol">Back to the home page</Link>
       </main>
     </Bingkai>
   );

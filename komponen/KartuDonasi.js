@@ -28,7 +28,7 @@ export default function KartuDonasi({ kartu, children }) {
     try {
       const a = document.createElement('a');
       a.href = URL.createObjectURL(await gambarKartu(kartu));
-      a.download = `kartu-donasi-${kartu.nomor}.png`;
+      a.download = `relize-gift-${kartu.nomor}.png`;
       a.click();
       setTimeout(() => URL.revokeObjectURL(a.href), 1000);
     } catch (error) {
@@ -57,10 +57,10 @@ export default function KartuDonasi({ kartu, children }) {
       <div>
         {children}
         <div className="kartu-aksi">
-          <button type="button" className="tombol" onClick={unduh}>Unduh kartu</button>
-          <Link className="tombol tombol-garis" href={`/kampanye/${kartu.kampanye}`}>Lihat kampanye</Link>
+          <button type="button" className="tombol" onClick={unduh}>Download card</button>
+          <Link className="tombol tombol-garis" href={`/kampanye/${kartu.kampanye}`}>View project</Link>
         </div>
-        {gagal && <p role="alert">Kartu belum bisa diunduh. Coba muat ulang halaman ini.</p>}
+        {gagal && <p role="alert">The card could not be downloaded. Reload the page and try again.</p>}
       </div>
     </>
   );

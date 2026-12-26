@@ -1,205 +1,413 @@
-/* Dipakai bersama oleh halaman kampanye dan panel pengelola */
-.rinci,
-.panel-pengelola {
-  .detail {
+/* Isi halaman kampanye (komponen/RincianKampanye.js), aturan uangnya, dan panel dana */
+.rincian {
+  .tombol-kembali {
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 20px 0 14px;
+    font-size: 0.94rem;
+  }
+
+  .di {
+    margin-top: 22px;
+  }
+
+  h1 {
+    max-width: 18em;
+    margin-top: 8px;
+    font-size: clamp(1.75rem, 4vw, 3.5rem);
+    line-height: 1.08;
+  }
+
+  .dua {
     display: grid;
-    grid-template-columns: 1.6fr 1fr;
-    gap: 32px clamp(28px, 4vw, 64px);
+    grid-template-columns: minmax(0, 1fr) 370px;
+    grid-template-areas: "foto panel" "isi panel";
+    gap: 36px 44px;
     align-items: start;
-  }
-
-  .detail-judul {
-    margin-bottom: 28px;
-  }
-
-  .detail-judul p {
-    max-width: 62ch;
-    margin-top: 12px;
-    font-size: 1.12rem;
-    color: var(--tinta-pudar);
-  }
-
-  /* Foto sampul memenuhi layar, header mengambang di atasnya */
-  &.rinci .atas {
-    margin-bottom: -76px;
+    margin-top: 28px;
   }
 
   .sampul {
-    position: relative;
-    display: flex;
-    align-items: flex-end;
-    min-height: min(76svh, 760px);
-    padding: 140px 0 56px;
-    background: var(--malam);
-    color: var(--putih);
-    overflow: hidden;
-    isolation: isolate;
+    grid-area: foto;
+    aspect-ratio: 3 / 2;
   }
 
-  .sampul img {
-    position: absolute;
-    inset: 0;
-    z-index: -2;
+  .sampul-foto {
+    width: 100%;
+    height: 100%;
+    border-radius: 20px;
+    overflow: hidden;
+    background: var(--bidang);
+    box-shadow: 0 0 0 1.5px var(--j), 0 0 70px -18px var(--j);
+    transform-origin: 0 0;
+  }
+
+  .sampul-foto img {
+    display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
   }
 
-  .sampul::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: linear-gradient(rgb(3 32 27 / 0.35), transparent 30%, rgb(3 32 27 / 0.72) 68%, rgb(3 32 27 / 0.95));
+  .panel {
+    grid-area: panel;
+    top: 96px;
   }
 
-  .sampul-isi {
-    width: 100%;
-    max-width: calc(var(--lebar) + 2 * var(--tepi));
-    margin: 0 auto;
-    padding: 0 var(--tepi);
+  .rincian-isi {
+    grid-area: isi;
   }
 
-  .sampul h1 {
-    max-width: 15em;
-    font-size: clamp(1.8rem, 4.6vw, 4rem);
-    font-weight: 700;
-    line-height: 1.08;
-  }
-
-  .sampul p {
-    max-width: 34em;
-    margin-top: 16px;
-    font-size: 1.15rem;
-  }
-
-  .sampul .kembali {
-    margin-bottom: 16px;
-    text-decoration-color: rgb(255 255 255 / 0.5);
-  }
-
-  .detail-bersampul .cerita {
-    margin-top: 8px;
-    font-size: 1.15rem;
-  }
-
-  /* Panel dana naik menindih foto sampul */
-  @media (min-width: 901px) {
-    .detail-bersampul .panel {
-      margin-top: -150px;
-      z-index: 2;
-    }
-
-    .sampul h1,
-    .sampul p {
-      max-width: min(60%, 15em);
-    }
-
-    .sampul p {
-      max-width: min(56%, 34em);
-    }
-  }
-
-  .poster {
-    display: block;
-    width: 100%;
-    max-height: 520px;
-    object-fit: cover;
-    border-radius: 8px 48px;
-    background: var(--hijau-muda);
+  .ringkas {
+    max-width: 30em;
+    font-family: var(--judul);
+    font-size: 1.3rem;
+    line-height: 1.45;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
   }
 
   .cerita {
-    max-width: 68ch;
-    margin-top: 28px;
-    font-size: 1.06rem;
-    line-height: 1.75;
+    min-height: 6em;
+    margin-top: 18px;
   }
 
-  .panel {
-    position: sticky;
-    top: 100px;
-    padding: 28px;
-    border-radius: 8px 36px;
-    background: var(--malam);
-    color: var(--putih);
-  }
-
-  .panel .persen {
-    font-family: var(--judul);
-    font-weight: 700;
-    font-size: clamp(2.6rem, 5vw, 3.8rem);
-    line-height: 1;
-    letter-spacing: -0.03em;
-  }
-
-  .panel .terkumpul {
-    margin: 10px 0 16px;
-  }
-
-  .panel .progres {
-    background: var(--malam-terang);
-  }
-
-  .fakta {
-    margin: 24px 0;
-  }
-
-  .fakta div {
-    display: flex;
-    justify-content: space-between;
-    gap: 16px;
-    padding: 11px 0;
-    border-top: 1px solid rgb(255 255 255 / 0.18);
-  }
-
-  .fakta dt {
-    color: #bfe0cf;
-  }
-
-  .fakta dd {
-    font-weight: 600;
-    text-align: right;
-  }
-
-  .panel .catatan {
-    margin-top: 14px;
-    font-size: 0.88rem;
-    color: #bfe0cf;
-  }
-
-  .panel .info-status {
-    padding: 14px 18px;
-    border-radius: 12px;
-    background: var(--malam-terang);
-    font-weight: 600;
-  }
-
-  .detail-jejak {
-    margin-top: 64px;
-  }
-
-  .detail-jejak h2 {
-    margin-bottom: 20px;
-  }
-
-  .halaman-pesan {
-    padding-top: 96px;
-  }
-
-  .halaman-pesan p {
-    max-width: 56ch;
-    margin: 14px 0 28px;
+  .cerita p {
+    max-width: 64ch;
     font-size: 1.1rem;
+    line-height: 1.7;
+    color: #dde5fb;
+    white-space: pre-line;
+    animation: datang 0.4s ease-out;
+  }
+
+  h2 {
+    margin: 52px 0 20px;
+    font-size: 1.6rem;
+  }
+
+  .hadiah {
+    list-style: none;
+    animation: datang 0.4s ease-out;
+  }
+
+  .hadiah li {
+    display: grid;
+    grid-template-columns: 1fr auto 7.5em;
+    gap: 16px;
+    padding: 14px 2px;
+    border-bottom: 1px solid var(--garis);
+  }
+
+  .hadiah li span:last-child:not(:first-child) {
+    text-align: right;
+    color: var(--pudar);
+  }
+
+  .hadiah .hadiah-kosong {
+    display: block;
+    border: 0;
+    color: var(--pudar);
   }
 
   @media (max-width: 900px) {
-    .detail {
-      grid-template-columns: 1fr;
+    .di {
+      margin-top: 16px;
     }
 
-    .panel {
-      position: static;
+    .dua {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas: "foto" "panel" "isi";
+      gap: 20px;
+      margin-top: 18px;
     }
+
+    .rincian-isi {
+      margin-top: 12px;
+    }
+
+    .ringkas {
+      font-size: 1.1rem;
+    }
+
+    .cerita p {
+      font-size: 1.03rem;
+    }
+
+    h2 {
+      margin: 38px 0 16px;
+      font-size: 1.3rem;
+    }
+
+    .hadiah li {
+      grid-template-columns: 1fr auto 6.4em;
+      gap: 10px;
+    }
+  }
+}
+
+@keyframes datang {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Di halaman tersendiri, cahaya bingkainya menyala setelah fotonya tiba */
+.isi > .rincian .sampul-foto {
+  animation: menyala 0.6s ease-out 0.5s backwards;
+}
+
+@keyframes menyala {
+  from {
+    box-shadow: 0 0 0 0 transparent, 0 0 0 0 transparent;
+  }
+}
+
+/* ─── PANEL DANA ─── */
+.panel {
+  position: sticky;
+  top: 96px;
+  padding: 26px;
+  border-radius: 22px;
+  background: rgb(14 22 54 / 0.86);
+  box-shadow: 0 0 0 1px var(--garis);
+}
+
+.panel .persen {
+  font-family: var(--judul);
+  font-weight: 500;
+  font-size: 2.75rem;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.panel .terkumpul {
+  margin: 10px 0 16px;
+  color: var(--pudar);
+}
+
+.panel .terkumpul strong {
+  font-size: 1.12rem;
+  color: #fff;
+}
+
+.fakta {
+  margin: 18px 0 20px;
+}
+
+.fakta div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 0;
+}
+
+.fakta div + div {
+  border-top: 1px solid var(--garis);
+}
+
+.fakta dt {
+  color: var(--pudar);
+}
+
+.fakta dd {
+  font-weight: 600;
+  text-align: right;
+}
+
+.panel .info-status {
+  padding: 14px 18px;
+  border-radius: 12px;
+  background: var(--lapis);
+  font-weight: 600;
+}
+
+@media (max-width: 900px) {
+  .panel {
+    position: static;
+    padding: 20px;
+  }
+}
+
+/* ─── MEMBERI (contoh) ─── */
+.beri {
+  .pilihan {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+
+  .pilihan button {
+    min-height: 46px;
+    border: 0;
+    border-radius: 12px;
+    background: transparent;
+    box-shadow: inset 0 0 0 1px var(--garis);
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s, box-shadow 0.2s;
+  }
+
+  .pilihan button:hover {
+    background: rgb(190 208 255 / 0.08);
+  }
+
+  .pilihan button[aria-pressed="true"] {
+    background: rgb(190 208 255 / 0.14);
+    box-shadow: inset 0 0 0 2px var(--j);
+  }
+
+  .isian {
+    display: flex;
+    align-items: center;
+    margin: 8px 0 12px;
+    padding-right: 16px;
+    border-radius: 12px;
+    box-shadow: inset 0 0 0 1px var(--garis);
+    color: var(--pudar);
+    font-weight: 600;
+  }
+
+  .isian:focus-within {
+    box-shadow: inset 0 0 0 2px var(--fajar);
+  }
+
+  .isian input {
+    flex: 1;
+    min-width: 0;
+    height: 50px;
+    padding: 0 16px;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: #fff;
+  }
+
+  .tombol {
+    min-height: 54px;
+    font-size: 1.05rem;
+  }
+
+  .beri-hasil {
+    margin-top: 12px;
+    font-weight: 600;
+  }
+
+  .beri-hasil:empty {
+    display: none;
+  }
+
+  small {
+    display: block;
+    margin-top: 14px;
+    font-size: 0.88rem;
+    line-height: 1.5;
+    color: var(--pudar);
+  }
+}
+
+/* ─── JALAN UANGNYA ─── */
+.jalan {
+  display: grid;
+  gap: 0 18px;
+  list-style: none;
+}
+
+.jalan > * {
+  position: relative;
+  padding: 18px 20px 20px;
+  border-radius: 18px;
+  background: rgb(14 22 54 / 0.7);
+  box-shadow: inset 0 0 0 1px var(--garis);
+}
+
+.jalan h3 {
+  font-family: var(--teks);
+  font-weight: 600;
+  font-size: 1.06rem;
+  letter-spacing: 0;
+}
+
+.jalan p {
+  margin-top: 6px;
+  font-size: 0.97rem;
+  line-height: 1.5;
+  color: var(--pudar);
+}
+
+.jalan .menyala {
+  box-shadow: inset 0 0 0 1.5px var(--j), 0 0 46px -16px var(--j);
+}
+
+/* Satu tempat, lalu bercabang dua */
+.bercabang {
+  grid-template-columns: 1fr 1fr;
+}
+
+.bercabang .kini {
+  grid-column: 1 / -1;
+  margin-bottom: 54px;
+}
+
+.bercabang .kini::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  width: 2px;
+  height: 27px;
+  margin-left: -1px;
+  background: var(--garis);
+}
+
+.bercabang .kini::after {
+  content: "";
+  position: absolute;
+  left: 25%;
+  right: 25%;
+  top: calc(100% + 26px);
+  height: 28px;
+  border: 2px solid var(--garis);
+  border-bottom: 0;
+  border-radius: 14px 14px 0 0;
+}
+
+.lampu {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 9px;
+  border-radius: 50%;
+  background: var(--j);
+  animation: lampu 2s infinite;
+}
+
+.langkah {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+@keyframes lampu {
+  from {
+    box-shadow: 0 0 0 0 var(--j);
+  }
+
+  70%,
+  to {
+    box-shadow: 0 0 0 10px transparent;
+  }
+}
+
+@media (max-width: 700px) {
+  .jalan {
+    gap: 0 10px;
+  }
+
+  .jalan > * {
+    padding: 15px 15px 17px;
+  }
+
+  .langkah {
+    grid-template-columns: 1fr;
+    gap: 10px;
   }
 }

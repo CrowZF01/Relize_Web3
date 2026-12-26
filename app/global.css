@@ -15,18 +15,21 @@
 }
 
 :root {
-  --malam: #07332b;
-  --malam-terang: #0f4a3d;
-  --hijau: #1b7350;
-  --hijau-muda: #d3ebdc;
-  --kabut: #eff6f0;
-  --putih: #ffffff;
-  --fajar: #f6d73a;
-  --tinta: #0c2a23;
-  --tinta-pudar: #4a655c;
-  --garis: #c7dace;
-  --koral: #b83a26;
-  --koral-muda: #fde4dd;
+  color-scheme: dark;
+  --langit: #050a1e;
+  --langit-dalam: #02040c;
+  --bidang: #0d1533;
+  --bidang-terang: #18234d;
+  --terang: #f3f6ff;
+  --pudar: #b9c4e4;
+  --tinta: #0a1024;
+  --garis: rgb(190 208 255 / 0.2);
+  --lapis: rgb(190 208 255 / 0.12);
+  --kaca: rgb(9 14 34 / 0.78);
+  --fajar: #ffd43b;
+  --koral: #ff9d8a;
+  --koral-muda: rgb(255 110 90 / 0.16);
+  --j: #79b1ff; /* warna kategori, ditimpa oleh tiap kampanye */
 
   --judul: "Unbounded", "Trebuchet MS", sans-serif;
   --teks: "Plus Jakarta Sans", "Segoe UI", sans-serif;
@@ -44,7 +47,9 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 104px;
+  scroll-padding-top: 72px;
+  background: var(--langit);
+  scrollbar-color: #3a4a80 var(--langit);
 }
 
 /* Setiap halaman dibungkus .bingkai: header, isi, lalu footer yang selalu di bawah */
@@ -55,8 +60,8 @@ html {
 }
 
 body {
-  background: var(--kabut);
-  color: var(--tinta);
+  background: var(--langit);
+  color: var(--terang);
   font-family: var(--teks);
   font-size: 1rem;
   line-height: 1.6;
@@ -77,9 +82,9 @@ h1,
 h2,
 h3 {
   font-family: var(--judul);
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1.2;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.03em;
   text-wrap: balance;
   overflow-wrap: anywhere;
 }
@@ -114,32 +119,26 @@ textarea {
 
 :focus-visible {
   outline: 3px solid var(--fajar);
-  outline-offset: 2px;
-  box-shadow: 0 0 0 2px var(--malam);
+  outline-offset: 3px;
 }
 
 /* ─── HEADER ─── */
 .atas {
   position: sticky;
-  top: 12px;
+  top: 0;
   z-index: 50;
   display: flex;
   align-items: center;
   gap: 16px;
-  width: calc(100% - 24px);
-  max-width: calc(var(--lebar) + 48px);
-  height: 64px;
-  margin: 12px auto 0;
-  padding: 0 12px 0 24px;
-  border-radius: 99px;
-  background: rgb(7 51 43 / 0.94);
-  color: var(--putih);
-  transition: background-color 0.3s;
+  height: 72px;
+  padding: 0 var(--tepi);
+  background: rgb(5 10 30 / 0.92);
+  transition: background-color 0.35s, opacity 0.9s, translate 0.9s cubic-bezier(0.16, 0.9, 0.25, 1);
 }
 
 .logo {
   flex-shrink: 0;
-  width: 124px;
+  width: 112px;
   border-radius: 4px;
 }
 
@@ -150,9 +149,18 @@ textarea {
   height: auto;
 }
 
+.uji {
+  padding: 1px 11px;
+  border-radius: 99px;
+  box-shadow: inset 0 0 0 1px var(--garis);
+  font-weight: 600;
+  font-size: 0.84rem;
+  color: var(--pudar);
+}
+
 .datang {
   padding-left: 16px;
-  border-left: 1px solid rgb(255 255 255 / 0.3);
+  border-left: 1px solid var(--garis);
   font-weight: 600;
   font-size: 0.92rem;
   white-space: nowrap;
@@ -177,20 +185,25 @@ textarea {
   font-weight: 600;
   font-size: 0.95rem;
   text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.2s, color 0.2s;
 }
 
 .atas nav a:hover,
 .atas nav button:hover {
-  background: rgb(255 255 255 / 0.14);
+  background: var(--lapis);
 }
 
 .atas nav .nav-utama {
-  background: var(--fajar);
+  margin-left: 8px;
+  padding: 10px 22px;
+  background: #fff;
   color: var(--tinta);
+  font-weight: 700;
 }
 
 .atas nav .nav-utama:hover {
-  background: var(--putih);
+  background: #dfe8ff;
 }
 
 /* ─── TOMBOL ─── */
@@ -208,33 +221,25 @@ textarea {
   text-align: center;
   text-decoration: none;
   cursor: pointer;
-  transition: background-color 0.15s;
+  transition: background-color 0.2s;
 }
 
 .tombol:hover {
-  background: #ffe875;
+  background: #ffe27a;
 }
 
 .tombol:active {
   transform: translateY(1px);
 }
 
-.tombol-gelap {
-  background: var(--malam);
-  color: var(--putih);
-}
-
-.tombol-gelap:hover {
-  background: var(--hijau);
-}
-
 .tombol-garis {
-  background: transparent;
-  box-shadow: inset 0 0 0 1.5px var(--tinta-pudar);
+  background: var(--kaca);
+  color: var(--terang);
+  box-shadow: inset 0 0 0 1px rgb(190 208 255 / 0.32);
 }
 
 .tombol-garis:hover {
-  background: var(--hijau-muda);
+  background: rgb(40 58 120 / 0.8);
 }
 
 .tombol-bahaya {
@@ -244,7 +249,7 @@ textarea {
 
 .tombol-bahaya:hover {
   background: var(--koral);
-  color: var(--putih);
+  color: var(--tinta);
 }
 
 .tombol-penuh {
@@ -279,16 +284,16 @@ textarea {
 .kolom small {
   display: block;
   margin-top: 6px;
-  color: var(--tinta-pudar);
+  color: var(--pudar);
 }
 
 .masukan {
   width: 100%;
   min-height: 48px;
   padding: 11px 14px;
-  border: 1.5px solid #8fab9e;
-  border-radius: 10px;
-  background: var(--putih);
+  border: 1px solid rgb(190 208 255 / 0.32);
+  border-radius: 12px;
+  background: var(--bidang);
 }
 
 textarea.masukan {
@@ -297,13 +302,13 @@ textarea.masukan {
 }
 
 .masukan::placeholder {
-  color: #6a8378;
+  color: #93a0c8;
 }
 
 .masukan:disabled {
   border-color: var(--garis);
-  background: var(--kabut);
-  color: var(--tinta-pudar);
+  background: transparent;
+  color: var(--pudar);
 }
 
 input[type="file"].masukan {
@@ -315,8 +320,8 @@ input[type="file"]::file-selector-button {
   padding: 5px 14px;
   border: 0;
   border-radius: 99px;
-  background: var(--hijau-muda);
-  color: var(--tinta);
+  background: var(--bidang-terang);
+  color: var(--terang);
   font-family: inherit;
   font-weight: 700;
   cursor: pointer;
@@ -324,7 +329,7 @@ input[type="file"]::file-selector-button {
 
 /* ─── PROGRES DANA ─── */
 .progres {
-  height: 10px;
+  height: 6px;
   border-radius: 99px;
   background: var(--garis);
   overflow: hidden;
@@ -334,7 +339,7 @@ input[type="file"]::file-selector-button {
   display: block;
   height: 100%;
   border-radius: inherit;
-  background: linear-gradient(90deg, var(--hijau), #4fae70 55%, var(--fajar));
+  background: var(--j);
 }
 
 /* ─── PESAN ─── */
@@ -346,13 +351,13 @@ input[type="file"]::file-selector-button {
 }
 
 .pesan-success {
-  background: var(--hijau-muda);
-  color: #0d4a32;
+  background: rgb(88 224 160 / 0.16);
+  color: #a5f3cd;
 }
 
 .pesan-error {
   background: var(--koral-muda);
-  color: #8c2614;
+  color: #ffc3b7;
 }
 
 /* ─── STATUS DONASI ─── */
@@ -365,24 +370,24 @@ input[type="file"]::file-selector-button {
 }
 
 .status-berhasil {
-  background: var(--hijau-muda);
-  color: #0d4a32;
+  background: rgb(88 224 160 / 0.16);
+  color: #a5f3cd;
 }
 
 .status-pending {
-  background: #fdf3bf;
-  color: #5e4c00;
+  background: rgb(255 212 59 / 0.16);
+  color: #ffe58a;
 }
 
 .status-ditolak {
   background: var(--koral-muda);
-  color: #8c2614;
+  color: #ffc3b7;
 }
 
 /* ─── JEJAK DONASI: rangkaian blok yang saling terhubung ─── */
 .jejak {
-  --blok: var(--malam-terang);
-  --sambungan: var(--fajar);
+  --blok: var(--bidang);
+  --sambungan: #3d4f8c;
   display: flex;
   gap: 32px;
   padding: 4px 0 12px;
@@ -397,9 +402,8 @@ input[type="file"]::file-selector-button {
   flex-direction: column;
   gap: 6px;
   padding: 22px;
-  border-radius: 6px 22px;
+  border-radius: 18px;
   background: var(--blok);
-  color: var(--putih);
 }
 
 .jejak li + li::before {
@@ -435,7 +439,7 @@ input[type="file"]::file-selector-button {
   margin-top: auto;
   padding-top: 8px;
   font-size: 0.9rem;
-  color: #bfe0cf;
+  color: var(--pudar);
 }
 
 /* ─── FOOTER ─── */
@@ -445,9 +449,13 @@ input[type="file"]::file-selector-button {
   justify-content: space-between;
   gap: 8px 32px;
   padding: 48px var(--tepi) 0;
-  background: #03231d;
-  color: #cfe6d9;
+  background: var(--langit-dalam);
+  color: var(--pudar);
   overflow: hidden;
+}
+
+.bawah p {
+  font-size: 0.93rem;
 }
 
 /* Logo raksasa yang terbit dari tepi bawah halaman */
@@ -460,18 +468,61 @@ input[type="file"]::file-selector-button {
   opacity: 0.16;
 }
 
-@media (max-width: 640px) {
+/* Judul lokasi dengan titik warna kategori, dan garis kemajuan dana */
+.di {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--pudar);
+}
+
+.di::before {
+  content: "";
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--j);
+  box-shadow: 0 0 12px var(--j);
+}
+
+.batang {
+  height: 5px;
+  border-radius: 9px;
+  background: rgb(190 208 255 / 0.18);
+}
+
+.batang i {
+  display: block;
+  height: 100%;
+  border-radius: 9px;
+  background: var(--j);
+  box-shadow: 0 0 14px var(--j);
+  transition: width 0.7s cubic-bezier(0.3, 0.7, 0.2, 1), background-color 0.4s, box-shadow 0.4s;
+}
+
+.ikon {
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@media (max-width: 820px) {
   .atas {
-    gap: 8px;
-    height: 56px;
-    padding: 0 6px 0 18px;
+    gap: 10px;
+    height: 62px;
   }
 
   .logo {
-    width: 104px;
+    width: 96px;
   }
 
-  .datang {
+  .datang,
+  .atas nav .lebar {
     display: none;
   }
 
@@ -480,12 +531,53 @@ input[type="file"]::file-selector-button {
     padding: 8px 10px;
     font-size: 0.88rem;
   }
+
+  .atas nav .nav-utama {
+    padding: 9px 18px;
+  }
 }
 
-/* Foto kampanye bergerak halus dari kartu ke halaman detail */
+/* ─── PINDAH HALAMAN ─── */
+/* Isi lama hilang dulu, baru isi yang baru datang. Header tidak ikut bergerak. */
+::view-transition-old(.halaman) {
+  animation: memudar 0.18s ease-in both reverse;
+}
+
+::view-transition-new(.halaman) {
+  animation: memudar 0.36s ease-out 0.16s both, naik 0.6s cubic-bezier(0.16, 0.9, 0.25, 1) 0.16s both;
+}
+
+::view-transition-group(.kepala) {
+  z-index: 5;
+  animation-duration: 0.3s;
+}
+
+/* Foto kampanye bergerak halus dari kartu ke halaman kampanye */
 ::view-transition-group(.foto) {
-  animation-duration: 0.45s;
-  animation-timing-function: cubic-bezier(0.3, 0, 0.1, 1);
+  z-index: 4;
+  animation-duration: 0.62s;
+  animation-timing-function: cubic-bezier(0.4, 0, 0.12, 1);
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+::view-transition-old(.foto),
+::view-transition-new(.foto) {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@keyframes memudar {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes naik {
+  from {
+    transform: translateY(18px);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

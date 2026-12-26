@@ -1,0 +1,6 @@
+Earth imagery used on the globe
+
+day.webp, relief.webp   NASA Blue Marble and topography (public domain), from the three-globe package (MIT)
+night.webp, cloud.webp  Solar System Scope, CC BY 4.0, https://www.solarsystemscope.com/textures/
+                        resized and converted, taken from the three.js examples
+hand.json               Original shape made for Relize

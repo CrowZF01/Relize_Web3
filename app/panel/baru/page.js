@@ -1,13 +1,15 @@
 import Link from 'next/link';
 import FormKampanye from '@/komponen/FormKampanye';
 import { wajibPeran } from '@/lib/data';
+import { MODE_CONTOH } from '@/lib/konfigurasi';
 
 export default async function KampanyeBaru() {
-  const akun = await wajibPeran('pengelola', '/panel/baru');
+  // Di mode contoh formulirnya bisa dilihat dan dicoba, tetapi tidak bisa disimpan
+  const akun = MODE_CONTOH ? { nama: 'You' } : await wajibPeran('pengelola', '/panel/baru');
   return (
     <>
-      <Link href="/panel" className="kembali">Kembali ke panel</Link>
-      <h1 className="detail-judul">Buat kampanye baru</h1>
+      {!MODE_CONTOH && <Link href="/panel" className="kembali">Back to the panel</Link>}
+      <h1 className="detail-judul">Start a project</h1>
       <FormKampanye penyelenggara={akun.nama} />
     </>
   );

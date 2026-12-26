@@ -16,7 +16,7 @@ export default function FormAkun({ jenis, lanjut }) {
       <input type="hidden" name="lanjut" value={lanjut} />
       {mendaftar && (
         <div className="kolom">
-          <label htmlFor="nama">Nama lengkap</label>
+          <label htmlFor="nama">Full name</label>
           <input className="masukan" type="text" name="nama" id="nama" maxLength={100} defaultValue={hasil.nama} required autoComplete="name" />
         </div>
       )}
@@ -27,11 +27,11 @@ export default function FormAkun({ jenis, lanjut }) {
       <div className="kolom">
         <label htmlFor="password">Password</label>
         <input className="masukan" type="password" name="password" id="password" minLength={mendaftar ? 8 : undefined} required autoComplete={mendaftar ? 'new-password' : 'current-password'} />
-        {mendaftar && <small>Minimal 8 karakter</small>}
+        {mendaftar && <small>At least 8 characters</small>}
       </div>
-      <button type="submit" className="tombol tombol-penuh" disabled={menunggu}>{mendaftar ? 'Buat akun' : 'Masuk'}</button>
+      <button type="submit" className="tombol tombol-penuh" disabled={menunggu}>{mendaftar ? 'Create account' : 'Sign in'}</button>
       <Link href={`${mendaftar ? '/masuk' : '/daftar'}${ekor}`} className="tombol tombol-garis tombol-penuh">
-        {mendaftar ? 'Sudah punya akun? Masuk' : 'Belum punya akun? Daftar'}
+        {mendaftar ? 'Have an account? Sign in' : 'New here? Create an account'}
       </Link>
     </form>
   );

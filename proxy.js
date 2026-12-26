@@ -24,5 +24,5 @@ export async function proxy(request) {
 
 export const config = {
   // File statis tidak perlu dicek
-  matcher: ['/((?!_next/static|_next/image|contoh/|logo/|.*\\.(?:svg|png|jpg|json|ico|woff2)$).*)'],
+  matcher: ['/((?!_next/static|_next/image|bumi/|contoh/|logo/|.*\\.(?:svg|png|jpg|json|ico|woff2)$).*)'],
 };

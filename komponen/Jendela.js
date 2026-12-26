@@ -20,7 +20,7 @@ export default function Jendela({ kelas, judul, saatDitutup, children }) {
     <dialog className={kelas} ref={dialog} aria-label={judul} onClose={saatDitutup} onClick={klik}>
       <div className={`${kelas}-atas`}>
         <h2>{judul}</h2>
-        <button type="button" className="tombol tombol-garis" onClick={() => dialog.current.close()}>Tutup</button>
+        <button type="button" className="tombol tombol-garis" onClick={() => dialog.current.close()}>Close</button>
       </div>
       {children}
     </dialog>

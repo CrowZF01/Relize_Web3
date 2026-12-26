@@ -1,4 +1,59 @@
 .panel-pengelola {
+  .detail {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    gap: 32px clamp(28px, 4vw, 64px);
+    align-items: start;
+  }
+
+  .detail-judul {
+    margin-bottom: 28px;
+  }
+
+  .detail-judul p {
+    max-width: 62ch;
+    margin-top: 12px;
+    font-size: 1.12rem;
+    color: var(--pudar);
+  }
+
+  .poster {
+    display: block;
+    width: 100%;
+    max-height: 520px;
+    border-radius: 20px;
+    object-fit: cover;
+  }
+
+  .cerita {
+    max-width: 68ch;
+    margin-top: 28px;
+    line-height: 1.75;
+    white-space: pre-line;
+  }
+
+  /* Globe kecil untuk menunjuk lokasi kampanye */
+  .pilih-lokasi {
+    height: min(420px, 90vw);
+    border-radius: 18px;
+    overflow: hidden;
+    background: radial-gradient(circle at 50% 50%, #0a1740, var(--langit-dalam) 75%);
+    box-shadow: inset 0 0 0 1px rgb(190 208 255 / 0.32);
+  }
+
+  .pilih-lokasi .kanvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    touch-action: none;
+    transition: opacity 0.6s;
+  }
+
+  .pilih-lokasi .kanvas.siap {
+    opacity: 1;
+  }
+
   .pemilih {
     display: flex;
     flex-wrap: wrap;
@@ -13,18 +68,6 @@
 
   .panel .tombol {
     width: 100%;
-  }
-
-  .panel .label {
-    color: #bfe0cf;
-  }
-
-  .panel .kolom label {
-    color: var(--putih);
-  }
-
-  .panel .masukan {
-    color: var(--tinta);
   }
 
   .panel .pending {
@@ -80,7 +123,7 @@
 
   .donasi-baris p {
     font-size: 0.93rem;
-    color: var(--tinta-pudar);
+    color: var(--pudar);
     overflow-wrap: anywhere;
   }
 
@@ -88,7 +131,7 @@
     font-family: var(--judul);
     font-weight: 600;
     font-size: 1.02rem;
-    color: var(--tinta);
+    color: #fff;
   }
 
   .donasi-aksi {
@@ -111,8 +154,8 @@
 
   .pembuka {
     padding: clamp(32px, 6vw, 72px);
-    border-radius: 8px 48px;
-    background: var(--hijau-muda);
+    border-radius: 22px;
+    background: var(--bidang);
   }
 
   .pembuka p {
@@ -127,13 +170,13 @@
     margin: auto;
     padding: 24px;
     border: 0;
-    border-radius: 8px 36px;
-    background: var(--kabut);
-    color: var(--tinta);
+    border-radius: 22px;
+    background: var(--bidang);
+    color: var(--terang);
   }
 
   .bukti::backdrop {
-    background: rgb(5 42 36 / 0.75);
+    background: rgb(2 4 12 / 0.75);
   }
 
   .bukti-atas {
@@ -151,19 +194,11 @@
     border-radius: 8px;
   }
 
-  .bukti iframe {
-    width: 100%;
-    height: 68vh;
-    border: 0;
-    border-radius: 8px;
-    background: var(--putih);
-  }
-
-  .bukti [hidden] {
-    display: none;
-  }
-
   @media (max-width: 860px) {
+    .detail {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
     .donasi-baris {
       grid-template-columns: 1fr auto;
     }

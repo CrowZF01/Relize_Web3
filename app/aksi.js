@@ -6,13 +6,13 @@ import { headers } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { revalidatePath } from 'next/cache';
 import { akunSaya } from '@/lib/data';
-import { rupiah, tanggalJakarta } from '@/lib/format';
+import { tanggalJakarta, uang } from '@/lib/format';
 import { KATEGORI, MAKS_NOMINAL, METODE, MIN_NOMINAL, MODE_CONTOH } from '@/lib/konfigurasi';
 import { supabaseServer } from '@/lib/supabase/server';
 
-const BELUM_TERHUBUNG = 'Website masih dalam mode contoh. Hubungkan Supabase dulu, caranya ada di README.';
-const BELUM_MASUK = 'Sesi login sudah berakhir. Masuk lagi, lalu ulangi.';
-const GAGAL = 'Belum berhasil disimpan. Silakan coba beberapa saat lagi.';
+const BELUM_TERHUBUNG = 'This site is still in demo mode. Connect Supabase first, the steps are in the README.';
+const BELUM_MASUK = 'Your session has ended. Sign in and try again.';
+const GAGAL = 'That could not be saved. Please try again in a moment.';
 
 const teks = (nilai) => (typeof nilai === 'string' ? nilai.trim() : '');
 const idSah = (id) => Number.isSafeInteger(id) && id > 0;
@@ -29,11 +29,11 @@ export async function masuk(_sebelumnya, form) {
   const supabase = await supabaseServer();
   const { error } = await supabase.auth.signInWithPassword({ email, password: String(form.get('password') ?? '') });
   if (error) {
-    if (error.code === 'email_not_confirmed') return { email, error: 'Email belum dikonfirmasi. Buka tautan yang dikirim ke emailmu.' };
-    if (error.code === 'invalid_credentials') return { email, error: 'Email atau password salah.' };
-    if (error.status === 429) return { email, error: 'Terlalu banyak percobaan. Tunggu beberapa menit, lalu coba lagi.' };
+    if (error.code === 'email_not_confirmed') return { email, error: 'Your email is not confirmed yet. Open the link we sent you.' };
+    if (error.code === 'invalid_credentials') return { email, error: 'Wrong email or password.' };
+    if (error.status === 429) return { email, error: 'Too many attempts. Wait a few minutes and try again.' };
     console.error(error);
-    return { email, error: 'Belum bisa masuk. Silakan coba beberapa saat lagi.' };
+    return { email, error: 'Sign in did not work. Please try again in a moment.' };
   }
   const akun = await akunSaya();
   redirect(alamatAman(teks(form.get('lanjut'))) || (akun?.peran === 'pengelola' ? '/panel' : '/'));
@@ -45,8 +45,8 @@ export async function daftar(_sebelumnya, form) {
   const email = teks(form.get('email'));
   const password = String(form.get('password') ?? '');
   const isian = { nama, email };
-  if (!nama || nama.length > 100) return { ...isian, error: 'Nama wajib diisi, maksimal 100 karakter.' };
-  if (password.length < 8) return { ...isian, error: 'Password minimal 8 karakter.' };
+  if (!nama || nama.length > 100) return { ...isian, error: 'Enter your name, up to 100 characters.' };
+  if (password.length < 8) return { ...isian, error: 'Use at least 8 characters for the password.' };
 
   const h = await headers();
   const asal = h.get('origin') ?? `https://${h.get('host')}`;
@@ -56,19 +56,19 @@ export async function daftar(_sebelumnya, form) {
   });
   if (error) {
     const pesan = {
-      user_already_exists: 'Email ini sudah terdaftar. Silakan masuk.',
-      email_address_invalid: 'Alamat email tidak valid.',
-      validation_failed: 'Alamat email tidak valid.',
-      weak_password: 'Password terlalu mudah ditebak. Pakai yang lebih panjang.',
+      user_already_exists: 'This email already has an account. Sign in instead.',
+      email_address_invalid: 'That email address is not valid.',
+      validation_failed: 'That email address is not valid.',
+      weak_password: 'That password is too easy to guess. Use a longer one.',
       // Email bawaan Supabase hanya dikirim ke anggota tim project. Lihat langkah 3 di README.
-      email_address_not_authorized: 'Email konfirmasi belum bisa dikirim ke alamat ini. Hubungi pemilik website.',
-      over_email_send_rate_limit: 'Batas pengiriman email tercapai. Coba lagi satu jam lagi.',
+      email_address_not_authorized: 'We cannot send a confirmation to this address yet. Contact the site owner.',
+      over_email_send_rate_limit: 'The email limit is reached. Try again in an hour.',
     }[error.code];
     if (!pesan) console.error(error);
-    return { ...isian, error: pesan ?? 'Belum bisa mendaftar. Silakan coba beberapa saat lagi.' };
+    return { ...isian, error: pesan ?? 'Your account could not be created. Please try again in a moment.' };
   }
   // Tanpa sesi berarti Supabase meminta email dikonfirmasi dulu
-  if (!data.session) return { berhasil: `Tautan konfirmasi sudah dikirim ke ${email}. Buka tautan itu untuk mulai berdonasi.` };
+  if (!data.session) return { berhasil: `We sent a link to ${email}. Open it to start giving.` };
   redirect(alamatAman(teks(form.get('lanjut'))) || '/');
 }
 
@@ -92,16 +92,16 @@ export async function kirimDonasi(isian) {
   const metode = teks(isian?.metode);
   const pesan = teks(isian?.pesan);
   const bukti = teks(isian?.bukti);
-  if (!idSah(kampanye_id)) return { error: 'Kampanye tidak ditemukan.' };
-  if (!nominalSah(nominal)) return { error: `Donasi minimal ${rupiah(MIN_NOMINAL)} dan harus berupa angka bulat.` };
-  if (!METODE.includes(metode)) return { error: 'Metode pembayaran tidak dikenal.' };
-  if (pesan.length > 1000) return { error: 'Pesan dukungan maksimal 1.000 karakter.' };
-  if (!bukti.startsWith(`${akun.id}/`)) return { error: 'Bukti transfer belum terunggah.' };
+  if (!idSah(kampanye_id)) return { error: 'Project not found.' };
+  if (!nominalSah(nominal)) return { error: `Give at least ${uang(MIN_NOMINAL)}, in whole numbers.` };
+  if (!METODE.includes(metode)) return { error: 'Unknown payment method.' };
+  if (pesan.length > 1000) return { error: 'Keep the message under 1,000 characters.' };
+  if (!bukti.startsWith(`${akun.id}/`)) return { error: 'The proof of transfer is not uploaded yet.' };
 
   const supabase = await supabaseServer();
   const { error } = await supabase.from('donasi').insert({ kampanye_id, nominal, metode, pesan, bukti });
   if (error) {
-    if (error.code === '42501') return { error: 'Kampanye ini sudah berakhir, atau akunmu bukan akun donatur.' };
+    if (error.code === '42501') return { error: 'This project has ended, or your account is not a donor account.' };
     console.error(error);
     return { error: GAGAL };
   }
@@ -117,8 +117,8 @@ export async function periksaDonasi(id, diterima) {
     return { error: GAGAL };
   }
   revalidatePath('/', 'layout');
-  if (!data) return { error: 'Donasi ini tidak valid atau sudah diproses.' };
-  return { berhasil: diterima === true ? 'Donasi diterima dan ditambahkan ke dana terkumpul.' : 'Donasi ditolak.' };
+  if (!data) return { error: 'This gift is not valid, or it was already handled.' };
+  return { berhasil: diterima === true ? 'Gift accepted and added to the total.' : 'Gift rejected.' };
 }
 
 // ─── KAMPANYE ───
@@ -135,32 +135,35 @@ export async function simpanKampanye(id, isian) {
     kategori: teks(isian?.kategori),
     lokasi: teks(isian?.lokasi),
     deskripsi: teks(isian?.deskripsi),
+    bujur: isian?.bujur === '' ? NaN : Number(isian?.bujur),
+    lintang: isian?.lintang === '' ? NaN : Number(isian?.lintang),
     target_dana: Number(isian?.target_dana),
     deadline: teks(isian?.deadline),
   };
   const gambar = teks(isian?.gambar);
-  if ([data.judul, data.sub_judul, data.lokasi, data.deskripsi, data.deadline].includes('')) return { error: 'Semua kolom wajib diisi.' };
+  if ([data.judul, data.sub_judul, data.lokasi, data.deskripsi, data.deadline].includes('')) return { error: 'Fill in every field.' };
   if (data.judul.length > 255 || data.lokasi.length > 100 || data.sub_judul.length > 500 || data.deskripsi.length > 10_000) {
-    return { error: 'Ada isian yang terlalu panjang.' };
+    return { error: 'One of the fields is too long.' };
   }
-  if (!KATEGORI.includes(data.kategori)) return { error: 'Kategori tidak dikenal.' };
-  if (!nominalSah(data.target_dana)) return { error: `Target dana minimal ${rupiah(MIN_NOMINAL)} dan maksimal ${rupiah(MAKS_NOMINAL)}.` };
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(data.deadline) || Number.isNaN(Date.parse(data.deadline))) return { error: 'Tanggal berakhir tidak valid.' };
+  if (!KATEGORI.includes(data.kategori)) return { error: 'Unknown category.' };
+  if (!(Math.abs(data.bujur) <= 180 && Math.abs(data.lintang) <= 85)) return { error: 'Point to the place on the globe.' };
+  if (!nominalSah(data.target_dana)) return { error: `Set a goal between ${uang(MIN_NOMINAL)} and ${uang(MAKS_NOMINAL)}.` };
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(data.deadline) || Number.isNaN(Date.parse(data.deadline))) return { error: 'The end date is not valid.' };
   if (gambar) {
-    if (!gambar.startsWith(`${akun.id}/`)) return { error: 'Foto belum terunggah.' };
+    if (!gambar.startsWith(`${akun.id}/`)) return { error: 'The photo is not uploaded yet.' };
     data.gambar = gambar;
-  } else if (!id) return { error: 'Foto kampanye wajib diisi.' };
+  } else if (!id) return { error: 'Add a photo of the project.' };
 
   const supabase = await supabaseServer();
-  if (!id && data.deadline < tanggalJakarta()) return { error: 'Tanggal berakhir tidak boleh sebelum hari ini.' };
+  if (!id && data.deadline < tanggalJakarta()) return { error: 'The end date cannot be in the past.' };
   const kueri = id
     ? supabase.from('kampanye').update(data).eq('id', Number(id)).eq('pengelola_id', akun.id)
     : supabase.from('kampanye').insert(data);
   const { data: tersimpan, error } = await kueri.select('id').maybeSingle();
-  if (error?.code === '23514') return { error: 'Tanggal berakhir tidak boleh sebelum hari ini.' };
+  if (error?.code === '23514') return { error: 'The end date cannot be in the past.' };
   if (error || !tersimpan) {
     if (error) console.error(error);
-    return { error: error ? GAGAL : 'Kampanye tidak ditemukan atau bukan milik akunmu.' };
+    return { error: error ? GAGAL : 'Project not found, or it belongs to another account.' };
   }
   revalidatePath('/', 'layout');
   redirect(`/panel/${tersimpan.id}?pesan=${id ? 'diperbarui' : 'dibuat'}`);
@@ -172,7 +175,7 @@ export async function hapusKampanye(id) {
   const { data, error } = await supabase.from('kampanye').delete().eq('id', id).select('id');
   if (error || !data.length) {
     if (error && error.code !== '23503') console.error(error);
-    return { error: 'Kampanye tidak bisa dihapus karena sudah memiliki dana atau catatan donasi.' };
+    return { error: 'This project already has gifts, so it cannot be deleted.' };
   }
   revalidatePath('/', 'layout');
   redirect('/panel?pesan=dihapus');

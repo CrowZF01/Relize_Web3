@@ -3,12 +3,12 @@
 export default function Galat({ reset }) {
   return (
     <main className="isi halaman-pesan">
-      <h1>Terjadi kesalahan</h1>
+      <h1>This page could not be shown</h1>
       <p>
-        Halaman ini belum bisa ditampilkan. Coba beberapa saat lagi. Kalau website ini baru dipasang, pastikan
-        file supabase/1-skema.sql sudah dijalankan dan kunci Supabase sudah benar.
+        Try again in a moment. If this site was just installed, check that supabase/1-skema.sql has been run
+        and that the Supabase keys are correct.
       </p>
-      <button type="button" className="tombol" onClick={() => reset()}>Coba lagi</button>
+      <button type="button" className="tombol" onClick={() => reset()}>Try again</button>
     </main>
   );
 }

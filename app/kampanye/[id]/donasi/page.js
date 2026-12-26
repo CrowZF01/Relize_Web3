@@ -7,32 +7,32 @@ import Foto from '@/komponen/Foto';
 import Pesan from '@/komponen/Pesan';
 import Progres from '@/komponen/Progres';
 import { satuKampanye, wajibPeran } from '@/lib/data';
-import { masihDibuka, rupiah } from '@/lib/format';
+import { masihDibuka, uang } from '@/lib/format';
 
-export const metadata = { title: 'Donasi' };
+export const metadata = { title: 'Give' };
 
 export default async function Donasi({ params }) {
   const k = await satuKampanye((await params).id);
   if (!k) notFound();
   const akun = await wajibPeran('donatur', `/kampanye/${k.id}/donasi`);
   if (!masihDibuka(k)) {
-    return <Pesan judul="Penggalangan dana sudah berakhir" isi="Kampanye ini sudah melewati batas waktunya, jadi tidak menerima donasi lagi." />;
+    return <Pesan judul="This project has ended" isi="It is past its end date, so it does not take new gifts." />;
   }
 
   return (
     <Bingkai kelas="halaman-donasi">
       <main className="isi">
-        <Link href={`/kampanye/${k.id}`} className="kembali">Kembali ke kampanye</Link>
+        <Link href={`/kampanye/${k.id}`} className="kembali">Back to the project</Link>
         <div className="donasi">
           <aside className="tujuan">
             <Foto kampanye={k} />
             <h2>{k.judul}</h2>
             <Progres kampanye={k} />
-            <p><strong>{rupiah(k.dana_terkumpul)}</strong> dari {rupiah(k.target_dana)}</p>
+            <p><strong>{uang(k.dana_terkumpul)}</strong> of {uang(k.target_dana)}</p>
           </aside>
           <div>
-            <h1>Kirim donasi</h1>
-            <p className="donatur">Atas nama <strong>{akun.nama}</strong> ({akun.email})</p>
+            <h1>Send your gift</h1>
+            <p className="donatur">From <strong>{akun.nama}</strong> ({akun.email})</p>
             <FormDonasi kampanye={k.id} />
           </div>
         </div>

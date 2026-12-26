@@ -5,7 +5,7 @@ import { supabaseServer } from '@/lib/supabase/server';
 // Membuka bukti transfer lewat tautan sementara yang berlaku satu menit.
 // Database hanya memberi tautan itu kepada pengelola kampanye yang menerima donasinya.
 export async function GET(_request, { params }) {
-  const tidakAda = new NextResponse('Bukti tidak ditemukan, atau kamu tidak punya akses.', { status: 404 });
+  const tidakAda = new NextResponse('Proof not found, or you do not have access.', { status: 404 });
   const { id } = await params;
   if (MODE_CONTOH || !/^\d{1,15}$/.test(id)) return tidakAda;
 

@@ -11,8 +11,8 @@
     width: 100%;
     aspect-ratio: 4 / 3;
     object-fit: cover;
-    border-radius: 8px 40px;
-    background: var(--hijau-muda);
+    border-radius: 20px;
+    background: var(--bidang);
   }
 
   .tujuan h2 {
@@ -30,11 +30,11 @@
 
   .donatur {
     margin-bottom: 24px;
-    color: var(--tinta-pudar);
+    color: var(--pudar);
   }
 
   .donatur strong {
-    color: var(--tinta);
+    color: #fff;
   }
 
   .nominal {
@@ -60,13 +60,14 @@
     padding: 6px 16px;
     border: 0;
     border-radius: 99px;
-    background: var(--hijau-muda);
+    background: var(--lapis);
     font-weight: 600;
     cursor: pointer;
   }
 
   .pilihan-cepat button:hover {
     background: var(--fajar);
+    color: var(--tinta);
   }
 
   .metode {
@@ -91,16 +92,17 @@
     place-items: center;
     min-height: 52px;
     padding: 8px;
-    border: 1.5px solid #8fab9e;
-    border-radius: 10px;
-    background: var(--putih);
+    border: 1px solid rgb(190 208 255 / 0.32);
+    border-radius: 12px;
+    background: var(--bidang);
+    transition: background-color 0.2s, color 0.2s;
     text-align: center;
   }
 
   .metode input:checked + span {
-    border-color: var(--malam);
-    background: var(--malam);
-    color: var(--putih);
+    border-color: var(--terang);
+    background: var(--terang);
+    color: var(--tinta);
   }
 
   .metode input:focus-visible + span {

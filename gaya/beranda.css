@@ -1,183 +1,19 @@
+/* Daftar kampanye, pencarian, jejak donasi, dan jendela riwayat di beranda */
 .beranda {
-  /* ─── DUNIA: layar pembuka dengan planet kampanye ─── */
-  & .atas {
-    position: fixed;
-    left: 0;
-    right: 0;
-  }
-
-  & .atas:not(.digulir) {
-    background: transparent;
-  }
-
-  .dunia {
-    position: relative;
-    height: 100svh;
-    min-height: 700px;
-    max-height: 1100px;
-    overflow: hidden;
-    background:
-      radial-gradient(60% 42% at 50% 64%, rgb(255 226 120 / 0.95), rgb(255 205 92 / 0.45) 45%, transparent 75%),
-      linear-gradient(#021a16 0%, #063229 22%, #115443 42%, #3c9170 56%, #f0c766 68%, #f0c766 100%);
-    color: var(--putih);
-    text-align: center;
-  }
-
-  /* Bukit pengganti jika 3D tidak didukung */
-  .dunia::before {
-    content: "";
-    position: absolute;
-    left: 50%;
-    top: 62%;
-    width: max(180vw, 1500px);
-    aspect-ratio: 1;
-    border-radius: 50%;
-    background: #23755a;
-    transform: translateX(-50%);
-  }
-
-  .dunia-3d::before {
-    display: none;
-  }
-
-  #planet {
-    position: absolute;
-    inset: 6svh 0 0; /* koin di puncak tidak menyentuh tulisan */
-    width: 100%;
-    height: 100%;
-    cursor: grab;
-    touch-action: pan-y;
-  }
-
-  .dunia:has(.pesan-atas) #planet {
-    top: 9svh;
-  }
-
-  #planet:active {
-    cursor: grabbing !important;
-  }
-
-  /* Bagian bawah planet meredup supaya tulisan di atasnya terbaca */
-  .dunia::after {
-    content: "";
-    position: absolute;
-    inset: 62% 0 0;
-    background: linear-gradient(transparent, rgb(7 51 43 / 0.82) 38%, var(--malam));
-    pointer-events: none;
-  }
-
-  .dunia-judul {
-    position: relative;
-    z-index: 1;
-    padding: calc(64px + clamp(32px, 6.5vh, 84px)) var(--tepi) 0;
-    pointer-events: none;
-  }
-
-  .dunia-judul h1 {
-    font-size: clamp(1.95rem, 4.5vw, 4.4rem);
-    font-weight: 700;
-    line-height: 1.08;
-  }
-
-  .dunia-judul p {
-    max-width: 52em;
-    margin: 14px auto 0;
-    font-weight: 500;
-    font-size: 1.06rem;
-  }
-
-  .dunia-info {
-    position: absolute;
-    z-index: 1;
-    left: 0;
-    right: 0;
-    bottom: clamp(20px, 4vh, 40px);
-    display: grid;
-    grid-template-columns: 52px minmax(0, 560px) 52px;
-    justify-content: center;
-    align-items: center;
-    gap: clamp(8px, 2vw, 28px);
-    padding: 0 16px;
-  }
-
-  .dunia-info h2 {
-    display: grid;
-    align-items: end;
-    min-height: 2.4em;
-    font-size: clamp(1.05rem, 2.1vw, 1.5rem);
-  }
-
-  .dunia-ket {
-    margin: 6px 0 14px;
-    font-weight: 500;
-  }
-
-  .panah {
-    display: grid;
-    place-items: center;
-    width: 52px;
-    height: 52px;
-    border: 1.5px solid rgb(255 255 255 / 0.55);
-    border-radius: 50%;
-    background: rgb(7 51 43 / 0.5);
-    cursor: pointer;
-  }
-
-  .panah:hover {
-    background: var(--fajar);
-    border-color: var(--fajar);
-    color: var(--tinta);
-  }
-
-  .panah svg {
-    width: 22px;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 2.5;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
-
-  .pesan-atas {
-    position: relative;
-    z-index: 2;
-    max-width: 640px;
-    margin: 0 auto;
-    padding: 88px 16px 0;
-  }
-
-  .pesan-atas:empty {
-    display: none;
-  }
-
-  .pesan-atas:not(:empty) + .dunia-judul {
-    padding-top: 20px;
-  }
-
-  .pesan-atas .pesan {
-    margin: 0;
-  }
-
-  @media (min-width: 1000px) {
-    .dunia-judul br {
-      display: none;
-    }
-  }
-
-  /* ─── PENCARIAN ─── */
   .kepala-daftar {
     display: flex;
     flex-wrap: wrap;
     align-items: end;
     justify-content: space-between;
     gap: 12px 24px;
-    margin: 32px 0 24px;
+    margin: 0 0 24px;
   }
 
   .cari {
     display: grid;
-    grid-template-columns: 1fr auto auto auto;
+    grid-template-columns: 1fr auto auto;
     gap: 12px;
+    margin-bottom: 28px;
   }
 
   .cari select {
@@ -189,10 +25,10 @@
     gap: 4px;
     padding: 4px;
     border-radius: 99px;
-    background: var(--hijau-muda);
+    box-shadow: inset 0 0 0 1px var(--garis);
   }
 
-  .urutan a {
+  .urutan button {
     display: grid;
     align-items: center;
     text-decoration: none;
@@ -204,31 +40,62 @@
     font-weight: 600;
     font-size: 0.93rem;
     cursor: pointer;
+    transition: background-color 0.25s;
   }
 
-  .urutan a[aria-current] {
-    background: var(--malam);
-    color: var(--putih);
+  .urutan button[aria-pressed="true"] {
+    background: var(--bidang-terang);
   }
 
-  /* ─── DAFTAR KAMPANYE: mosaik foto dengan irama 2 + 3 + 2 ─── */
+  /* ─── ORBIT KAMPANYE: satu kartu di depan, dua di sampingnya sedikit berputar menjauh ─── */
   .daftar {
-    display: grid;
-    gap: 16px;
+    transition: opacity 0.3s;
+  }
+
+  .daftar.memudar {
+    opacity: 0;
+    transition: opacity 0.15s;
+  }
+
+  .orbit {
+    margin: 0 calc(-1 * var(--tepi));
+    padding: 0 var(--tepi);
+    overflow-x: clip;
+  }
+
+  .orbit-panggung {
+    --lebar: 33.5%;
+    position: relative;
+    height: 460px;
+    perspective: 1500px;
+    cursor: grab;
+    touch-action: pan-y;
+    user-select: none;
+  }
+
+  .orbit-panggung.ditarik {
+    cursor: grabbing;
+  }
+
+  .orbit-panggung.ditarik a {
+    pointer-events: none;
   }
 
   .kampanye {
-    position: relative;
+    position: absolute;
+    top: 0;
+    left: calc(50% - var(--lebar) / 2);
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    min-height: 420px;
-    padding: 24px;
-    border-radius: 8px 40px;
-    background: var(--malam);
-    color: var(--putih);
+    width: var(--lebar);
+    height: 100%;
+    padding: 26px;
+    border-radius: 22px;
+    background: var(--bidang);
     overflow: hidden;
-    isolation: isolate;
+    transform: translateX(calc(var(--d, 0) * 105%)) translateY(calc(var(--a, 0) * var(--a, 0) * 16px)) translateZ(calc(var(--a, 0) * -130px)) rotateY(calc(var(--d, 0) * -17deg));
+    will-change: transform, opacity;
   }
 
   .kampanye img {
@@ -247,8 +114,8 @@
     inset: 0;
     z-index: -1;
     background:
-      radial-gradient(70% 45% at 0% 0%, rgb(3 32 27 / 0.75), transparent),
-      linear-gradient(transparent 22%, rgb(3 32 27 / 0.78) 58%, rgb(3 32 27 / 0.96));
+      radial-gradient(70% 45% at 0% 0%, rgb(3 7 24 / 0.75), transparent),
+      linear-gradient(transparent 22%, rgb(3 7 24 / 0.78) 58%, rgb(3 7 24 / 0.96));
   }
 
   .kampanye .persen {
@@ -268,7 +135,7 @@
   .kampanye .isi-kartu > p:first-child {
     font-size: 0.94rem;
     font-weight: 600;
-    color: #d8efe2;
+    color: #d6def6;
   }
 
   /* Seluruh kartu bisa diklik lewat tautan judulnya */
@@ -292,16 +159,18 @@
     outline-offset: 3px;
   }
 
+  .kampanye img {
+    transition: scale 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  .kampanye:hover img {
+    scale: 1.035;
+  }
+
   .kampanye:hover h3 a {
     text-decoration: underline;
     text-decoration-thickness: 2px;
     text-underline-offset: 5px;
-  }
-
-  .kampanye .ringkas {
-    display: none;
-    max-width: 48ch;
-    margin-top: 10px;
   }
 
   .kampanye .progres {
@@ -319,64 +188,11 @@
     font-size: 0.93rem;
   }
 
-  @media (min-width: 640px) and (max-width: 999px) {
-    .daftar {
-      grid-template-columns: 1fr 1fr;
-    }
-
-    .kampanye:first-child {
-      grid-column: 1 / -1;
-    }
-  }
-
-  @media (min-width: 1000px) {
-    .daftar {
-      grid-template-columns: repeat(6, 1fr);
-    }
-
-    .kampanye {
-      grid-column: span 2;
-    }
-
-    .kampanye:first-child {
-      grid-column: span 4;
-      min-height: 520px;
-      padding: 36px;
-      border-radius: 8px 64px;
-    }
-
-    .kampanye:first-child h3 {
-      max-width: 18em;
-      font-size: clamp(1.6rem, 2.7vw, 2.4rem);
-    }
-
-    .kampanye:first-child .persen {
-      font-size: 4rem;
-    }
-
-    .kampanye:first-child .ringkas {
-      display: block;
-    }
-
-    .kampanye:nth-child(n + 6),
-    .kampanye:nth-child(3):nth-last-child(2),
-    .kampanye:nth-child(4):last-child {
-      grid-column: span 3;
-    }
-
-    /* Baris terakhir selalu penuh berapa pun jumlah kampanyenya */
-    .kampanye:only-of-type,
-    .kampanye:nth-child(3):last-child,
-    .kampanye:nth-child(6):last-child {
-      grid-column: 1 / -1;
-    }
-  }
-
   .kosong {
     grid-column: 1 / -1;
     padding: 56px 24px;
-    border-radius: 8px 36px;
-    background: var(--hijau-muda);
+    border-radius: 22px;
+    background: var(--bidang);
     text-align: center;
   }
 
@@ -384,173 +200,91 @@
     margin-bottom: 16px;
   }
 
-  /* ─── NOMOR HALAMAN ─── */
-  .halaman {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 6px;
-    margin-top: 56px;
-  }
-
-  .halaman a {
-    min-width: 44px;
-    padding: 9px 14px;
-    border-radius: 99px;
-    font-weight: 700;
-    text-align: center;
-    text-decoration: none;
-  }
-
-  .halaman a:hover {
-    background: var(--hijau-muda);
-  }
-
-  .halaman a[aria-current] {
-    background: var(--malam);
-    color: var(--putih);
-  }
-
-  /* ─── PERJALANAN DONASI ─── */
-  .perjalanan {
-    background: #03231d; /* sama dengan setClearColor di lib/tiga/perjalanan.js */
-    color: var(--putih);
-  }
-
-  .perjalanan h2 {
-    font-size: 1.05rem;
-    font-weight: 500;
-    letter-spacing: 0;
-    color: #bfe0cf;
-  }
-
-  .perjalanan ol {
-    list-style: none;
-  }
-
-  .babak h3 {
-    font-size: clamp(1.7rem, 3.9vw, 3.5rem);
-    font-weight: 700;
-    line-height: 1.08;
-  }
-
-  .babak p {
-    max-width: 32em;
-    margin: 18px 0 24px;
-    font-size: 1.12rem;
-    color: #d8efe2;
-  }
-
-  #partikel {
-    display: none;
-  }
-
-  /* Tanpa 3D: keempat babak menjadi daftar biasa */
-  .cerita-donasi {
-    width: 100%;
-    max-width: calc(var(--lebar) + 2 * var(--tepi));
-    margin: 0 auto;
-    padding: 80px var(--tepi);
-  }
-
-  .cerita-donasi ol {
+  /* ─── PEMUTAR: satu bintang untuk tiap kampanye, membentuk rasi ─── */
+  .orbit-kemudi {
     display: grid;
-    gap: 40px;
-    margin-top: 28px;
+    grid-template-columns: 44px minmax(0, 600px) 44px;
+    align-items: center;
+    justify-content: center;
+    gap: 0 20px;
+    margin-top: 26px;
   }
 
-  /* Dengan 3D: layar terkunci, babak berganti sesuai gulir */
-  .perjalanan-3d {
-    height: 480vh;
+  .orbit-kemudi p {
+    grid-column: 1 / -1;
+    margin-top: 6px;
+    font-weight: 600;
+    font-size: 0.93rem;
+    text-align: center;
+    color: var(--pudar);
   }
 
-  .perjalanan-3d .panggung {
-    position: sticky;
-    top: 0;
-    height: 100svh;
-    overflow: hidden;
+  .orbit-kemudi .panah:disabled {
+    opacity: 0.35;
+    cursor: default;
   }
 
-  .perjalanan-3d #partikel {
-    display: block;
+  .rasi {
+    position: relative;
+    display: flex;
+    height: 60px;
+    touch-action: pan-y;
+  }
+
+  .rasi > svg {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
+    fill: none;
+    stroke: rgb(190 208 255 / 0.22);
+    stroke-width: 1;
   }
 
-  .perjalanan-3d .cerita-donasi {
+  .rasi polyline {
+    vector-effect: non-scaling-stroke;
+  }
+
+  .rasi button {
     position: relative;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    height: 100%;
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
   }
 
-  .perjalanan-3d h2 {
+  .rasi button svg {
     position: absolute;
-    top: 108px;
+    left: 50%;
+    top: var(--y);
+    width: 9px;
+    height: 9px;
+    margin: -4.5px;
+    overflow: visible;
+    fill: #fff;
+    filter: drop-shadow(0 0 4px rgb(150 185 255 / 0.9));
+    transform: scale(calc(1 + var(--dekat, 0) * 1.9));
   }
 
-  .perjalanan-3d ol {
-    gap: 0;
-    margin: 0;
+  .rasi button:hover svg {
+    scale: 1.35;
   }
 
-  .perjalanan-3d .babak {
-    grid-area: 1 / 1;
-    max-width: min(46%, 600px);
-    opacity: 0;
-    visibility: hidden;
-    transform: translateY(18px);
-    transition: opacity 0.35s, transform 0.35s, visibility 0s 0.35s;
+  .rasi button:focus-visible {
+    outline-offset: -2px;
+    border-radius: 8px;
   }
 
-  .perjalanan-3d .babak-aktif {
-    opacity: 1;
-    visibility: visible;
-    transform: none;
-    transition: opacity 0.45s 0.15s, transform 0.45s 0.15s;
+  #projects {
+    scroll-margin-top: -12px;
   }
 
-  /* Peta Indonesia terbentang di bawah teks babak terakhir */
-  @media (min-width: 861px) {
-    .perjalanan-3d .babak:last-child {
-      position: relative;
-      top: -15.5vh;
-    }
-  }
-
-  @media (max-width: 860px) {
-    .perjalanan-3d .cerita-donasi {
-      justify-content: flex-end;
-      padding-bottom: 9svh;
-    }
-
-    .perjalanan-3d .babak {
-      max-width: none;
-    }
-
-    .perjalanan-3d ol {
-      align-items: start;
-    }
-  }
-
-  /* ─── JEJAK DONASI ─── */
-  .bagian-jejak {
-    background: #03231d;
-    color: var(--putih);
-  }
-
-  .bagian-jejak .isi {
-    padding-top: 64px;
-    padding-bottom: 40px;
-  }
-
-  .bagian-jejak p {
+  .cara > p,
+  .ket-jejak {
     max-width: 60ch;
     margin: 10px 0 28px;
-    color: #cfe6d9;
+    color: var(--pudar);
   }
 
   /* ─── PANEL RIWAYAT ─── */
@@ -562,8 +296,8 @@
     margin: 0 0 0 auto;
     padding: 24px;
     border: 0;
-    background: var(--kabut);
-    color: var(--tinta);
+    background: var(--langit);
+    color: var(--terang);
     overflow-y: auto;
   }
 
@@ -572,7 +306,7 @@
   }
 
   .riwayat::backdrop {
-    background: rgb(5 42 36 / 0.65);
+    background: rgb(2 4 12 / 0.7);
   }
 
   .riwayat-atas {
@@ -590,8 +324,8 @@
 
   .ringkasan {
     margin-bottom: 28px;
-    border-radius: 6px 22px;
-    background: var(--putih);
+    border-radius: 18px;
+    background: var(--bidang);
     list-style: none;
   }
 
@@ -629,10 +363,30 @@
 
   .catatan p {
     font-size: 0.93rem;
-    color: var(--tinta-pudar);
+    color: var(--pudar);
+  }
+
+  @media (max-width: 999px) {
+    .orbit-panggung {
+      --lebar: 58%;
+    }
+
+    /* Di layar sempit kartu samping hanya mengintip, jadi tulisannya disembunyikan supaya tidak terpotong */
+    .kampanye :is(.persen, .isi-kartu) {
+      opacity: calc(1 - var(--a, 0) * 1.4);
+    }
   }
 
   @media (max-width: 760px) {
+    .orbit-panggung {
+      --lebar: 84%;
+      height: 400px;
+    }
+
+    .orbit-kemudi {
+      gap: 0 10px;
+    }
+
     .cari {
       grid-template-columns: 1fr 1fr;
     }
@@ -641,29 +395,13 @@
       grid-column: 1 / -1;
     }
 
-    .cari .tombol {
-      grid-column: 1 / -1;
-    }
-
-    .dunia {
-      min-height: 620px;
-    }
-
-    .dunia-info {
-      grid-template-columns: 44px minmax(0, 1fr) 44px;
-    }
-
-    .panah {
-      width: 44px;
-      height: 44px;
-    }
   }
 
   .tautan-kartu {
     display: inline-block;
     margin-top: 6px;
     font-weight: 700;
-    color: var(--hijau);
+    color: var(--fajar);
   }
 }
 
@@ -672,4 +410,3 @@
     transform: translateX(100%);
   }
 }
-

@@ -3,8 +3,8 @@
 import { useRef, useState, useTransition } from 'react';
 import Link from 'next/link';
 import { kirimDonasi } from '@/app/aksi';
-import { rupiah } from '@/lib/format';
-import { METODE, MIN_NOMINAL } from '@/lib/konfigurasi';
+import { uang } from '@/lib/format';
+import { LABEL_METODE, METODE, MIN_NOMINAL } from '@/lib/konfigurasi';
 import { unggah } from '@/lib/supabase/peramban';
 
 export default function FormDonasi({ kampanye }) {
@@ -36,39 +36,39 @@ export default function FormDonasi({ kampanye }) {
     <form onSubmit={kirim}>
       {error && <div className="pesan pesan-error" role="alert">{error}</div>}
       <div className="kolom">
-        <label htmlFor="nominal">Nominal donasi (Rp)</label>
+        <label htmlFor="nominal">Amount (Rp)</label>
         <input className="masukan nominal" type="number" id="nominal" min={MIN_NOMINAL} step="1" value={nominal} onChange={(ev) => setNominal(ev.target.value)} placeholder="50000" required />
         <div className="pilihan-cepat">
           {[25_000, 50_000, 100_000, 250_000].map((n) => (
-            <button type="button" key={n} onClick={() => setNominal(String(n))}>{rupiah(n)}</button>
+            <button type="button" key={n} onClick={() => setNominal(String(n))}>{uang(n)}</button>
           ))}
         </div>
-        <small>Minimal {rupiah(MIN_NOMINAL)}</small>
+        <small>At least {uang(MIN_NOMINAL)}</small>
       </div>
 
       <div className="kolom">
-        <span className="label" id="label-metode">Metode pembayaran</span>
+        <span className="label" id="label-metode">Payment method</span>
         <fieldset className="metode" aria-labelledby="label-metode">
           {METODE.map((m, i) => (
-            <label key={m}><input type="radio" name="metode" value={m} defaultChecked={i === 0} /><span>{m}</span></label>
+            <label key={m}><input type="radio" name="metode" value={m} defaultChecked={i === 0} /><span>{LABEL_METODE[m]}</span></label>
           ))}
         </fieldset>
       </div>
 
       <div className="kolom">
-        <label htmlFor="bukti">Bukti transfer</label>
+        <label htmlFor="bukti">Proof of transfer</label>
         <input className="masukan" type="file" name="bukti" id="bukti" accept=".jpg,.jpeg,.png,.pdf" required />
-        <small>JPG, PNG, atau PDF, maksimal 5 MB. Hanya kamu dan pengelola kampanye yang bisa melihatnya.</small>
+        <small>JPG, PNG or PDF, up to 5 MB. Only you and the organiser can see it.</small>
       </div>
 
       <div className="kolom">
-        <label htmlFor="pesan">Pesan dukungan (boleh kosong)</label>
+        <label htmlFor="pesan">Message (optional)</label>
         <textarea className="masukan" name="pesan" id="pesan" maxLength={1000} />
       </div>
 
       <div className="aksi">
-        <button type="submit" className="tombol" disabled={mengirim}>{mengirim ? 'Mengirim...' : 'Kirim donasi'}</button>
-        <Link href={`/kampanye/${kampanye}`} className="tombol tombol-garis">Batal</Link>
+        <button type="submit" className="tombol" disabled={mengirim}>{mengirim ? 'Sending…' : 'Send gift'}</button>
+        <Link href={`/kampanye/${kampanye}`} className="tombol tombol-garis">Cancel</Link>
       </div>
     </form>
   );

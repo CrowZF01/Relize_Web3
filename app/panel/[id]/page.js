@@ -4,9 +4,10 @@ import DonasiMasuk from '@/komponen/DonasiMasuk';
 import PilihKampanye from '@/komponen/PilihKampanye';
 import Progres from '@/komponen/Progres';
 import { donasiMasuk, kampanyeSaya, satuKampanye, wajibPeran } from '@/lib/data';
-import { persenDana, rupiah, tanggal, urlFoto } from '@/lib/format';
+import { persenDana, tanggal, uang, urlFoto } from '@/lib/format';
+import { LABEL_KATEGORI } from '@/lib/konfigurasi';
 
-const PESAN = { dibuat: 'Kampanye baru berhasil dibuat.', diperbarui: 'Data kampanye berhasil diperbarui.' };
+const PESAN = { dibuat: 'Your project is live.', diperbarui: 'Your changes are saved.' };
 
 export default async function PanelKampanye({ params, searchParams }) {
   const { id } = await params;
@@ -27,20 +28,20 @@ export default async function PanelKampanye({ params, searchParams }) {
       </div>
       <div className="detail">
         <div>
-          <img className="poster" src={urlFoto(k.gambar)} alt="Foto kampanye" />
+          <img className="poster" src={urlFoto(k.gambar)} alt="Project photo" />
           <p className="cerita">{k.deskripsi}</p>
         </div>
-        <aside className="panel" aria-label="Status dana">
+        <aside className="panel" aria-label="Funding">
           <p className="persen">{persenDana(k)}%</p>
-          <p className="terkumpul"><strong>{rupiah(k.dana_terkumpul)}</strong> dari {rupiah(k.target_dana)}</p>
+          <p className="terkumpul"><strong>{uang(k.dana_terkumpul)}</strong> of {uang(k.target_dana)}</p>
           <Progres kampanye={k} />
           <dl className="fakta">
-            <div><dt>Menunggu dicek</dt><dd className="pending">{rupiah(menunggu)}</dd></div>
-            <div><dt>Kategori</dt><dd>{k.kategori}</dd></div>
-            <div><dt>Lokasi</dt><dd>{k.lokasi}</dd></div>
-            <div><dt>Berakhir</dt><dd>{tanggal(k.deadline)}</dd></div>
+            <div><dt>Waiting for a check</dt><dd className="pending">{uang(menunggu)}</dd></div>
+            <div><dt>Category</dt><dd>{LABEL_KATEGORI[k.kategori]}</dd></div>
+            <div><dt>Location</dt><dd>{k.lokasi}</dd></div>
+            <div><dt>Ends</dt><dd>{tanggal(k.deadline)}</dd></div>
           </dl>
-          <Link href={`/panel/${k.id}/edit`} className="tombol">Edit kampanye</Link>
+          <Link href={`/panel/${k.id}/edit`} className="tombol">Edit project</Link>
         </aside>
       </div>
       <DonasiMasuk donasi={donasi} />

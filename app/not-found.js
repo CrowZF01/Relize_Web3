@@ -1,7 +1,7 @@
 import Pesan from '@/komponen/Pesan';
 
-export const metadata = { title: 'Tidak ditemukan' };
+export const metadata = { title: 'Not found' };
 
 export default function TidakDitemukan() {
-  return <Pesan judul="Halaman tidak ditemukan" isi="Alamatnya salah, isinya sudah dihapus, atau kamu tidak punya akses ke sana." />;
+  return <Pesan judul="Page not found" isi="The address is wrong, the page was removed, or you do not have access to it." />;
 }

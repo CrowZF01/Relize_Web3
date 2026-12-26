@@ -1,29 +1,39 @@
+import { ViewTransition } from 'react';
 import Link from 'next/link';
 import { keluar } from '@/app/aksi';
 import { akunSaya } from '@/lib/data';
+import { LEWAT_KONTRAK } from '@/lib/konfigurasi';
 
 // Header dan footer yang sama di semua halaman. kelas menentukan file CSS mana yang berlaku.
+// Saat pindah halaman, header tetap di tempat sementara isinya memudar bergantian.
 export default async function Bingkai({ kelas = '', masuk = false, children }) {
   const akun = await akunSaya();
   return (
-    <div className={`bingkai ${kelas}`}>
-      <header className="atas">
-        <Link className="logo" href="/"><img src="/logo/relize.svg" alt="Relize, ke beranda" /></Link>
-        {akun && <p className="datang">{akun.nama}</p>}
-        <nav>
-          <Link href="/">Beranda</Link>
-          {akun?.peran === 'donatur' && <Link href="/?riwayat=1" scroll={false}>Riwayat</Link>}
-          {akun?.peran === 'pengelola' && <Link href="/panel">Panel</Link>}
-          {akun && <form action={keluar}><button>Keluar</button></form>}
-          {!akun && !masuk && <Link href="/masuk" className="nav-utama">Masuk</Link>}
-        </nav>
-      </header>
-      {children}
-      <footer className="bawah">
-        <p>Setiap rupiah yang kamu berikan berarti bagi mereka.</p>
-        <p>&copy; {new Date().getFullYear()} Relize</p>
-        <div className="logo-besar"><img src="/logo/relize.svg" alt="" loading="lazy" /></div>
-      </footer>
-    </div>
+    <ViewTransition enter="halaman" exit="halaman" default="none">
+      <div className={`bingkai ${kelas}`}>
+        <ViewTransition name="kepala" share="kepala" default="none">
+          <header className="atas">
+            <Link className="logo" href="/"><img src="/logo/relize.svg" alt="Relize home" /></Link>
+            {LEWAT_KONTRAK && <span className="uji">Demo</span>}
+            {akun && <p className="datang">{akun.nama}</p>}
+            <nav>
+              <Link href="/#projects" className="lebar">Projects</Link>
+              <Link href="/#how" className="lebar">How it works</Link>
+              {akun?.peran !== 'donatur' && <Link href="/panel/baru" className="lebar">Start a project</Link>}
+              {akun?.peran === 'donatur' && <Link href="/?riwayat=1" scroll={false}>History</Link>}
+              {akun?.peran === 'pengelola' && <Link href="/panel">Panel</Link>}
+              {akun && <form action={keluar}><button>Sign out</button></form>}
+              {!akun && !masuk && <Link href="/masuk" className="nav-utama">Sign in</Link>}
+            </nav>
+          </header>
+        </ViewTransition>
+        {children}
+        <footer className="bawah">
+          <p>Small steps, big impact.</p>
+          <p>&copy; {new Date().getFullYear()} Relize. Earth imagery: NASA and <a href="https://www.solarsystemscope.com/textures/" target="_blank" rel="noreferrer">Solar System Scope</a> (CC BY 4.0).</p>
+          <div className="logo-besar"><img src="/logo/relize.svg" alt="" loading="lazy" /></div>
+        </footer>
+      </div>
+    </ViewTransition>
   );
 }

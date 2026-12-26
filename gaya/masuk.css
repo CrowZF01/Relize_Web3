@@ -1,48 +1,20 @@
 .masuk {
+  /* Bumi di atas tangan, sebagai gambar diam supaya halaman ini ringan */
   & {
-    background: linear-gradient(#052a24 0%, #0a4538 26%, #1d7a5b 46%, #7fbf88 60%, #f4e48b 70%, #23755a 70%);
-    background-attachment: fixed;
+    background: linear-gradient(90deg, rgb(2 4 12 / 0.72), transparent 46%), linear-gradient(transparent 55%, rgb(2 4 12 / 0.6) 82%, rgb(2 4 12 / 0.96) 96%), url("/bumi/latar.webp") 50% 100% / cover fixed var(--langit-dalam);
   }
 
-  /* Saat planet 3D tampil, garis cakrawala pengganti tidak diperlukan */
-  &:has(.planet-siap) {
-    background: linear-gradient(#052a24 0%, #0a4538 26%, #1d7a5b 46%, #7fbf88 60%, #f4e48b 72%) fixed;
-  }
-
-  & .atas,
-  & .bawah {
+  .atas,
+  .bawah {
     background: transparent;
   }
 
-  & .logo-besar {
+  .logo-besar {
     display: none;
   }
 
-  & .bawah {
-    position: relative;
+  .bawah {
     padding-bottom: 28px;
-    color: var(--putih);
-  }
-
-  /* Bawah planet meredup supaya footer terbaca */
-  &::after {
-    content: "";
-    position: fixed;
-    inset: 70% 0 0;
-    background: linear-gradient(transparent, rgb(7 51 43 / 0.92) 80%);
-    pointer-events: none;
-  }
-
-  & .atas,
-  & .bawah {
-    z-index: 1;
-  }
-
-  #planet {
-    position: fixed;
-    inset: 11vh 0 0;
-    width: 100%;
-    height: 100%;
   }
 
   & main {
@@ -61,7 +33,6 @@
   .sambutan {
     align-self: start;
     padding-top: 7vh;
-    color: var(--putih);
   }
 
   .sambutan p {
@@ -73,46 +44,13 @@
 
   .kartu-masuk {
     padding: clamp(24px, 4vw, 36px);
-    border-radius: 8px 44px;
-    background: var(--kabut);
+    border-radius: 22px;
+    background: rgb(9 14 34 / 0.9);
+    box-shadow: 0 0 0 1px var(--garis);
   }
 
   .kartu-masuk h2 {
     margin-bottom: 20px;
-  }
-
-  .peran {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 4px;
-    margin-bottom: 20px;
-    padding: 4px;
-    border: 0;
-    border-radius: 99px;
-    background: var(--hijau-muda);
-  }
-
-  .peran input {
-    position: absolute;
-    opacity: 0;
-  }
-
-  .peran label {
-    padding: 9px;
-    border-radius: 99px;
-    font-weight: 700;
-    text-align: center;
-    cursor: pointer;
-  }
-
-  .peran input:checked + label {
-    background: var(--malam);
-    color: var(--putih);
-  }
-
-  .peran input:focus-visible + label {
-    outline: 3px solid var(--fajar);
-    outline-offset: 2px;
   }
 
   .kartu-masuk .tombol {

@@ -2,6 +2,11 @@
 -- Cara pakai: Supabase > SQL Editor > New query > tempel semua isi file ini > Run.
 -- Cukup dijalankan sekali.
 --
+-- Kalau tabelnya sudah dibuat SEBELUM ada globe, jangan jalankan ulang file ini. Cukup jalankan:
+--   alter table public.kampanye add column bujur double precision not null default 0 check (bujur between -180 and 180),
+--                               add column lintang double precision not null default 0 check (lintang between -85 and 85);
+--   grant insert (bujur, lintang), update (bujur, lintang) on public.kampanye to authenticated;
+--
 -- Kunci publik Supabase bisa dilihat siapa saja di browser, jadi keamanan TIDAK bergantung pada
 -- kode website. Yang menjaga data adalah aturan (policy) di file ini.
 
@@ -23,6 +28,9 @@ create table public.kampanye (
   sub_judul text not null check (char_length(sub_judul) between 1 and 500),
   kategori text not null check (kategori in ('Pendidikan', 'Kesehatan', 'Lingkungan', 'Kemanusiaan')),
   lokasi text not null check (char_length(lokasi) between 1 and 100),
+  -- Titik di globe. Ditunjuk langsung oleh pengelola di formulir.
+  bujur double precision not null check (bujur between -180 and 180),
+  lintang double precision not null check (lintang between -85 and 85),
   deskripsi text not null check (char_length(deskripsi) between 1 and 10000),
   target_dana bigint not null check (target_dana between 10000 and 1000000000000),
   dana_terkumpul bigint not null default 0 check (dana_terkumpul >= 0),
@@ -182,8 +190,8 @@ grant select on public.kampanye to anon, authenticated;
 grant select on public.profil, public.donasi to authenticated;
 
 -- Dana, pemilik, dan nama penyelenggara sengaja tidak ada di daftar kolom ini
-grant insert (judul, sub_judul, kategori, lokasi, deskripsi, target_dana, deadline, gambar) on public.kampanye to authenticated;
-grant update (judul, sub_judul, kategori, lokasi, deskripsi, target_dana, deadline, gambar) on public.kampanye to authenticated;
+grant insert (judul, sub_judul, kategori, lokasi, bujur, lintang, deskripsi, target_dana, deadline, gambar) on public.kampanye to authenticated;
+grant update (judul, sub_judul, kategori, lokasi, bujur, lintang, deskripsi, target_dana, deadline, gambar) on public.kampanye to authenticated;
 grant delete on public.kampanye to authenticated;
 -- Status sengaja tidak ada di sini: donatur tidak bisa menandai donasinya sendiri sebagai diterima
 grant insert (kampanye_id, nominal, metode, pesan, bukti) on public.donasi to authenticated;

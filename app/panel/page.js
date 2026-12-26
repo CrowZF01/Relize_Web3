@@ -6,11 +6,11 @@ export default async function Panel({ searchParams }) {
   const daftar = await kampanyeSaya(akun.id);
   return (
     <>
-      {(await searchParams).pesan === 'dihapus' && <div className="pesan pesan-success" role="status">Kampanye sudah dihapus.</div>}
+      {(await searchParams).pesan === 'dihapus' && <div className="pesan pesan-success" role="status">Project deleted.</div>}
       <PilihKampanye daftar={daftar} />
       <div className="pembuka">
-        <h1>Halo, {akun.nama}</h1>
-        <p>Pilih kampanye di atas untuk melihat dana dan mengecek donasi yang masuk, atau mulai penggalangan dana baru.</p>
+        <h1>Hello, {akun.nama}</h1>
+        <p>Choose a project above to see its funding and check new gifts, or start a new one.</p>
       </div>
     </>
   );
