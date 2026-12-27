@@ -31,9 +31,9 @@ contract Relize {
     event DanaKembali(uint256 indexed id, address indexed penyumbang, uint256 jumlah);
 
     function buatKampanye(uint256 target, uint256 batasWaktu, bytes32 sidikCerita) external returns (uint256 id) {
-        require(target > 0, "Target harus lebih dari 0");
-        require(batasWaktu > block.timestamp, "Batas waktu sudah lewat");
-        require(batasWaktu <= block.timestamp + 365 days, "Batas waktu maksimal 1 tahun");
+        require(target > 0, "Goal must be above zero");
+        require(batasWaktu > block.timestamp, "End date is in the past");
+        require(batasWaktu <= block.timestamp + 365 days, "End date is over 1 year away");
 
         id = kampanye.length;
         kampanye.push(Kampanye(msg.sender, target, batasWaktu, 0, 0, sidikCerita, false));
@@ -42,8 +42,8 @@ contract Relize {
 
     function donasi(uint256 id) external payable {
         Kampanye storage k = kampanye[id];
-        require(block.timestamp < k.batasWaktu, "Donasi sudah ditutup");
-        require(msg.value > 0, "Jumlah donasi kosong");
+        require(block.timestamp < k.batasWaktu, "This project has ended");
+        require(msg.value > 0, "Gift amount is zero");
 
         sumbangan[id][msg.sender] += msg.value;
         k.terkumpul += msg.value;
@@ -56,11 +56,11 @@ contract Relize {
         Kampanye storage k = kampanye[id];
 
         // Periksa
-        require(msg.sender == k.penyelenggara, "Bukan penyelenggara");
-        require(k.terkumpul >= k.target, "Target belum tercapai");
-        require(!masaCairHabis(id), "Masa pencairan habis");
+        require(msg.sender == k.penyelenggara, "Not the organiser");
+        require(k.terkumpul >= k.target, "Goal not reached yet");
+        require(!masaCairHabis(id), "Withdrawal period is over");
         uint256 jumlah = k.saldo;
-        require(jumlah > 0, "Saldo kosong");
+        require(jumlah > 0, "Nothing left to withdraw");
 
         // Catat
         k.saldo = 0;
@@ -69,7 +69,7 @@ contract Relize {
 
         // Kirim
         (bool ok, ) = msg.sender.call{value: jumlah}("");
-        require(ok, "Gagal kirim");
+        require(ok, "Transfer failed");
     }
 
     /// Penyumbang mengambil kembali, kalau target gagal atau dananya tidak pernah dicairkan
@@ -77,10 +77,10 @@ contract Relize {
         Kampanye storage k = kampanye[id];
 
         // Periksa
-        require(block.timestamp >= k.batasWaktu, "Belum lewat batas waktu");
-        require(k.terkumpul < k.target || masaCairHabis(id), "Target tercapai");
+        require(block.timestamp >= k.batasWaktu, "Project has not ended yet");
+        require(k.terkumpul < k.target || masaCairHabis(id), "Goal was reached");
         uint256 jumlah = sumbangan[id][msg.sender];
-        require(jumlah > 0, "Tidak ada sumbangan");
+        require(jumlah > 0, "No gift to take back");
 
         // Catat
         sumbangan[id][msg.sender] = 0;
@@ -89,7 +89,7 @@ contract Relize {
 
         // Kirim
         (bool ok, ) = msg.sender.call{value: jumlah}("");
-        require(ok, "Gagal kirim");
+        require(ok, "Transfer failed");
     }
 
     /// Target tercapai, tetapi penyelenggara tidak pernah mencairkan sampai masanya habis.
