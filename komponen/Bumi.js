@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { persenDana, tanggal, uang } from '@/lib/format';
-import { LABEL_KATEGORI, WARNA_KATEGORI } from '@/lib/konfigurasi';
+import { LABEL_KATEGORI, LEWAT_KONTRAK, WARNA_KATEGORI } from '@/lib/konfigurasi';
 import Ikon from './Ikon';
 import LembarKampanye from './LembarKampanye';
 import pakaiBumi from './pakaiBumi';
@@ -254,7 +254,7 @@ export default function Bumi({ kampanye, fokus, pesan, peran }) {
 
         <div className="babak judul-utama" ref={babak.judul}>
           <JudulBergiliran teks="Small steps, big impact" />
-          <p>Fund real projects anywhere on Earth, and follow every gift to where it lands.</p>
+          <p>{LEWAT_KONTRAK ? 'Fund real projects anywhere on Earth. If a project misses its goal, you get your gift back.' : 'Fund real projects anywhere on Earth, and follow every gift to where it lands.'}</p>
         </div>
         <div className="babak jelajah" ref={babak.jelajah}>
           <button type="button" className="tombol" onClick={() => keGlobe('smooth')}>Explore projects</button>
@@ -286,6 +286,10 @@ export default function Bumi({ kampanye, fokus, pesan, peran }) {
               </div>
             </section>
           )}
+          <ul className="legenda" aria-label="What the lights mean">
+            {Object.entries(LABEL_KATEGORI).map(([nama, label]) => <li key={nama} style={{ '--j': WARNA_KATEGORI[nama] }}>{label}</li>)}
+            <li className="tinggi"><i /><i /><i />Taller means closer to the goal</li>
+          </ul>
           <div className="zoom">
             <button type="button" onClick={() => perbesar(0.25)} aria-label="Zoom in"><Ikon nama="tambah" /></button>
             <button type="button" onClick={() => perbesar(-0.25)} aria-label="Zoom out"><Ikon nama="kurang" /></button>

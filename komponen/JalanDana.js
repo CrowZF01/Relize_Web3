@@ -2,10 +2,10 @@ import { masihDibuka, tanggal, uang } from '@/lib/format';
 import { LEWAT_KONTRAK } from '@/lib/konfigurasi';
 
 function keadaan(k) {
-  if (!k) return ['Your gift goes into the contract', 'Not to the organiser, and not to Relize. The rules below are code, so nobody can change them later.'];
-  if (k.dana_terkumpul >= k.target_dana) return ['Goal reached', 'The organiser can withdraw now. Extra gifts still count until the end date.'];
-  if (!masihDibuka(k)) return ['Goal missed', 'Everyone who gave can take their gift back.'];
-  return ['Held by the contract', `${uang(k.dana_terkumpul)} is waiting here until ${tanggal(k.deadline)}. Nobody can touch it yet, not even the organiser.`];
+  if (!k) return ['Your gift goes into a locked box', 'Not to the organiser, and not to Relize. The rules below cannot be changed later.'];
+  if (k.dana_terkumpul >= k.target_dana) return ['Goal reached', 'The organiser can take the money out now. Extra gifts still count until the end date.'];
+  if (!masihDibuka(k)) return ['Goal missed', 'Everyone who gave can take their gift back now.'];
+  return ['Waiting in a locked box', `${uang(k.dana_terkumpul)} is in it now. Until the goal is reached, nobody can take it out, not even the organiser. The project ends on ${tanggal(k.deadline)}.`];
 }
 
 // Aturan uangnya. Dengan kontrak: satu tempat, lalu bercabang dua (sama dengan kontrak/Relize.sol).
@@ -28,11 +28,11 @@ export default function JalanDana({ kampanye = null }) {
       <div className="kini menyala"><h3><i className="lampu" />{judul}</h3><p>{isi}</p></div>
       <div className={tercapai ? 'menyala' : undefined}>
         <h3>If the goal is reached</h3>
-        <p>The organiser can withdraw. If they do not within 30 days after the end date, you can take your gift back.</p>
+        <p>The box opens for the organiser. If they leave the money there for 30 days after the end date, you can take your gift back.</p>
       </div>
       <div className={gagal ? 'menyala' : undefined}>
         <h3>If the goal is missed</h3>
-        <p>You take back your full gift yourself. No request, no waiting for approval.</p>
+        <p>You take back all of it yourself. There is no form, and nobody to ask.</p>
       </div>
     </div>
   );

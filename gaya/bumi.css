@@ -348,6 +348,66 @@
     color: var(--fajar);
   }
 
+  /* Arti warna dan tinggi cahaya, di bawah globe */
+  .legenda {
+    position: absolute;
+    left: calc(69vw - max(var(--tepi), (100vw - 1500px) / 2));
+    bottom: max(4.5vh, 22px);
+    display: flex;
+    gap: 20px;
+    padding: 11px 22px;
+    border-radius: 99px;
+    background: var(--kaca);
+    box-shadow: inset 0 0 0 1px var(--garis);
+    font-weight: 600;
+    font-size: 0.86rem;
+    white-space: nowrap;
+    color: #d6def6;
+    list-style: none;
+    translate: -50%;
+    opacity: calc(1 - var(--dekat, 0));
+    pointer-events: none;
+  }
+
+  .legenda li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .legenda li:not(.tinggi)::before {
+    content: "";
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--j);
+    box-shadow: 0 0 10px var(--j);
+  }
+
+  .legenda .tinggi {
+    gap: 3px;
+    padding-left: 20px;
+    border-left: 1px solid var(--garis);
+  }
+
+  .legenda .tinggi i {
+    align-self: flex-end;
+    width: 3px;
+    height: 6px;
+    margin-bottom: 5px;
+    border-radius: 3px;
+    background: linear-gradient(transparent, #fff);
+  }
+
+  .legenda .tinggi i:nth-child(2) {
+    height: 10px;
+  }
+
+  .legenda .tinggi i:nth-child(3) {
+    height: 15px;
+    margin-right: 6px;
+  }
+
   /* ─── FOTO YANG TERBIT DARI CAHAYA ─── */
   .foto-globe {
     --muat: 400px;
@@ -432,6 +492,18 @@
 
     .kartu-globe {
       margin-top: 14px;
+    }
+  }
+
+  @media (max-width: 1180px) {
+    .legenda .tinggi {
+      display: none;
+    }
+  }
+
+  @media (max-width: 960px) {
+    .legenda {
+      display: none;
     }
   }
 

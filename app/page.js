@@ -1,18 +1,36 @@
 import '@/gaya/beranda.css';
 import '@/gaya/bumi.css';
 import '@/gaya/rinci.css';
+import '@/gaya/cerita.css';
+import AlurHadiah from '@/komponen/AlurHadiah';
 import Bingkai from '@/komponen/Bingkai';
+import Bukti from '@/komponen/Bukti';
 import Bumi from '@/komponen/Bumi';
+import CobaCurang from '@/komponen/CobaCurang';
 import DaftarKampanye from '@/komponen/DaftarKampanye';
 import JalanDana from '@/komponen/JalanDana';
-import Jejak from '@/komponen/Jejak';
+import Pengamat from '@/komponen/Pengamat';
+import Penutup from '@/komponen/Penutup';
 import Riwayat from '@/komponen/Riwayat';
 import { akunSaya, jejakDonasi, kampanyeDibuka, riwayatSaya } from '@/lib/data';
 import { persenDana, urlFoto } from '@/lib/format';
-import { LEWAT_KONTRAK, MODE_CONTOH } from '@/lib/konfigurasi';
+import { LEWAT_KONTRAK } from '@/lib/konfigurasi';
 import { bacaFilter } from '@/lib/saring';
 
 const MAKS_DI_GLOBE = 120;
+
+// Angka untuk bagian bukti, dihitung dari kampanye yang sedang dibuka
+function angkaBukti(semua) {
+  const total = semua.reduce((n, k) => n + Number(k.dana_terkumpul), 0);
+  const tercapai = semua.filter((k) => k.dana_terkumpul >= k.target_dana).length;
+  return [
+    LEWAT_KONTRAK ? { label: 'given so far', nilai: total, desimal: 2, akhiran: ' ETH' } : { label: 'given so far', nilai: total, awalan: 'Rp', lebar: true },
+    { label: 'projects open now', nilai: semua.length },
+    ...(LEWAT_KONTRAK
+      ? [{ label: 'taken by Relize as a fee', nilai: 0, akhiran: '%' }, { label: 'people at Relize who can touch the money', nilai: 0 }]
+      : [{ label: tercapai === 1 ? 'project reached its goal' : 'projects reached their goal', nilai: tercapai }]),
+  ];
+}
 
 export default async function Beranda({ searchParams }) {
   const parameter = await searchParams;
@@ -35,23 +53,35 @@ export default async function Beranda({ searchParams }) {
           pesan={koin && akun ? 'Your gift is sent. The organiser will check your proof of transfer.' : null}
         />
 
-        <section className="isi" id="projects">
-          <DaftarKampanye kampanye={ringkas} filterAwal={bacaFilter(parameter)} />
-        </section>
-
-        <section className="isi cara" id="how">
-          <h2>Where your gift goes</h2>
-          <p>{LEWAT_KONTRAK ? 'The rules sit in a smart contract, so they work the same way for every project.' : 'Every gift follows the same three steps.'}</p>
-          <JalanDana />
-        </section>
-
-        {jejak.length > 0 && (
-          <section className="isi">
-            <h2>Latest gifts</h2>
-            <p className="ket-jejak">{MODE_CONTOH ? 'Sample gifts, to show how the public trail looks.' : 'Gifts that were checked and accepted. Donor names are partly hidden.'}</p>
-            <Jejak isi={jejak} denganJudul />
+        <div className="bawah-bumi">
+          <section className="isi" id="projects">
+            <DaftarKampanye kampanye={ringkas} filterAwal={bacaFilter(parameter)} />
           </section>
-        )}
+
+          <section className="isi cara" id="how">
+            <h2 data-muncul="">Where your gift goes</h2>
+            <p className="pengantar" data-muncul="" style={{ '--i': 1 }}>{LEWAT_KONTRAK ? 'Follow one gift from start to finish. There are only two ways it can end.' : 'Every gift follows the same three steps.'}</p>
+            {LEWAT_KONTRAK ? <AlurHadiah /> : <JalanDana />}
+          </section>
+
+          {jejak.length > 0 && (
+            <section className="isi" id="proof">
+              <Bukti donasi={jejak} angka={angkaBukti(semua)} />
+            </section>
+          )}
+
+          {LEWAT_KONTRAK && (
+            <section className="isi" id="trust">
+              <h2 data-muncul="">Go on, try to cheat</h2>
+              <p className="pengantar" data-muncul="" style={{ '--i': 1 }}>A locked box is only worth something if it stays shut. Here are four tricks, played against the same rules as our contract.</p>
+              <CobaCurang />
+              <p className="jujur" data-muncul=""><strong>What the box cannot do:</strong> it cannot see how an organiser spends the money after they take it out. Look at who runs a project before you give.</p>
+            </section>
+          )}
+
+          <Penutup />
+        </div>
+        <Pengamat />
       </main>
       {riwayat && <Riwayat donasi={riwayat} />}
     </Bingkai>

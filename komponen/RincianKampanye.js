@@ -35,7 +35,7 @@ export default function RincianKampanye({ kampanye, deskripsi, jejak, foto, kemb
             <div><dt>{dibuka ? 'Ends' : 'Ended'}</dt><dd>{tanggal(k.deadline)}</dd></div>
           </dl>
           {!dibuka ? <p className="info-status">This project has ended.</p>
-            : LEWAT_KONTRAK ? <BeriContoh saatMemberi={memberi} />
+            : LEWAT_KONTRAK ? <BeriContoh judul={k.judul} saatMemberi={memberi} />
               : peran === 'pengelola' ? <p className="info-status">Sign in with a donor account to give.</p>
                 : <Link href={`/kampanye/${k.id}/donasi`} className="tombol tombol-penuh">{peran ? 'Give to this project' : 'Sign in to give'}</Link>}
         </aside>

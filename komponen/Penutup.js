@@ -1,0 +1,77 @@
+'use client';
+
+import { useEffect, useRef } from 'react';
+import Link from 'next/link';
+import { LEWAT_KONTRAK } from '@/lib/konfigurasi';
+
+const KALIMAT = LEWAT_KONTRAK
+  ? 'You should not have to trust a stranger with your money. So here, nobody holds it. The rules do.'
+  : 'You should not have to wonder where your money went. So here, every gift is checked, and everyone can follow it.';
+const CERITA = LEWAT_KONTRAK ? [
+  ['The problem', 'When you give online, you rarely see where the money waits, or who can reach it.'],
+  ['What we did', 'We took ourselves out of the middle. A locked box holds every gift, and it follows the same rules for everyone.'],
+  ['What you get', 'Your gift reaches a funded project, or it comes back to you.'],
+] : [
+  ['The problem', 'When you give online, you rarely see whether the money arrived.'],
+  ['What we did', 'Every transfer is matched with its proof before it counts.'],
+  ['What you get', 'A public trail of accepted gifts that anyone can read.'],
+];
+
+// Bagian akhir beranda: kalimat yang menyala kata demi kata saat digulir, lalu bumi yang terbit di balik ajakan terakhir.
+export default function Penutup() {
+  const wadah = useRef(null);
+
+  useEffect(() => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+    const e = wadah.current;
+    const kalimat = e.querySelector('.kalimat');
+    const kata = [...kalimat.children];
+    const ajakan = e.querySelector('.ajakan');
+    let nomor = 0;
+    let [kini, bit] = [null, null];             // nilai yang tergambar, mengejar posisi gulir supaya geraknya halus
+    const batasi = (x) => Math.min(1, Math.max(0, x));
+    const gambar = () => {
+      const h = window.innerHeight;
+      const a = kalimat.getBoundingClientRect();
+      const b = ajakan.getBoundingClientRect();
+      const tujuKata = batasi((h * 0.88 - a.top) / (a.height + h * 0.34));
+      const tujuBit = batasi((h - b.top) / Math.min(b.height, h));
+      kini = kini === null ? tujuKata : kini + (tujuKata - kini) * 0.14;
+      bit = bit === null ? tujuBit : bit + (tujuBit - bit) * 0.14;
+      kata.forEach((k, i) => { k.style.opacity = (0.16 + 0.84 * batasi(kini * (kata.length + 5) - i) / 1).toFixed(3); });
+      ajakan.style.setProperty('--terbit', (1 - (1 - bit) ** 2).toFixed(4));
+      nomor = Math.abs(tujuKata - kini) + Math.abs(tujuBit - bit) > 0.0008 ? requestAnimationFrame(gambar) : 0;
+    };
+    const bangun = () => { if (!nomor) nomor = requestAnimationFrame(gambar); };
+    // Hanya bekerja selama bagiannya dekat dengan layar
+    const pengamat = new IntersectionObserver(([x]) => {
+      window.removeEventListener('scroll', bangun);
+      if (x.isIntersecting) { window.addEventListener('scroll', bangun, { passive: true }); bangun(); }
+    }, { rootMargin: '20% 0px' });
+    pengamat.observe(e);
+    window.addEventListener('resize', bangun);
+    return () => { pengamat.disconnect(); cancelAnimationFrame(nomor); window.removeEventListener('scroll', bangun); window.removeEventListener('resize', bangun); };
+  }, []);
+
+  return (
+    <div className="penutup" ref={wadah}>
+      <section className="isi">
+        <h2 className="kalimat" aria-label={KALIMAT}>{KALIMAT.split(' ').flatMap((k, i) => [<span key={i} aria-hidden="true">{k}</span>, ' '])}</h2>
+        <dl className="cerita-kita">
+          {CERITA.map(([judul, teks], i) => <div key={judul} data-muncul="" style={{ '--i': i }}><dt>{judul}</dt><dd>{teks}</dd></div>)}
+        </dl>
+        {LEWAT_KONTRAK && <p className="belum" data-muncul=""><strong>Not finished yet.</strong> This site is a demo. The contract is written but not live, so no real money moves here.</p>}
+      </section>
+      <section className="ajakan">
+        <div className="ufuk" aria-hidden="true"><img src="/bumi/ufuk.webp" alt="" width="2400" height="900" loading="lazy" /></div>
+        <div className="ajakan-isi">
+          <h2>Somewhere down there, someone needs a small step</h2>
+          <div className="ajakan-tombol">
+            <a href="#projects" className="tombol">Find a project</a>
+            <Link href="/panel/baru" className="tombol tombol-garis">Start your own</Link>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}

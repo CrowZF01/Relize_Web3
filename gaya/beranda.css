@@ -280,8 +280,7 @@
     scroll-margin-top: -12px;
   }
 
-  .cara > p,
-  .ket-jejak {
+  .pengantar {
     max-width: 60ch;
     margin: 10px 0 28px;
     color: var(--pudar);

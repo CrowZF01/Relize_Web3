@@ -19,6 +19,7 @@ export default async function Bingkai({ kelas = '', masuk = false, children }) {
             <nav>
               <Link href="/#projects" className="lebar">Projects</Link>
               <Link href="/#how" className="lebar">How it works</Link>
+              <Link href="/#proof" className="lebar">Proof</Link>
               {akun?.peran !== 'donatur' && <Link href="/panel/baru" className="lebar">Start a project</Link>}
               {akun?.peran === 'donatur' && <Link href="/?riwayat=1" scroll={false}>History</Link>}
               {akun?.peran === 'pengelola' && <Link href="/panel">Panel</Link>}
