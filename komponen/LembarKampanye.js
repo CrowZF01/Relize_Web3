@@ -1,16 +1,70 @@
 'use client';
 
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { createPortal } from 'react-dom';
+import { createPortal, flushSync } from 'react-dom';
 import Ikon from './Ikon';
 import RincianKampanye from './RincianKampanye';
 
 const TOTAL = 1120;          // milidetik, lama seluruh urutan membuka
-const BALIK = -1.5;          // menutup = urutan yang sama diputar mundur, sedikit lebih cepat
-const HALUS = 'cubic-bezier(.4,0,.12,1)';
+const BALIK = -1.3;          // menutup = urutan yang sama diputar mundur, sedikit lebih cepat
+const HALUS = 'cubic-bezier(.62,0,.3,1)';         // pelan di kedua ujungnya, jadi mulus saat membuka maupun menutup
 const kepala = () => document.querySelector('.beranda .atas');
+// Fokus dipindahkan dengan kode. Bingkai kuningnya hanya perlu tampak untuk yang memakai keyboard.
+function fokuskan(e, bingkai) {
+  if (!bingkai) {
+    e.dataset.senyap = '';
+    e.addEventListener('blur', () => delete e.dataset.senyap, { once: true });
+  }
+  e.focus({ preventScroll: true });
+}
 const diDepanGlobe = ({ babak }) => babak.parentElement.getBoundingClientRect().bottom > window.innerHeight * 0.5;
 const TIBA = 'cubic-bezier(.16,.9,.25,1)';
+
+// Foto kartu di daftar menjadi foto halaman kampanye, dan sebaliknya. Kartu aslinya disembunyikan selama terbang,
+// digantikan fotonya sendiri dan salinan tulisannya, yang di awal persis menutupi kartu itu.
+function terbangDariKartu({ e, tambah, sampul, tuju, kartu, elemenKartu }) {
+  const LAMA = 740;
+  const gambar = elemenKartu.querySelector('img');
+  const [nw, nh] = [gambar.naturalWidth || 3, gambar.naturalHeight || 2];
+  const s1 = Math.max(tuju.width / nw, tuju.height / nh);
+  const s2 = Math.max(kartu.width / nw, kartu.height / nh) * (Number(getComputedStyle(gambar).scale) || 1);
+  const [w, h] = [nw * s1, nh * s1];
+  const k = s2 / s1;
+  const tengah = (r) => [r.left + r.width / 2, r.top + r.height / 2];
+  const letak = (r, s) => `translate(${tengah(r)[0] - (w * s) / 2}px,${tengah(r)[1] - (h * s) / 2}px) scale(${s})`;
+  const potong = (r, s, sudut) => `inset(${(h - r.height / s) / 2}px ${(w - r.width / s) / 2}px round ${sudut / s}px)`;
+
+  const wadah = document.createElement('div');
+  wadah.className = 'terbang';
+  wadah.setAttribute('aria-hidden', 'true');
+  const foto = new Image();
+  foto.src = gambar.currentSrc || gambar.src;
+  foto.style.cssText = `width:${w}px;height:${h}px`;
+  const tulisan = elemenKartu.cloneNode(true);
+  tulisan.querySelector('img').remove();
+  tulisan.inert = true;
+  tulisan.style.cssText = `--j:${elemenKartu.style.getPropertyValue('--j')};left:${kartu.left}px;top:${kartu.top}px;width:${kartu.width}px;height:${kartu.height}px`;
+  wadah.append(foto, tulisan);
+  e.append(wadah);
+
+  // Kartu yang sedang miring di samping dilebur sebentar, karena salinannya tegak
+  const miring = Math.abs(Number(elemenKartu.style.getPropertyValue('--d'))) > 0.02;
+  if (miring) {
+    tambah(wadah, [{ opacity: 0 }, { opacity: 1 }], 0, 150);
+    tambah(elemenKartu, [{ opacity: getComputedStyle(elemenKartu).opacity }, { opacity: 0 }], 60, 150);
+  } else tambah(elemenKartu, [{ visibility: 'hidden' }, { visibility: 'hidden' }], 0, TOTAL);
+
+  tambah(foto, [{ transform: letak(kartu, k), clipPath: potong(kartu, k, 22) }, { transform: letak(tuju, 1), clipPath: potong(tuju, 1, 20) }], 0, LAMA, HALUS);
+  const [dx, dy] = tengah(tuju).map((x, i) => x - tengah(kartu)[i]);
+  tambah(tulisan, [{ transform: 'none' }, { transform: `translate(${dx}px,${dy}px)` }], 0, LAMA, HALUS);
+  tambah(tulisan, [{ opacity: 1 }, { opacity: 0 }], 0, 330);
+
+  // Foto yang sebenarnya menggantikan saat letaknya sudah sama, lalu cahaya bingkainya menyala
+  tambah(sampul, [{ visibility: 'hidden' }, { visibility: 'hidden', offset: 0.999 }, { visibility: 'visible' }], 0, LAMA);
+  tambah(sampul, [{ boxShadow: '0 0 0 0 transparent, 0 0 0 0 transparent' }, {}], LAMA, TOTAL - LAMA, 'ease-out');
+  tambah(foto, [{ visibility: 'visible' }, { visibility: 'hidden' }], LAMA + 20, 1);
+  return wadah;
+}
 
 // Halaman kampanye yang terbuka di atas globe.
 // Urutannya: tulisan globe hilang -> foto membesar dan latar menutup -> isi halaman naik.
@@ -35,6 +89,7 @@ export default function LembarKampanye({ kampanye, buka, globe, saatMulai, saatT
     const e = elemen.current;
     const { foto, babak, titik } = globe();
     const semua = [];
+    semua.sementara = null;
     const tambah = (target, langkah, delay, duration, easing = 'ease-in-out') => {
       if (target) semua.push(target.animate(langkah, { delay, duration, easing, fill: 'both', endDelay: TOTAL - delay - duration }));
     };
@@ -45,7 +100,8 @@ export default function LembarKampanye({ kampanye, buka, globe, saatMulai, saatT
     const tuju = sampul.getBoundingClientRect();
     const layar = babak.parentElement.getBoundingClientRect();
     const diGlobe = diDepanGlobe(globe());
-    const kartu = document.querySelector(`.kampanye[data-kampanye="${kampanye.id}"]:not([inert])`)?.getBoundingClientRect();
+    const elemenKartu = document.querySelector(`.kampanye[data-kampanye="${kampanye.id}"]:not([inert])`);
+    const kartu = elemenKartu?.getBoundingClientRect();
     const dariKartu = !diGlobe && kartu?.bottom > 60 && kartu.top < window.innerHeight;
 
     if (diGlobe) {
@@ -53,23 +109,13 @@ export default function LembarKampanye({ kampanye, buka, globe, saatMulai, saatT
       tambah(foto.querySelector('.tali'), [{ opacity: 1 }, { opacity: 0 }], 0, 180);
       tambah(bingkai, [{ visibility: 'hidden' }, { visibility: 'hidden' }], 0, TOTAL);
     }
-    tambah(e.querySelector('.latar'), [{ opacity: 0 }, { opacity: 1 }], 120, 400);
+    tambah(e.querySelector('.latar'), [{ opacity: 0 }, { opacity: 1 }], 100, 380);
 
     // Foto berangkat dari bingkainya di globe. Kalau fotonya belum muncul, ia lahir dari titik cahaya kampanyenya.
     let awal = { transform: 'scale(.96)', opacity: 0 };
     let k = 1;
     if (dariKartu) {
-      // Di kartu, fotonya terpotong mengikuti bentuk kartu. Potongannya membuka selama foto berpindah.
-      k = Math.max(kartu.width / tuju.width, kartu.height / tuju.height);
-      const [w, h] = [tuju.width * k, tuju.height * k];
-      const [x, y] = [(w - kartu.width) / 2, (h - kartu.height) / 2];
-      const pindah = `translate(${kartu.left - x - tuju.left}px,${kartu.top - y - tuju.top}px) scale(${k})`;
-      const potong = `inset(${y / k}px ${x / k}px round ${22 / k}px)`;
-      tambah(sampul, [
-        { transform: pindah, clipPath: potong, opacity: 0 },
-        { opacity: 1, offset: 0.14 },
-        { transform: 'none', clipPath: 'inset(-90px round 110px)', opacity: 1 },
-      ], 0, 760, HALUS);
+      semua.sementara = terbangDariKartu({ e, tambah, sampul, tuju, kartu, elemenKartu });
     } else if (diGlobe && tampak) {
       k = mula.width / tuju.width;
       awal = { transform: `translate(${mula.left - tuju.left}px,${mula.top - tuju.top}px) scale(${k})`, opacity: 1 };
@@ -79,7 +125,7 @@ export default function LembarKampanye({ kampanye, buka, globe, saatMulai, saatT
     }
     if (!dariKartu) tambah(sampul, [{ ...awal, borderRadius: `${16 / k}px` }, ...(awal.opacity ? [] : [{ opacity: 1, offset: 0.3 }]), { transform: 'none', opacity: 1, borderRadius: '20px' }], 60, 720, HALUS);
     e.querySelectorAll('[data-naik]').forEach((x, i) => {
-      tambah(x, [{ opacity: 0, transform: 'translateY(22px)' }, { opacity: 1, transform: 'none' }], 400 + Math.min(i, 6) * 42, 460, TIBA);
+      tambah(x, [{ opacity: 0, transform: 'translateY(22px)' }, { opacity: 1, transform: 'none' }], 480 + Math.min(i, 6) * 34, 430, TIBA);
     });
     return semua;
   }
@@ -98,14 +144,17 @@ export default function LembarKampanye({ kampanye, buka, globe, saatMulai, saatT
     akar.style.paddingRight = `${window.innerWidth - akar.clientWidth}px`;
     akar.style.overflow = 'hidden';
     belakang.forEach((x) => { x.inert = true; });
-    elemen.current.querySelector('.tombol-kembali').focus({ preventScroll: true });
+    const tombol = elemen.current.querySelector('.tombol-kembali');
+    fokuskan(tombol, fokus?.matches(':focus-visible'));
     return () => {
+      // Menunggu animasinya dilepas dulu, karena kartu yang masih tersembunyi tidak bisa menerima fokus
+      const bingkai = tombol.matches(':focus-visible') && !('senyap' in tombol.dataset);
+      queueMicrotask(() => { if (!tombol.isConnected && fokus?.isConnected && fokus !== document.body) fokuskan(fokus, bingkai); });
       akar.style.paddingRight = '';
       akar.style.overflow = '';
       belakang.forEach((x) => { x.inert = false; });
       kepala().classList.remove('di-lembar');
       document.title = judul;
-      fokus?.focus?.({ preventScroll: true });
       document.removeEventListener('click', catat);
       if (bagian) setTimeout(() => document.getElementById(bagian)?.scrollIntoView(), 60);
     };
@@ -126,9 +175,13 @@ export default function LembarKampanye({ kampanye, buka, globe, saatMulai, saatT
       if (buka) saatMulai();
       semua[0].onfinish = () => {
         const terbuka = semua[0].playbackRate > 0;
-        if (!terbuka) akhir.current();
+        // Lembarnya harus sudah hilang sebelum animasinya dilepas. Kalau tidak, ia tampak penuh lagi selama satu frame.
+        if (!terbuka) flushSync(() => akhir.current());
         semua.forEach((a) => a.cancel());
+        semua.sementara?.remove();
         gerak.current = null;
+        // Selagi tertutup lembar, kartunya diputar ke tengah, supaya nanti fotonya pulang ke kartu yang tegak
+        if (terbuka) document.dispatchEvent(new CustomEvent('kampanye-dibuka', { detail: kampanye.id }));
       };
       if (!buka) semua.forEach((a) => { a.currentTime = TOTAL; });
     }

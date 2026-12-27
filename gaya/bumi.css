@@ -478,6 +478,28 @@
     background: var(--langit);
   }
 
+  /* Foto dan tulisan kartu selama berpindah dari daftar ke halaman kampanye (LembarKampanye.js) */
+  .terbang {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .terbang > img {
+    position: absolute;
+    left: 0;
+    top: 0;
+    max-width: none;
+    transform-origin: 0 0;
+    will-change: transform;
+  }
+
+  .terbang > .kampanye {
+    background: none;
+    transform: none;
+  }
+
   .lembar-isi {
     position: relative;
     max-width: calc(var(--lebar) + 2 * var(--tepi));

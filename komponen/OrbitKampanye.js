@@ -75,6 +75,20 @@ export default function OrbitKampanye({ kampanye }) {
   };
 
   useLayoutEffect(gambar, [gambar, tengah]);
+  // Kampanye yang sedang dibuka langsung dibawa ke tengah. Saat itu daftarnya tertutup, jadi perpindahannya tidak terlihat.
+  useEffect(() => {
+    const bawa = ({ detail }) => {
+      const i = kampanye.findIndex((k) => k.id === detail);
+      if (i < 0) return;
+      let selisih = i - sisaBagi(Math.round(g.tuju), n);
+      if (melingkar && Math.abs(selisih) > n / 2) selisih -= Math.sign(selisih) * n;
+      g.tuju = g.pos = Math.round(g.tuju) + selisih;
+      setTengah(g.pos);
+      gambar();
+    };
+    document.addEventListener('kampanye-dibuka', bawa);
+    return () => document.removeEventListener('kampanye-dibuka', bawa);
+  }, [g, n, melingkar, kampanye, gambar]);
   // Kartu datang berputar saat pertama tampil dan saat hasil pencarian berganti
   useEffect(() => {
     putar();

@@ -154,7 +154,7 @@
     box-shadow: none;
   }
 
-  .kampanye:has(a:focus-visible) {
+  .kampanye:has(a:focus-visible:not([data-senyap])) {
     outline: 3px solid var(--fajar);
     outline-offset: 3px;
   }
