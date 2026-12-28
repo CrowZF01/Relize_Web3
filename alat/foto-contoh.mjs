@@ -26,7 +26,7 @@ const FOTO = [
   [20, 'island', '1656071855457-7bdabdd58e7e', 'imcolourblind'],
 ];
 // Foto besar untuk halaman proyek, foto kecil untuk globe dan kartu
-const UKURAN = { hd: 'w=1600&h=1067&q=78', kecil: 'w=840&h=560&q=68' };
+const UKURAN = { hd: 'w=1600&h=1067&q=62', kecil: 'w=840&h=560&q=58' };
 
 const folder = 'public/contoh';
 for (const jenis of Object.keys(UKURAN)) await mkdir(`${folder}/${jenis}`, { recursive: true });

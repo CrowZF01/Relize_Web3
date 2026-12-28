@@ -1,6 +1,7 @@
 'use client';
 
 import { useLayoutEffect, useRef } from 'react';
+import { tenang } from '@/lib/tenang';
 
 // Memasang bumi 3D ke dalam elemen, dan membersihkannya saat pindah halaman.
 // Three.js baru diunduh di sini, sehingga teks halaman tampil lebih dulu.
@@ -21,7 +22,7 @@ export default function pakaiBumi(tempat, buatOpsi) {
 
     import('@/lib/tiga/bumi')
       .then(({ buatBumi }) => (signal.aborted ? null : buatBumi({
-        canvas, signal, diam: matchMedia('(prefers-reduced-motion: reduce)').matches, ...lain,
+        canvas, signal, diam: tenang(), ...lain,
       })))
       .then((b) => {
         if (!b) return;

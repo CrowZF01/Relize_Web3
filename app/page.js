@@ -2,6 +2,7 @@ import '@/gaya/beranda.css';
 import '@/gaya/bumi.css';
 import '@/gaya/rinci.css';
 import '@/gaya/cerita.css';
+import Link from 'next/link';
 import AlurHadiah from '@/komponen/AlurHadiah';
 import Bingkai from '@/komponen/Bingkai';
 import Bukti from '@/komponen/Bukti';
@@ -79,7 +80,7 @@ export default async function Beranda({ searchParams }) {
               <h2 data-muncul="">Go on, try to cheat</h2>
               <p className="pengantar" data-muncul="" style={{ '--i': 1 }}>A locked box is only worth something if it stays shut. Here are four tricks, played against the rules of our contract.</p>
               <CobaCurang sasaran={semua.find((k) => k.rantai && keadaan(k.rantai) === 'menggalang')?.rantai} terkunci={semua.reduce((n, k) => n + (k.rantai?.saldo ?? 0), 0)} />
-              <p className="jujur" data-muncul=""><strong>What the box cannot do:</strong> it cannot tell whether a photo is honest. That is why you get time to look at the proof, and why half of the money waits until the last stage.</p>
+              <p className="jujur" data-muncul=""><strong>What the box cannot do:</strong> it cannot tell whether a photo is honest. That is why you get time to look at the proof, and why half of the money waits until the last stage. <Link href="/about">Read what else it cannot do</Link></p>
             </section>
           )}
 

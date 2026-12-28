@@ -8,7 +8,7 @@ import MenungguTinjauan from '@/komponen/MenungguTinjauan';
 import RincianKampanye from '@/komponen/RincianKampanye';
 import { akunSaya, jejakDonasi, satuKampanye } from '@/lib/data';
 import { WARNA_KATEGORI } from '@/lib/konfigurasi';
-import { masihDibuka } from '@/lib/format';
+import { masihDibuka, urlFoto } from '@/lib/format';
 import { ID_BARU } from '@/lib/proyek';
 import { belumDisetujui } from '@/lib/rantai';
 
@@ -18,7 +18,7 @@ const menunggu = async (id) => (/^\d{4,9}$/.test(id) ? belumDisetujui(Number(id)
 export async function generateMetadata({ params }) {
   const { id } = await params;
   const k = await satuKampanye(id);
-  if (k) return { title: k.judul, description: k.sub_judul };
+  if (k) return { title: k.judul, description: k.sub_judul, openGraph: { title: k.judul, description: k.sub_judul, images: [urlFoto(k.gambar)] } };
   return { title: await menunggu(id) ? 'Waiting for a check' : 'Project not found', robots: { index: false } };
 }
 

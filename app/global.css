@@ -146,8 +146,7 @@ textarea {
   border-radius: 4px;
 }
 
-.logo img,
-.bawah img {
+.logo img {
   display: block;
   width: 100%;
   height: auto;
@@ -411,30 +410,195 @@ input[type="file"]::file-selector-button {
   }
 }
 
+/* ─── SARAN (komponen/KotakSaran.js) ─── */
+.saran {
+  width: min(520px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: 26px clamp(20px, 5vw, 32px) 30px;
+  border: 0;
+  border-radius: 24px;
+  background: var(--bidang);
+  color: var(--terang);
+  overflow-y: auto;
+}
+
+.saran::backdrop {
+  background: rgb(2 4 12 / 0.76);
+}
+
+.saran-atas {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.saran .masukan {
+  background: var(--langit);
+}
+
+.saran form > .tombol,
+.saran [role="status"] .tombol {
+  margin-top: 20px;
+}
+
+/* Tidak terlihat orang, tetapi diisi oleh bot */
+.jebakan {
+  position: absolute;
+  left: -9999px;
+}
+
 /* ─── FOOTER ─── */
 .bawah {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 8px 32px;
-  padding: 48px var(--tepi) 0;
+  position: relative;
+  padding: clamp(56px, 9vh, 96px) max(var(--tepi), calc(50% - var(--lebar) / 2)) 26px;
   background: var(--langit-dalam);
-  color: var(--pudar);
   overflow: hidden;
 }
 
-.bawah p {
+/* Langit halamannya menggelap ke dalam footer, tanpa garis batas */
+.berlangit .bawah {
+  padding-top: clamp(96px, 16vh, 170px);
+  background: linear-gradient(transparent, var(--langit-dalam) 62%);
+}
+
+/* Setelah pemandangan bulan, langitnya sudah gelap */
+.berlangit:has(.proyek-jadi) .bawah {
+  padding-top: clamp(48px, 8vh, 80px);
+  background: var(--langit-dalam);
+}
+
+.bawah a,
+.bawah .tombol-teks {
+  color: var(--pudar);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.bawah a:hover,
+.bawah .tombol-teks:hover {
+  color: var(--terang);
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+
+.bawah-isi {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: 40px clamp(40px, 7vw, 110px);
+}
+
+.moto {
+  max-width: 9em;
+  margin-bottom: 26px;
+  font-family: var(--judul);
+  font-weight: 500;
+  font-size: clamp(1.7rem, 3.3vw, 2.7rem);
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+}
+
+.bawah nav {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+}
+
+.bawah nav h2 {
+  margin-bottom: 10px;
+  font-size: 1rem;
+}
+
+.bawah nav a {
+  padding: 7px 0;
+}
+
+.logo-besar {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: clamp(8px, 2vw, 28px);
+  overflow: visible;
+  view-timeline: --fajar block;
+}
+
+.logo-besar .gelap {
+  fill: #141c40;
+}
+
+.logo-besar .pendar {
+  animation: bernapas-pelan 5s ease-in-out infinite alternate;
+}
+
+/* Matahari terbit dari balik atap selama footernya digulir masuk */
+@supports (animation-timeline: view()) {
+  .logo-besar .surya {
+    animation: surya-terbit linear both;
+    animation-timeline: --fajar;
+    animation-range: entry 25% entry 100%;
+  }
+
+  .logo-besar .pendar,
+  .logo-besar .terang {
+    animation: terang-datang linear both;
+    animation-timeline: --fajar;
+    animation-range: entry 55% entry 100%;
+  }
+}
+
+.bawah-akhir {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4px 32px;
+  margin-top: 18px;
   font-size: 0.93rem;
+  color: var(--pudar);
 }
 
-/* Logo raksasa yang terbit dari tepi bawah halaman */
-.bawah .logo-besar {
-  flex: 0 0 100%;
-  margin-top: 28px;
+.bawah-akhir .tombol-teks {
+  font-weight: 500;
+  font-size: inherit;
 }
 
-.bawah .logo-besar img {
-  opacity: 0.16;
+@keyframes bernapas-pelan {
+  to {
+    opacity: 0.55;
+  }
+}
+
+@keyframes surya-terbit {
+  from {
+    transform: translateY(300px);
+  }
+}
+
+@keyframes terang-datang {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (max-width: 760px) {
+  .bawah-isi {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 36px 20px;
+  }
+
+  .bawah-ajakan {
+    grid-column: 1 / -1;
+  }
+
+  .logo-besar {
+    margin-top: 34px;
+  }
+
+  .bawah-akhir {
+    margin-top: 12px;
+  }
 }
 
 /* Judul lokasi dengan titik warna kategori, dan garis kemajuan dana */
@@ -478,6 +642,12 @@ input[type="file"]::file-selector-button {
   stroke-width: 2.4;
   stroke-linecap: round;
   stroke-linejoin: round;
+}
+
+@media (max-width: 1040px) {
+  .atas nav .luas {
+    display: none;
+  }
 }
 
 @media (max-width: 820px) {
@@ -531,6 +701,10 @@ input[type="file"]::file-selector-button {
   inset: -12% -6%;
   background: url("/bumi/langit.webp") 50% 12% / cover;
   animation: hanyut 70s ease-in-out infinite alternate;
+}
+
+.langit-latar[data-jauh] * {
+  animation-play-state: paused;
 }
 
 .langit-latar .aura {
@@ -856,6 +1030,27 @@ input[type="file"]::file-selector-button {
     transition: none !important;
     animation: none !important;
   }
+}
+
+/* Sama, untuk yang mematikannya lewat tombol di footer (komponen/TombolGerak.js) */
+:root[data-tenang] {
+  scroll-behavior: auto;
+}
+
+:root[data-tenang]::view-transition-group(*),
+:root[data-tenang]::view-transition-old(*),
+:root[data-tenang]::view-transition-new(*) {
+  animation: none !important;
+}
+
+:root[data-tenang] * {
+  transition: none !important;
+  animation: none !important;
+}
+
+:root[data-tenang] *::before,
+:root[data-tenang] *::after {
+  animation: none !important;
 }
 
 .tombol:disabled {

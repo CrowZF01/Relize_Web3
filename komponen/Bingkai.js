@@ -3,9 +3,12 @@ import Link from 'next/link';
 import { keluar } from '@/app/aksi';
 import { akunSaya } from '@/lib/data';
 import { LEWAT_KONTRAK } from '@/lib/konfigurasi';
-import { KONTRAK, LINK_KODE, pendek } from '@/lib/kontrak';
+import { LINK_KODE } from '@/lib/kontrak';
+import KotakSaran from './KotakSaran';
 import LangitLatar from './LangitLatar';
+import LogoSurya from './LogoSurya';
 import TombolDompet from './TombolDompet';
+import TombolGerak from './TombolGerak';
 
 // Header dan footer yang sama di semua halaman. kelas menentukan file CSS mana yang berlaku.
 // warna memberi langitnya cahaya senada kategori proyek. Beranda punya langitnya sendiri.
@@ -24,8 +27,9 @@ export default async function Bingkai({ kelas = '', masuk = false, warna, childr
             {akun && <p className="datang">{akun.nama}</p>}
             <nav>
               <Link href="/#projects" className="lebar">Projects</Link>
-              <Link href="/#how" className="lebar">How it works</Link>
-              <Link href="/#proof" className="lebar">Proof</Link>
+              <Link href="/#how" className="lebar luas">How it works</Link>
+              <Link href="/#proof" className="lebar luas">Proof</Link>
+              {LEWAT_KONTRAK && <Link href="/about" className="lebar">Safety</Link>}
               {akun?.peran !== 'donatur' && <Link href="/panel/baru" className="lebar">Start a project</Link>}
               {akun?.peran === 'donatur' && <Link href="/?riwayat=1" scroll={false}>History</Link>}
               {akun?.peran === 'pengelola' && <Link href="/panel">Panel</Link>}
@@ -36,10 +40,34 @@ export default async function Bingkai({ kelas = '', masuk = false, warna, childr
         </ViewTransition>
         {children}
         <footer className="bawah">
-          <p>Small steps, big impact.</p>
-          <p>&copy; {new Date().getFullYear()} Relize. Earth imagery: NASA and <a href="https://www.solarsystemscope.com/textures/" target="_blank" rel="noreferrer">Solar System Scope</a> (CC BY 4.0).</p>
-          {LEWAT_KONTRAK && <p>Contract on Sepolia: <a href={LINK_KODE} target="_blank" rel="noreferrer">{pendek(KONTRAK)}</a></p>}
-          <div className="logo-besar"><img src="/logo/relize.svg" alt="" loading="lazy" /></div>
+          <div className="bawah-isi">
+            <div className="bawah-ajakan">
+              <p className="moto">Small steps, big impact.</p>
+              {LEWAT_KONTRAK && <KotakSaran kelas="tombol tombol-garis" />}
+            </div>
+            <nav aria-label="Explore">
+              <h2>Explore</h2>
+              <Link href="/#projects">Projects</Link>
+              <Link href="/#how">How it works</Link>
+              <Link href="/#proof">Check a gift</Link>
+              {akun?.peran !== 'donatur' && <Link href="/panel/baru">Start a project</Link>}
+            </nav>
+            {LEWAT_KONTRAK && (
+              <nav aria-label="Look inside">
+                <h2>Look inside</h2>
+                <Link href="/about">About and safety</Link>
+                <Link href="/#trust">Try to cheat</Link>
+                <a href={LINK_KODE} target="_blank" rel="noreferrer">Contract on Sepolia</a>
+                <a href="https://github.com/CrowZF01/Relize_Web3" target="_blank" rel="noreferrer">Code on GitHub</a>
+              </nav>
+            )}
+          </div>
+          <LogoSurya />
+          <div className="bawah-akhir">
+            <p>&copy; {new Date().getFullYear()} Relize</p>
+            <p>Earth images: NASA and <a href="https://www.solarsystemscope.com/textures/" target="_blank" rel="noreferrer">Solar System Scope</a> (CC BY 4.0)</p>
+            <TombolGerak />
+          </div>
         </footer>
       </div>
     </ViewTransition>

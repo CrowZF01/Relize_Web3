@@ -3,6 +3,8 @@
 import { useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { LEWAT_KONTRAK } from '@/lib/konfigurasi';
+import { tenang } from '@/lib/tenang';
+import Bulan from './Bulan';
 
 const KALIMAT = LEWAT_KONTRAK
   ? 'You should not have to trust a stranger with your money. So here, nobody holds it. The rules do.'
@@ -17,12 +19,12 @@ const CERITA = LEWAT_KONTRAK ? [
   ['What you get', 'A public trail of accepted gifts that anyone can read.'],
 ];
 
-// Bagian akhir beranda: kalimat yang menyala kata demi kata saat digulir, lalu bumi yang terbit di balik ajakan terakhir.
+// Bagian akhir beranda: kalimat yang menyala kata demi kata saat digulir, lalu bumi yang terbit, dilihat dari bulan.
 export default function Penutup() {
   const wadah = useRef(null);
 
   useEffect(() => {
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+    if (tenang()) return undefined;
     const e = wadah.current;
     const kalimat = e.querySelector('.kalimat');
     const kata = [...kalimat.children];
@@ -63,9 +65,9 @@ export default function Penutup() {
         {LEWAT_KONTRAK && <p className="belum" data-muncul=""><strong>Not finished yet.</strong> The contract is live on Sepolia, a test network, so only test money moves here. Projects marked Sample are there to show the idea.</p>}
       </section>
       <section className="ajakan">
-        <div className="ufuk" aria-hidden="true"><img src="/bumi/ufuk.webp" alt="" width="2400" height="900" loading="lazy" /></div>
+        <Bulan />
         <div className="ajakan-isi">
-          <h2>Somewhere down there, someone needs a small step</h2>
+          <h2>Somewhere on that blue world, someone needs a small step</h2>
           <div className="ajakan-tombol">
             <a href="#projects" className="tombol">Find a project</a>
             <Link href="/panel/baru" className="tombol tombol-garis">Start your own</Link>

@@ -3,6 +3,7 @@
 import { useRef, useState } from 'react';
 import Link from 'next/link';
 import { gambarKartu } from '@/lib/gambarKartu';
+import { tenang } from '@/lib/tenang';
 
 // Kartu donasi yang miring mengikuti kursor, dan bisa diunduh sebagai gambar PNG
 export default function KartuDonasi({ kartu, children }) {
@@ -10,7 +11,7 @@ export default function KartuDonasi({ kartu, children }) {
   const [gagal, setGagal] = useState(false);
 
   function miring(ev) {
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (tenang()) return;
     const k = ev.currentTarget.getBoundingClientRect();
     const x = (ev.clientX - k.left) / k.width;
     const y = (ev.clientY - k.top) / k.height;

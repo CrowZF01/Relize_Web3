@@ -3,6 +3,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal, flushSync } from 'react-dom';
 import { WARNA_KATEGORI } from '@/lib/konfigurasi';
+import { tenang } from '@/lib/tenang';
 import Ikon from './Ikon';
 import LangitLatar from './LangitLatar';
 import RincianKampanye from './RincianKampanye';
@@ -183,7 +184,7 @@ export default function LembarKampanye({ kampanye, buka, globe, saatMulai, saatT
   akhir.current = saatTertutup;
   useLayoutEffect(() => {
     if (!buka) kepala().classList.remove('di-lembar');
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (tenang()) {
       if (!buka) akhir.current();
       return;
     }

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from 'react';
 import { buatAurora } from '@/lib/aurora';
+import { tenang } from '@/lib/tenang';
 
 // Langit yang hidup di belakang halaman: aurora dan kabut yang mengalir (lib/aurora.js), dua lapis bintang, bintang berkelip,
 // bintang jatuh, dan cahaya kecil yang naik. Bintangnya digambar sekali saja, setelah itu hanya digeser oleh CSS.
@@ -50,10 +51,13 @@ export default function LangitLatar({ warna = '#79b1ff', tunda = 0, lengket = fa
       e.querySelector('.aura').before(aurora);
       e.dataset.siap = '';
       // Tanpa WebGL, kabut dari gambar tetap tampil
-      buatAurora(aurora, warna, { diam: matchMedia('(prefers-reduced-motion: reduce)').matches, signal: henti.signal })
+      buatAurora(aurora, warna, { diam: tenang(), signal: henti.signal })
         .then((hasil) => { padamkan = hasil; if (hasil) aurora.dataset.nyala = ''; else aurora.remove(); })
         .catch(() => aurora.remove());
     }, tunda);
+    // Animasinya ikut berhenti selama langitnya di luar layar
+    const tampak = new IntersectionObserver(([x]) => { e.toggleAttribute('data-jauh', !x.isIntersecting); });
+    tampak.observe(e);
     let lebar = window.innerWidth;
     let pewaktu = 0;
     const ukur = () => {
@@ -77,11 +81,12 @@ export default function LangitLatar({ warna = '#79b1ff', tunda = 0, lengket = fa
       ty = 0.5 - ev.clientY / window.innerHeight;
       if (!nomor) nomor = requestAnimationFrame(gerak);
     };
-    const bisa = matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches;
+    const bisa = matchMedia('(hover: hover)').matches && !tenang();
     if (bisa) window.addEventListener('pointermove', kursor, { passive: true });
     return () => {
       clearTimeout(mulai);
       henti.abort();
+      tampak.disconnect();
       padamkan?.();
       aurora.remove();
       clearTimeout(pewaktu);

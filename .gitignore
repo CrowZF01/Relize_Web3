@@ -17,6 +17,7 @@ seed-phrase*
 
 # Catatan, belum dipublikasikan dulu
 *.md
+!/README.md
 
 # Hasil compile smart contract
 artifacts/

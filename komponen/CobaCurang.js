@@ -3,6 +3,7 @@
 import { useRef, useState } from 'react';
 import { uang } from '@/lib/format';
 import { tanyaKontrak } from '@/lib/tanya';
+import { tenang } from '@/lib/tenang';
 
 const PERCOBAAN = [
   { judul: 'Take the money from someone else\u2019s project', jawab: 'Only the person who started the project can open its box.', kode: 'require(msg.sender == k.penyelenggara);', tanya: ['cairkan', 'orang-asing'] },
@@ -31,7 +32,7 @@ export default function CobaCurang({ sasaran = null, terkunci = 0 }) {
     }
     const catat = () => { setPilihan(i); setKe((n) => n + 1); setDicoba((d) => (d.includes(i) ? d : [...d, i])); };
     e.querySelectorAll('.percik, .perisai, .gelombang, .brankas-isi').forEach((x) => x.getAnimations().forEach((a) => a.cancel()));
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { catat(); return; }
+    if (tenang()) { catat(); return; }
 
     // Percikan melesat dari tombol ke perisai, lalu terpental
     const kotak = e.getBoundingClientRect();

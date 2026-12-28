@@ -7,8 +7,8 @@ import { tanggalJakarta, urlFoto } from '@/lib/format';
 import { ambilIpfs, cidDariSidik } from '@/lib/ipfs';
 import { PENYELENGGARA_CONTOH } from '@/lib/kontrak';
 import { bacaCatatan, samaAlamat } from '@/lib/proyek';
+import Bulan from './Bulan';
 import RincianKampanye from './RincianKampanye';
-import Ufuk from './Ufuk';
 
 // Proyek yang belum disetujui. Ceritanya hanya ditampilkan ke pembuatnya dan ke pengelola Relize,
 // supaya orang iseng tidak bisa memakai website ini untuk menampilkan apa saja.
@@ -38,7 +38,7 @@ export default function MenungguTinjauan({ id, r }) {
   }
   return (
     <section className="proyek-jadi">
-      <Ufuk />
+      <Bulan />
       <h1>This project is waiting for a check</h1>
       <p>{!berhak ? 'We look at every new project before we show it here. Please come back later.' : isi === null ? 'Loading your story…' : 'We could not read the story behind this project. It may have been made outside Relize.'}</p>
       <div className="aksi">

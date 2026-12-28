@@ -41,20 +41,26 @@ function terlaluSering(alamat) {
   return lama.length >= 6;
 }
 
-async function untukProyek({ alamat, waktu, tanda }) {
+const TERLALU_BANYAK = `Add up to ${BATAS.foto} photos and one video.`;
+const jumlahWajar = (berkas, maksFoto) => {
+  const foto = berkas.filter((b) => b === 'foto').length;
+  const video = berkas.filter((b) => b === 'video').length;
+  return foto + video === berkas.length && foto <= maksFoto && video <= 1;
+};
+
+async function untukProyek({ alamat, waktu, tanda, berkas = [] }) {
   if (typeof alamat !== 'string' || !/^0x[0-9a-fA-F]{40}$/.test(alamat)) return tolak('That request was not complete.');
+  if (!Array.isArray(berkas) || !jumlahWajar(berkas, BATAS.foto - 1)) return tolak(TERLALU_BANYAK);
   if (!(await tandaTanganSah(alamat, pesanProyek(alamat, waktu), tanda))) return tolak('The signature does not match this wallet. Please try again.', 403);
   if (!(await punyaSaldo(alamat).catch(() => true))) return tolak('Your wallet needs a little test ETH first, to record the project.', 402);
   if (terlaluSering(alamat.toLowerCase())) return tolak('That is a lot of tries. Please wait an hour.', 429);
-  return buatAlamat(`proyek-${alamat.slice(2, 10)}`, ['foto', 'foto', 'catatan']);
+  return buatAlamat(`proyek-${alamat.slice(2, 10)}`, ['foto', 'foto', ...berkas, 'catatan']);     // foto utama, versi kecilnya, lalu yang lain
 }
 
 // Bukti hanya boleh dikirim penyelenggara proyeknya, dan hanya saat tahapnya memang menunggu bukti
 async function untukBukti({ no, tahap, waktu, tanda, berkas }) {
   if (![no, tahap].every(Number.isSafeInteger) || !Array.isArray(berkas)) return tolak('That request was not complete.');
-  const foto = berkas.filter((b) => b === 'foto').length;
-  const video = berkas.filter((b) => b === 'video').length;
-  if (foto + video !== berkas.length || foto > BATAS.foto || video > 1 || foto + video < 1) return tolak('Add one to four photos, or a video.');
+  if (!berkas.length || !jumlahWajar(berkas, BATAS.foto)) return tolak(TERLALU_BANYAK);
 
   const r = await bacaResmi(no);
   if (!r) return tolak('This project does not take proof on this site.', 404);

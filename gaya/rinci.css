@@ -885,90 +885,167 @@
   margin-top: 4px;
 }
 
-.kirim-bukti input[type="file"] {
+.pilih-media {
+  display: grid;
+  gap: 10px;
+  border-radius: 16px;
+  transition: box-shadow 0.2s;
+}
+
+.pilih-media.seret {
+  box-shadow: 0 0 0 6px rgb(255 212 59 / 0.35);
+}
+
+.pilih-media input[type="file"] {
   position: absolute;
   width: 1px;
   height: 1px;
   opacity: 0;
 }
 
-.kirim-bukti label:has(input:focus-visible) {
+.pilih-media label:has(input:focus-visible) {
   outline: 3px solid var(--fajar);
   outline-offset: 2px;
 }
 
 .pilih-foto {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
   gap: 8px;
 }
 
 .pilih-foto > * {
   position: relative;
   aspect-ratio: 1;
-  border: 0;
   border-radius: 12px;
   background: var(--bidang);
   overflow: hidden;
-  cursor: pointer;
 }
 
-.pilih-foto img {
+.pilih-foto.bersampul {
+  grid-template-columns: repeat(auto-fill, minmax(128px, 1fr));
+}
+
+.pilih-foto.bersampul > .satu-foto:first-child {
+  grid-column: 1 / -1;
+  aspect-ratio: 3 / 2;
+}
+
+.satu-foto {
+  animation: datang 0.4s ease-out;
+}
+
+.satu-foto img {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
 
-.pilih-foto button span {
+.satu-foto b,
+.jadi-sampul {
   position: absolute;
-  top: 4px;
-  right: 4px;
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  background: rgb(5 10 30 / 0.8);
-  line-height: 23px;
+  left: 8px;
+  bottom: 8px;
+  padding: 4px 12px;
+  border: 0;
+  border-radius: 99px;
+  background: rgb(5 10 30 / 0.84);
+  font-weight: 600;
+  font-size: 0.82rem;
 }
 
-.tambah-foto {
+.jadi-sampul {
+  cursor: pointer;
+}
+
+.jadi-sampul:hover,
+.buang-foto:hover {
+  background: #fff;
+  color: var(--tinta);
+}
+
+.buang-foto {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 30px;
+  height: 30px;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(5 10 30 / 0.84);
+  font-size: 1.1rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.tambah-foto,
+.pilih-video {
   display: grid;
-  place-items: center;
+  place-content: center;
+  gap: 2px;
+  min-height: 74px;
+  padding: 10px;
+  border-radius: 12px;
+  background: none;
   box-shadow: inset 0 0 0 1px var(--garis);
-  font-weight: 600;
-  font-size: 0.86rem;
   text-align: center;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.tambah-foto small,
+.pilih-video small {
+  font-weight: 400;
+  font-size: 0.86rem;
+  color: var(--pudar);
 }
 
 .tambah-foto:first-child {
   grid-column: 1 / -1;
   aspect-ratio: auto;
-  min-height: 76px;
-  font-size: 1rem;
+  min-height: 92px;
 }
 
-.tambah-foto:hover {
+.tambah-foto:hover,
+.pilih-video:hover {
   background: var(--bidang-terang);
 }
 
 .pilih-video {
   position: relative;
-  display: flex;
-  align-items: center;
 }
 
-.nama-video {
-  display: flex;
+.satu-video {
+  display: grid;
+  grid-template-columns: 104px minmax(0, 1fr) auto;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  font-size: 0.94rem;
+  gap: 14px;
 }
 
-.nama-video span {
+.satu-video video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: 10px;
+  background: #000;
+  object-fit: cover;
+}
+
+.satu-video p {
   overflow: hidden;
+  font-size: 0.94rem;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+.satu-video small {
+  display: block;
+  color: var(--pudar);
+}
+
+.satu-video .lebih {
+  color: var(--koral);
 }
 
 .cerita-bukti {
@@ -1008,49 +1085,138 @@
   overflow-wrap: anywhere;
 }
 
-.foto-foto {
+.galeri {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(6, 1fr);
   gap: 10px;
+  list-style: none;
 }
 
-.foto-foto[data-banyak="1"] {
-  grid-template-columns: 1fr;
+.galeri li {
+  grid-column: span 2;
+  aspect-ratio: 4 / 3;
 }
 
-.foto-foto[data-banyak="3"] > :first-child {
+.galeri[data-banyak="1"] li {
   grid-column: 1 / -1;
+  aspect-ratio: 3 / 2;
 }
 
-.foto-bukti {
+.galeri:is([data-banyak="2"], [data-banyak="4"]) li {
+  grid-column: span 3;
+}
+
+/* Tiga foto atau lebih: yang pertama paling besar */
+.galeri:is([data-banyak="3"], [data-banyak="5"]) li:first-child {
+  grid-column: 1 / -1;
+  aspect-ratio: 2 / 1;
+}
+
+.galeri[data-banyak="3"] li:not(:first-child) {
+  grid-column: span 3;
+}
+
+.galeri button {
+  position: relative;
   display: grid;
-  aspect-ratio: 3 / 2;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border: 0;
   border-radius: 14px;
   background: var(--bidang);
   overflow: hidden;
+  cursor: zoom-in;
 }
 
-.foto-bukti img {
+.galeri :is(img, video) {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
+  transition: scale 0.7s cubic-bezier(0.16, 0.9, 0.25, 1);
   animation: datang 0.6s ease-out;
 }
 
-.foto-bukti.gagal {
-  place-items: center;
-  padding: 12px;
-  font-size: 0.92rem;
-  text-align: center;
+.galeri button:hover :is(img, video) {
+  scale: 1.05;
 }
 
-.bukti-tahap video {
+.galeri span {
+  padding: 12px;
+  font-size: 0.9rem;
+  color: var(--pudar);
+}
+
+.putar-video {
+  position: absolute;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: rgb(5 10 30 / 0.78);
+  box-shadow: inset 0 0 0 1.5px #fff;
+}
+
+.putar-video::after {
+  content: "";
+  position: absolute;
+  left: 23px;
+  top: 18px;
+  border: solid transparent;
+  border-width: 11px 0 11px 18px;
+  border-left-color: #fff;
+}
+
+.galeri-besar {
+  width: min(1100px, 100vw - 24px);
+  max-width: none;
+  max-height: none;
+  margin: auto;
+  border: 0;
+  background: none;
+  color: #fff;
+}
+
+.galeri-besar::backdrop {
+  background: rgb(2 4 12 / 0.9);
+}
+
+.galeri-besar[open] {
+  animation: datang 0.3s ease-out;
+}
+
+.galeri-besar > :is(img, video) {
   display: block;
-  width: 100%;
-  max-height: 460px;
-  border-radius: 14px;
-  background: #000;
+  max-width: 100%;
+  max-height: calc(100dvh - 130px);
+  margin: 0 auto;
+  border-radius: 16px;
+}
+
+.galeri-kemudi {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 18px 0 4px;
+  font-weight: 600;
+}
+
+.galeri-kemudi .panah {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  box-shadow: inset 0 0 0 1px rgb(190 208 255 / 0.4);
+  cursor: pointer;
+}
+
+.galeri-kemudi .panah:hover {
+  background: #fff;
+  color: var(--tinta);
 }
 
 .bukti-tahap .cocok {
@@ -1069,7 +1235,7 @@
   padding-top: clamp(48px, 11vh, 120px);
 }
 
-.proyek-jadi > :not(.ufuk-diam) {
+.proyek-jadi > :not(.bulan) {
   position: relative;
   animation: tiba-isi 0.9s cubic-bezier(0.16, 0.9, 0.25, 1) backwards;
 }
@@ -1103,74 +1269,158 @@
   padding-block: 0;
 }
 
-.ufuk-diam {
+/* ─── PEMANDANGAN DARI BULAN (komponen/Bulan.js) ─── */
+/* --bx, --by: tengah bumi. --mx, --cakrawala: puncak bulan, tempat astronotnya berdiri. */
+.bulan {
+  --bx: 80%;
+  --by: 25%;
+  --mx: 57%;
+  --cakrawala: 60%;
+  --astronot: clamp(240px, 19.5vw, 350px);
   position: absolute;
   inset: 0 calc(50% - 50vw);
   z-index: -1;
   overflow: clip;
-  background: linear-gradient(transparent 55%, var(--langit-dalam) 98%);
+  pointer-events: none;
 }
 
-.bola {
+.ajakan .bulan {
+  inset: 0;
+  z-index: auto;
+}
+
+/* Tanah di bagian bawah menyatu dengan footer */
+.bulan::after {
+  content: "";
   position: absolute;
-  left: 50%;
-  bottom: 0;
-  width: max(100%, 1100px);
-  aspect-ratio: 8 / 3;
-  translate: -50% 0;
+  inset: auto 0 0;
+  height: 26%;
+  background: linear-gradient(transparent, var(--langit-dalam) 96%);
 }
 
-.bola > img {
+.tanah {
+  position: absolute;
+  left: var(--mx);
+  top: var(--cakrawala);
+  width: max(118%, 900px);
+  aspect-ratio: 2;
+  transform: translate(-50%, calc(-5.8% + (1 - var(--terbit, 1)) * 14%));      /* puncaknya ada di 5,8% tinggi gambar */
+}
+
+.tanah img {
   display: block;
   width: 100%;
-  height: 100%;
   max-width: none;
-  -webkit-mask: linear-gradient(#000 52%, transparent 97%);
-  mask: linear-gradient(#000 52%, transparent 97%);
-  animation: terbit-pelan 1.8s cubic-bezier(0.16, 0.9, 0.25, 1) backwards;
+  height: auto;
 }
 
-/* Rasi rumah mengecil menjadi satu cahaya, turun, lalu menyala di bumi */
+.tanah .astronot {
+  position: absolute;
+  left: 50%;
+  top: 6.75%;
+  width: auto;
+  height: var(--astronot);
+  transform: translate(-50%, -81.6%);
+}
+
+/* Bumi terbit dari balik bukit selama bagian ini digulir */
+.bumi-jauh {
+  position: absolute;
+  left: var(--bx);
+  top: var(--by);
+  width: clamp(170px, 19vw, 300px);
+  aspect-ratio: 1;
+  transform: translate(-50%, calc(-50% + (1 - var(--terbit, 1)) * 38vh));
+}
+
+.bumi-jauh::before {
+  content: "";
+  position: absolute;
+  inset: -55%;
+  background: radial-gradient(closest-side, rgb(90 150 255 / 0.30), rgb(90 150 255 / 0.07) 55%, transparent);
+}
+
+.bumi-jauh canvas {
+  position: absolute;
+  inset: -11%;
+  width: 122%;
+  height: 122%;
+  opacity: 0;
+  transition: opacity 1.2s;
+}
+
+.bumi-jauh canvas[data-siap] {
+  opacity: 1;
+}
+
+.galaksi {
+  position: absolute;
+  opacity: 0.85;
+}
+
+.galaksi img {
+  display: block;
+  width: 100%;
+  animation: putar-galaksi 240s linear infinite;
+}
+
+.galaksi.satu {
+  left: 95%;
+  top: 1%;
+  width: clamp(190px, 24vw, 380px);
+  transform: translateX(-50%) rotate(-24deg) scaleY(0.42);
+}
+
+.galaksi.dua {
+  left: 47%;
+  top: 6%;
+  width: clamp(90px, 11vw, 170px);
+  transform: rotate(38deg) scaleY(0.55);
+}
+
+.galaksi.dua img {
+  animation-direction: reverse;
+}
+
+/* Rasi rumah mengecil menjadi satu cahaya, terbang ke bumi, lalu menyala di sana */
 .terbit {
-  --x: 71%;
-  --turun: 1.55s;
-  --awal: -122%;
+  --terbang: 1.55s;
 }
 
 .rasi-terbang {
   position: absolute;
-  left: var(--x);
-  bottom: 88%;
-  width: 230px;
-  margin-left: -115px;
+  left: var(--mx);
+  top: calc(var(--cakrawala) - var(--astronot) * 0.45);
+  width: 210px;
+  margin: -96px 0 0 -105px;
   opacity: 0;
   animation: rasi-lebur 1.9s ease-in-out;
 }
 
-.turun {
+.terbang-ke-bumi {
   position: absolute;
-  left: var(--x);
-  top: 0;
-  height: 38%;
+  left: var(--mx);
+  top: calc(var(--cakrawala) - var(--astronot) * 0.45);
   opacity: 0;
-  animation: turun 0.95s cubic-bezier(0.55, 0, 0.85, 0.5) var(--turun) both;
+  animation: ke-bumi 1.15s cubic-bezier(0.5, 0, 0.75, 0.6) var(--terbang) both;
 }
 
-.turun i {
+.terbang-ke-bumi i {
   position: absolute;
-  left: -2px;
-  bottom: 0;
-  width: 4px;
-  height: 130px;
-  border-radius: 9px;
-  background: linear-gradient(transparent, var(--j) 80%, #fff);
+  left: -6px;
+  top: -6px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 18px 6px var(--j), 0 0 60px 14px var(--j);
 }
 
 .titik-baru {
   position: absolute;
-  left: var(--x);
-  top: 38%;
-  animation: muncul-titik 0.4s ease-out calc(var(--turun) + 0.9s) backwards;
+  left: 44%;
+  top: 56%;
+  animation: muncul-titik 0.4s ease-out calc(var(--terbang) + 1.05s) backwards;
 }
 
 .titik-baru b {
@@ -1193,21 +1443,21 @@
   border: 1.5px solid var(--j);
   border-radius: 50%;
   opacity: 0;
-  animation: riak 3.6s ease-out calc(var(--turun) + 0.95s) infinite;
+  animation: riak 3.6s ease-out calc(var(--terbang) + 0.95s) infinite;
 }
 
 .titik-baru i:nth-child(2) {
-  animation-delay: calc(var(--turun) + 2.15s);
+  animation-delay: calc(var(--terbang) + 2.15s);
 }
 
 .titik-baru i:nth-child(3) {
-  animation-delay: calc(var(--turun) + 3.35s);
+  animation-delay: calc(var(--terbang) + 3.35s);
 }
 
 .titik-baru span {
   position: absolute;
   left: 0;
-  bottom: 26px;
+  bottom: calc(100% + 24px);
   padding: 5px 14px;
   border-radius: 99px;
   background: var(--kaca);
@@ -1224,26 +1474,38 @@
     padding-top: 40px;
   }
 
-  .terbit {
-    --x: 59%;
-    --awal: -83%;
+  /* Di layar sempit urutannya menurun: tulisan, bumi, lalu astronot di atas bulan */
+  .bulan {
+    --bx: 72%;
+    --by: 455px;
+    --mx: 33%;
+    --cakrawala: 690px;
+    --astronot: 232px;
+  }
+
+  .proyek-jadi .bulan {
+    --bx: 74%;
+    --by: 57%;
+    --mx: 30%;
+    --cakrawala: 82%;
+  }
+
+  .bulan::after {
+    height: 15%;
+  }
+
+  .galaksi.satu {
+    left: 20%;
+    top: 370px;
+  }
+
+  .galaksi.dua {
+    display: none;
   }
 
   .rasi-terbang {
-    bottom: 80%;
-    width: 110px;
-    margin-left: -55px;
-  }
-
-  .titik-baru span {
-    translate: -72% 0;
-  }
-}
-
-@keyframes terbit-pelan {
-  from {
-    opacity: 0;
-    transform: translateY(22%);
+    width: 120px;
+    margin: -55px 0 0 -60px;
   }
 }
 
@@ -1269,20 +1531,29 @@
   }
 }
 
-@keyframes turun {
-  from {
+@keyframes ke-bumi {
+  0% {
+    left: var(--mx);
+    top: calc(var(--cakrawala) - var(--astronot) * 0.45);
     opacity: 0;
-    transform: translateY(var(--awal));
   }
 
-  12%,
-  90% {
+  10%,
+  88% {
     opacity: 1;
   }
 
-  to {
+  100% {
+    left: calc(var(--bx) - 1.1vw);
+    top: calc(var(--by) + 1.1vw);
     opacity: 0;
-    transform: none;
+    transform: scale(0.3);
+  }
+}
+
+@keyframes putar-galaksi {
+  to {
+    transform: rotate(-360deg);
   }
 }
 

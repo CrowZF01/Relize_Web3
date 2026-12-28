@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { AWAL, GAGAL, LAMA, TAHAP, isiKotak, kabar } from '@/lib/tiga/alurWaktu';
+import { tenang } from '@/lib/tenang';
 import pakaiTerlihat from './pakaiTerlihat';
 
 const AKHIR = {
@@ -71,7 +72,7 @@ export default function AlurHadiah() {
   useEffect(() => {
     const e = panggung.current;
     const [angka, tanda] = e.querySelectorAll('.label-alur');
-    const tenang = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const diamSaja = tenang();
     const selesaiDi = akhir === 'berhasil' ? TAHAP[0] - 0.3 : GAGAL.pulang;
     let nomor = 0;
     let lalu = 0;
@@ -94,7 +95,7 @@ export default function AlurHadiah() {
       angka.classList.toggle('ada', t > AWAL.masuk - 0.4);
     }
 
-    if (tenang) {
+    if (diamSaja) {
       g.diam = () => gambar(akhir === 'berhasil' ? LAMA.berhasil - 1 : LAMA.gagal - 1, true);
       g.diam();
       return () => { g.diam = null; };

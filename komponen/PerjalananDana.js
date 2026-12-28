@@ -3,6 +3,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { tanggal, uang } from '@/lib/format';
 import { PORSI, SISA, keadaan, lama } from '@/lib/tahap';
+import { tenang } from '@/lib/tenang';
 import BuktiTahap from './BuktiTahap';
 
 const KERJA = ['To start the work', 'To keep going', 'To finish it'];
@@ -35,7 +36,7 @@ export default function PerjalananDana({ r }) {
   const daftar = useRef(null);
   const [gerak, setGerak] = useState('');
   useLayoutEffect(() => {
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+    if (tenang()) return undefined;
     setGerak('tunggu');
     const pengamat = new IntersectionObserver(([x]) => { if (x.isIntersecting) { setGerak('jalan-mulai'); pengamat.disconnect(); } }, { rootMargin: '0px 0px -18% 0px' });
     pengamat.observe(daftar.current);

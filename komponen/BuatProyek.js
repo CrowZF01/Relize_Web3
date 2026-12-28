@@ -1,16 +1,18 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
 import Link from 'next/link';
 import { inti, pesanGalat, sambungkan, tandaTangani } from '@/lib/dompet';
 import { tanggalJakarta } from '@/lib/format';
+import { BATAS } from '@/lib/ipfs';
 import { KATEGORI, LABEL_KATEGORI, WARNA_KATEGORI } from '@/lib/konfigurasi';
 import { FAUCET, linkTransaksi } from '@/lib/kontrak';
 import { BATAS_PROYEK, ID_BARU, POLA_EMAIL } from '@/lib/proyek';
 import { unggahProyek } from '@/lib/unggah';
+import Bulan from './Bulan';
 import PilihLokasi from './PilihLokasi';
+import PilihMedia, { pakaiMedia } from './PilihMedia';
 import Rasi, { SEMUA } from './Rasi';
-import Ufuk from './Ufuk';
 
 const HARI = 86_400_000;
 const LANGKAH = [
@@ -22,35 +24,28 @@ const LANGKAH = [
 // Formulir proyek baru. Ceritanya disimpan di IPFS, dan yang dicatat di kontrak hanya target, tanggal, dan sidik jarinya.
 export default function BuatProyek() {
   const [kategori, setKategori] = useState('Lingkungan');
-  const [foto, setFoto] = useState(null);              // { file, url }
   const [langkah, setLangkah] = useState(null);
   const [galat, setGalat] = useState(null);
   const [jadi, setJadi] = useState(null);              // { no, tx, judul }
   const terunggah = useRef(null);                      // { kunci, sidik }: sudah terunggah, tinggal dicatat di kontrak
-  const url = useRef(null);
   const formulir = useRef(null);
   const [nyala, setNyala] = useState([]);              // isian yang sudah terisi, masing-masing menyalakan satu bintang
+  const banyakFoto = useRef(0);
   const hitung = useCallback(() => {
+    if (!formulir.current) return;
     const isi = new FormData(formulir.current);
-    setNyala(SEMUA.filter((nama) => (nama === 'foto' ? url.current : isi.get(nama)?.trim())));
+    setNyala(SEMUA.filter((nama) => (nama === 'foto' ? banyakFoto.current : isi.get(nama)?.trim())));
   }, []);
-  useEffect(() => () => URL.revokeObjectURL(url.current), []);
-
-  function pilihFoto(ev) {
-    const file = ev.target.files[0];
-    if (!file) return;
-    URL.revokeObjectURL(url.current);
-    url.current = URL.createObjectURL(file);
-    setFoto({ file, url: url.current });
-    hitung();
-  }
+  const media = pakaiMedia(() => { setGalat(null); hitung(); });
+  banyakFoto.current = media.foto.length;
 
   async function terbitkan(ev) {
     ev.preventDefault();
     if (langkah) return;
     setGalat(null);
-    const { target_dana: target, deadline, foto: _, bujur, lintang, ...teks } = Object.fromEntries(new FormData(ev.currentTarget));
-    if (!foto) return setGalat('Add a photo of the place first.');
+    const { target_dana: target, deadline, bujur, lintang, ...teks } = Object.fromEntries(new FormData(ev.currentTarget));
+    if (!media.foto.length) return setGalat('Add a photo of the place first.');
+    if (media.video?.file.size > BATAS.ukuranVideo) return setGalat('The video is too big. Keep it under 40 MB.');
     if (!bujur) return setGalat('Click the place on the globe first.');
     if (!/^\d{1,4}(\.\d{1,6})?$/.test(target) || Number(target) < 0.001) return setGalat('Write the goal as a number, such as 0.05.');
     const isi = { ...Object.fromEntries(Object.entries(teks).map(([k, v]) => [k, v.trim()])), bujur: Number(bujur), lintang: Number(lintang) };
@@ -58,8 +53,8 @@ export default function BuatProyek() {
     try {
       setLangkah('Open your wallet…');
       const dompet = await sambungkan();
-      const kunci = JSON.stringify([dompet.alamat, isi, foto.url]);
-      if (terunggah.current?.kunci !== kunci) terunggah.current = { kunci, sidik: await unggahProyek({ alamat: dompet.alamat, isi, foto: foto.file, tandaTangani, tulis: setLangkah }) };
+      const kunci = JSON.stringify([dompet.alamat, isi, media.foto.map((f) => f.url), media.video?.url]);
+      if (terunggah.current?.kunci !== kunci) terunggah.current = { kunci, sidik: await unggahProyek({ alamat: dompet.alamat, isi, foto: media.foto.map((f) => f.file), video: media.video?.file, tandaTangani, tulis: setLangkah }) };
       setLangkah('Confirm in your wallet…');
       const batas = Date.parse(`${deadline}T23:59:59+07:00`) / 1000;
       const hasil = await (await inti()).buat({ ...dompet, target, batas, sidik: terunggah.current.sidik, saatDikirim: () => setLangkah('Waiting for Sepolia, about 15 seconds…') });
@@ -75,7 +70,7 @@ export default function BuatProyek() {
   if (jadi) {
     return (
       <section className="proyek-jadi terbit" role="status" style={{ '--j': WARNA_KATEGORI[jadi.kategori] }}>
-        <Ufuk mendarat tempat={jadi.lokasi} />
+        <Bulan mendarat tempat={jadi.lokasi} />
         <h1>Your project is on the blockchain</h1>
         <p><strong>{jadi.judul}</strong> is project number {jadi.no} in the contract. The goal, the end date and the story are now fixed. We take a look before it appears on the globe.</p>
         <div className="aksi">
@@ -113,13 +108,9 @@ export default function BuatProyek() {
               <textarea className="masukan panjang" name="deskripsi" id="deskripsi" maxLength={BATAS_PROYEK.deskripsi} minLength={80} placeholder="Who needs this, what you will do, and what the money pays for." required />
             </div>
             <div className="kolom">
-              <span className="label">Photo</span>
-              <label className={foto ? 'pilih-sampul ada' : 'pilih-sampul'}>
-                <input type="file" name="foto" accept="image/*" onChange={pilihFoto} />
-                {foto && <img src={foto.url} alt="Your project" />}
-                <span>{foto ? 'Change the photo' : 'Add a photo of the place'}</span>
-              </label>
-              <small>A wide photo works best. We remove the location data inside it.</small>
+              <span className="label">Photos and video</span>
+              <PilihMedia media={media} mati={!!langkah} sampul />
+              <small>The cover shows on the globe, so a wide photo works best. We remove the location data inside your photos.</small>
             </div>
             <div className="baris-kolom">
               <div className="kolom">

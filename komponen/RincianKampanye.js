@@ -12,6 +12,7 @@ import { bolehMemberi, keadaan } from '@/lib/tahap';
 import AksiDompet from './AksiDompet';
 import BeriContoh from './BeriContoh';
 import BeriDompet from './BeriDompet';
+import Galeri from './Galeri';
 import JalanDana from './JalanDana';
 import PerjalananDana from './PerjalananDana';
 import Tanda from './Tanda';
@@ -78,6 +79,7 @@ export default function RincianKampanye({ kampanye, deskripsi, jejak: jejakServe
         <div className="rincian-isi">
           <p className="ringkas" data-naik="">{k.sub_judul}</p>
           <div className="cerita" data-naik="">{deskripsi && <p>{deskripsi}</p>}</div>
+          {k.galeri?.length > 0 && <div data-naik=""><Galeri judul={`Photos of ${k.judul}`} isi={k.galeri.map((x, i) => ({ kunci: x.cid, jenis: x.jenis, url: alamatIpfs(x.cid), alt: `${k.judul}, photo ${i + 2}` }))} /></div>}
           <section data-naik="">
             <h2>Where your gift goes</h2>
             {r ? <PerjalananDana r={r} /> : <JalanDana kampanye={k} />}

@@ -4,6 +4,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react
 import { usePathname } from 'next/navigation';
 import { keteranganKartu, persenDana, uang } from '@/lib/format';
 import { LABEL_KATEGORI, LEWAT_KONTRAK, WARNA_KATEGORI } from '@/lib/konfigurasi';
+import { tenang } from '@/lib/tenang';
 import Ikon from './Ikon';
 import LembarKampanye from './LembarKampanye';
 import Tanda from './Tanda';
@@ -12,7 +13,6 @@ import pakaiBumi from './pakaiBumi';
 // Kapan tiap bagian muncul dan hilang, dihitung dari jauhnya halaman digulir (0 sampai 1)
 const BABAK = { judul: [-1, -0.5, 0.06, 0.24], jelajah: [-1, -0.5, 0.04, 0.18], globe: [0.66, 0.84, 2, 3] };
 const halus = (x, a, b) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
-const tenang = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const layarKecil = () => window.innerWidth <= 820;
 
 // Adegan pembuka hanya diputar sekali per kunjungan

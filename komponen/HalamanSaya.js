@@ -6,7 +6,7 @@ import { inti, pakaiDompet, pesanGalat, sambungkan } from '@/lib/dompet';
 import { keteranganKartu, tanggalJakarta, uang } from '@/lib/format';
 import { linkAlamat, pendek, PENYELENGGARA_CONTOH } from '@/lib/kontrak';
 import { ID_BARU, samaAlamat } from '@/lib/proyek';
-import Ufuk from './Ufuk';
+import Bulan from './Bulan';
 
 const jumlahkan = (daftar, apa) => daftar.reduce((n, r) => n + r.milik[apa], 0);
 const keterangan = (r) => keteranganKartu({ rantai: r, target_dana: r.target, dana_terkumpul: r.terkumpul, deadline: tanggalJakarta(new Date(r.batas)) });
@@ -49,7 +49,7 @@ export default function HalamanSaya({ dikenal }) {
   if (!alamat) {
     return (
       <section className="proyek-jadi">
-        <Ufuk />
+        <Bulan />
         <h1>Your wallet is your account</h1>
         <p>No password and no sign-up. Connect your wallet to see the gifts you gave and the projects you run. Connecting is free and moves no money.</p>
         <div className="aksi">

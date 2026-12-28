@@ -9,12 +9,13 @@
     background: transparent;
   }
 
+  .bawah-isi,
   .logo-besar {
     display: none;
   }
 
   .bawah {
-    padding-bottom: 28px;
+    padding-block: 0 24px;
   }
 
   & main {

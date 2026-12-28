@@ -4,6 +4,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react
 import Link from 'next/link';
 import { keteranganKartu, persenDana, uang } from '@/lib/format';
 import { LABEL_KATEGORI, LEWAT_KONTRAK, WARNA_KATEGORI } from '@/lib/konfigurasi';
+import { tenang } from '@/lib/tenang';
 import Ikon from './Ikon';
 import Progres from './Progres';
 import Tanda from './Tanda';
@@ -12,7 +13,6 @@ const JARAK = 1.05;            // jarak antarkartu, dalam lebar kartu. Sama deng
 const MULAI = -0.9;            // mulai sedikit di sebelah, supaya kartunya terlihat berputar masuk
 const MAKS_BINTANG = 40;
 const sisaBagi = (i, n) => ((i % n) + n) % n;
-const tenang = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const lekuk = (i) => 50 + Math.sin(i * 1.7) * 21 + Math.sin(i * 0.6) * 13;      // tinggi bintang, dalam persen
 
 // d = jarak kartu dari tengah. 0 di depan, 1 di samping, lebih dari itu menghilang.

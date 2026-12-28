@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { cekTransaksi, donasiTerbaru } from '@/lib/catatan';
 import { uang } from '@/lib/format';
 import { LEWAT_KONTRAK, MODE_CONTOH } from '@/lib/konfigurasi';
+import { tenang } from '@/lib/tenang';
 import Ikon from './Ikon';
 import pakaiTerlihat from './pakaiTerlihat';
 import Struk from './Struk';
@@ -18,7 +19,7 @@ function Angka({ nilai, awalan = '', akhiran = '', desimal = 0 }) {
   const ref = useRef(null);
   const teks = (n) => `${awalan}${n.toLocaleString('en-US', { maximumFractionDigits: desimal, minimumFractionDigits: 0 })}${akhiran}`;
   useEffect(() => {
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+    if (tenang()) return undefined;
     const e = ref.current;
     let nomor = 0;
     const pengamat = new IntersectionObserver(([x]) => {
@@ -80,7 +81,7 @@ export default function Bukti({ contoh, angka: angkaContoh, angkaAsli, kampanye 
   }, []);
 
   useEffect(() => {
-    if (!terlihat || diam || n < 2 || matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+    if (!terlihat || diam || n < 2 || tenang()) return undefined;
     const pewaktu = setInterval(() => { if (!document.hidden) pindah(1); }, JEDA);
     return () => clearInterval(pewaktu);
     // eslint-disable-next-line react-hooks/exhaustive-deps

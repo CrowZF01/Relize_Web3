@@ -1,0 +1,293 @@
+/* Halaman About and safety (app/about/page.js) */
+.tentang {
+  .isi > section + section {
+    margin-top: clamp(64px, 11vh, 112px);
+  }
+
+  .isi h2 {
+    margin-bottom: 22px;
+    font-size: clamp(1.4rem, 2.7vw, 2.1rem);
+  }
+
+  .isi section a {
+    text-underline-offset: 4px;
+    text-decoration-color: rgb(190 208 255 / 0.5);
+  }
+
+  /* ─── PEMBUKA: apa itu Relize, dan sisa hadiah di tiap tahap ─── */
+  .tentang-awal {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: 40px clamp(32px, 6vw, 96px);
+    align-items: center;
+    padding-top: clamp(16px, 5vh, 56px);
+  }
+
+  h1 {
+    margin-bottom: 22px;
+    font-size: clamp(2rem, 4.6vw, 3.7rem);
+    line-height: 1.08;
+  }
+
+  .tentang-awal p,
+  .pembuat p {
+    max-width: 58ch;
+    font-size: 1.08rem;
+    color: var(--pudar);
+  }
+
+  .tentang-awal p + p,
+  .pembuat p + p {
+    margin-top: 14px;
+  }
+
+  .sisa-hadiah figcaption {
+    margin-bottom: 18px;
+    font-weight: 700;
+  }
+
+  .sisa-hadiah ol {
+    display: grid;
+    gap: 18px;
+    list-style: none;
+  }
+
+  .sisa-hadiah li {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    gap: 6px 16px;
+    color: var(--pudar);
+  }
+
+  .sisa-hadiah b {
+    font-family: var(--judul);
+    font-weight: 500;
+    font-size: 1.5rem;
+    line-height: 1;
+    color: var(--terang);
+  }
+
+  .sisa-hadiah i {
+    position: relative;
+    grid-column: 1 / -1;
+    height: 14px;
+    border-radius: 99px;
+    background: rgb(190 208 255 / 0.14);
+    overflow: hidden;
+  }
+
+  .sisa-hadiah i::after {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: var(--p);
+    border-radius: inherit;
+    background: var(--fajar);
+    animation: isi-sisa 1.3s cubic-bezier(0.16, 0.9, 0.25, 1) calc(0.25s + var(--n) * 0.13s) backwards;
+  }
+
+  /* ─── SIAPA BISA APA ─── */
+  .kuasa {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+  }
+
+  .kuasa th,
+  .kuasa td {
+    padding: 16px 20px 16px 0;
+    border-bottom: 1px solid var(--garis);
+    text-align: left;
+    vertical-align: top;
+  }
+
+  .kuasa thead th {
+    font-family: var(--judul);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+  }
+
+  .kuasa tbody th {
+    font-weight: 600;
+  }
+
+  .kuasa tbody td {
+    color: var(--pudar);
+  }
+
+  .kuasa .boleh strong {
+    display: block;
+    color: var(--fajar);
+  }
+
+  .kuasa small {
+    display: block;
+    max-width: 30ch;
+    font-size: 0.93rem;
+    line-height: 1.45;
+  }
+
+  .kuasa + .ket {
+    margin-top: 20px;
+  }
+
+  /* ─── KALAU TERJADI SESUATU ─── */
+  .kalau {
+    max-width: 860px;
+  }
+
+  .kalau details {
+    border-bottom: 1px solid var(--garis);
+  }
+
+  .kalau summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    min-height: 62px;
+    padding: 12px 0;
+    font-weight: 600;
+    font-size: 1.1rem;
+    list-style: none;
+    cursor: pointer;
+  }
+
+  .kalau summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .kalau summary::after {
+    content: "";
+    flex: none;
+    width: 10px;
+    height: 10px;
+    margin-right: 6px;
+    border: solid currentColor;
+    border-width: 0 2px 2px 0;
+    rotate: 45deg;
+    translate: 0 -3px;
+    transition: rotate 0.25s, translate 0.25s;
+  }
+
+  .kalau [open] summary::after {
+    rotate: 225deg;
+    translate: 0 3px;
+  }
+
+  .kalau p {
+    max-width: 68ch;
+    padding: 0 40px 22px 0;
+    color: var(--pudar);
+  }
+
+  .kalau code {
+    font-size: 0.92em;
+    color: #cfe0ff;
+    overflow-wrap: anywhere;
+  }
+
+  /* ─── BATASNYA ─── */
+  .batasnya div {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: 4px clamp(20px, 4vw, 64px);
+    padding: 18px 0;
+    border-bottom: 1px solid var(--garis);
+  }
+
+  .batasnya dt {
+    font-weight: 600;
+    font-size: 1.1rem;
+  }
+
+  .batasnya dd {
+    max-width: 66ch;
+    color: var(--pudar);
+  }
+
+  .jaga {
+    padding: clamp(26px, 4vw, 48px);
+    border-radius: 28px;
+    background: #fff;
+    color: var(--tinta);
+  }
+
+  .jaga ul {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px clamp(24px, 4vw, 56px);
+    list-style: none;
+    font-size: 1.05rem;
+  }
+
+  .pembuat {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    gap: 48px clamp(32px, 6vw, 96px);
+    align-items: start;
+  }
+
+  .kotak-saran .tombol {
+    margin-top: 22px;
+  }
+
+  @media (max-width: 860px) {
+    .tentang-awal,
+    .pembuat {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .jaga ul,
+    .batasnya div {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  /* Di layar sempit tiap baris tabel menjadi satu kelompok, dengan nama orangnya di kiri */
+  @media (max-width: 700px) {
+    .kuasa,
+    .kuasa tbody,
+    .kuasa tr,
+    .kuasa tbody th {
+      display: block;
+    }
+
+    .kuasa thead {
+      position: absolute;
+      clip-path: inset(50%);
+    }
+
+    .kuasa tr {
+      padding: 18px 0;
+      border-bottom: 1px solid var(--garis);
+    }
+
+    .kuasa tbody th {
+      padding: 0 0 8px;
+      border: 0;
+      font-size: 1.1rem;
+    }
+
+    .kuasa tbody td {
+      display: grid;
+      grid-template-columns: 8.4em minmax(0, 1fr);
+      padding: 4px 0;
+      border: 0;
+    }
+
+    .kuasa tbody td::before {
+      content: attr(data-siapa);
+      grid-row: span 2;
+      color: var(--pudar);
+    }
+  }
+}
+
+@keyframes isi-sisa {
+  from {
+    width: 100%;
+    opacity: 0;
+  }
+}

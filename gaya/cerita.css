@@ -626,52 +626,31 @@
     color: var(--fajar);
   }
 
-  /* Bumi malam terbit di balik ajakan, dan bagian bawahnya menyatu dengan footer */
+  /* Berdiri di bulan, bumi terbit di kejauhan */
   .ajakan {
     --terbit: 1;
     position: relative;
-    display: grid;
-    justify-items: center;
-    min-height: min(100svh, 62vw + 260px);
-    padding: clamp(40px, 9vh, 110px) var(--tepi) 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-height: max(100svh, 720px);
+    padding: clamp(70px, 15vh, 170px) max(var(--tepi), calc(50% - var(--lebar) / 2)) 0;
     overflow: clip;
-    text-align: center;
-  }
-
-  .ufuk {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(transparent 40%, var(--langit-dalam) 92%);
-    pointer-events: none;
-  }
-
-  .ufuk img {
-    position: absolute;
-    left: 50%;
-    bottom: 0;
-    width: max(100%, 1100px);
-    max-width: none;
-    height: auto;
-    transform: translate(-50%, calc((1 - var(--terbit)) * 34%));
-    -webkit-mask: linear-gradient(#000 52%, transparent 97%);
-    mask: linear-gradient(#000 52%, transparent 97%);
   }
 
   .ajakan-isi {
     position: relative;
+    max-width: min(600px, 50%);
   }
 
   .ajakan h2 {
-    max-width: 16em;
-    margin: 0 auto;
-    font-size: clamp(1.6rem, 3.7vw, 3.1rem);
+    font-size: clamp(1.7rem, 3.7vw, 3.1rem);
     line-height: 1.14;
   }
 
   .ajakan-tombol {
     display: flex;
     flex-wrap: wrap;
-    justify-content: center;
     gap: 12px;
     margin-top: 28px;
   }
@@ -753,7 +732,12 @@
     }
 
     .ajakan {
-      min-height: 620px;
+      min-height: 920px;
+      padding-top: 70px;
+    }
+
+    .ajakan-isi {
+      max-width: none;
     }
   }
 }

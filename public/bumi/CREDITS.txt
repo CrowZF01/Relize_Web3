@@ -5,4 +5,6 @@ night.webp, cloud.webp  Solar System Scope, CC BY 4.0, https://www.solarsystemsc
                         resized and converted, taken from the three.js examples
 hand.json               Original shape made for Relize
 ufuk.webp               Rendered from the Relize globe, using the images above
+bulan-bola.webp, astronot.webp, galaksi-1.webp, galaksi-2.webp
+                        Made for Relize
 langit.webp, latar.webp Made for Relize (latar.webp also shows the globe above)
