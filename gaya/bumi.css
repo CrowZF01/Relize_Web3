@@ -132,25 +132,13 @@
     letter-spacing: -0.035em;
   }
 
-  .judul-utama h1 span {
-    display: inline-block;
-    white-space: nowrap;
+  /* Judulnya baru menyala setelah adegan pembuka selesai */
+  .layar:not(.buka) .judul-utama h1 span {
+    animation-play-state: paused;
   }
 
-  .judul-utama h1 i {
-    display: inline-block;
-    font-style: normal;
-    opacity: 0;
-    transform: translateY(0.55em) scale(1.12);
-    filter: blur(14px);
-    transition: opacity 0.8s, transform 1s cubic-bezier(0.16, 0.9, 0.25, 1), filter 0.9s;
-    transition-delay: calc(var(--n) * 34ms);
-  }
-
-  .buka .judul-utama h1 i {
-    opacity: 1;
-    transform: none;
-    filter: none;
+  .layar:not(.buka) .judul-utama h1 span::before {
+    animation-play-state: paused;
   }
 
   .judul-utama p {

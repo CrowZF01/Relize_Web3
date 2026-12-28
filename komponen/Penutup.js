@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { LEWAT_KONTRAK } from '@/lib/konfigurasi';
 import { tenang } from '@/lib/tenang';
 import Bulan from './Bulan';
+import Nyala from './Nyala';
 
 const KALIMAT = LEWAT_KONTRAK
   ? 'You should not have to trust a stranger with your money. So here, nobody holds it. The rules do.'
@@ -40,7 +41,7 @@ export default function Penutup() {
       const tujuBit = batasi((h - b.top) / Math.min(b.height, h));
       kini = kini === null ? tujuKata : kini + (tujuKata - kini) * 0.14;
       bit = bit === null ? tujuBit : bit + (tujuBit - bit) * 0.14;
-      kata.forEach((k, i) => { k.style.opacity = (0.16 + 0.84 * batasi(kini * (kata.length + 5) - i) / 1).toFixed(3); });
+      kata.forEach((k, i) => { const n = kini * (kata.length + 7) - i; k.style.opacity = (0.16 + 0.84 * batasi(n)).toFixed(3); k.style.setProperty('--putih', `${Math.round(batasi((n - 0.6) / 3.5) * 100)}%`); });
       ajakan.style.setProperty('--terbit', (1 - (1 - bit) ** 2).toFixed(4));
       nomor = Math.abs(tujuKata - kini) + Math.abs(tujuBit - bit) > 0.0008 ? requestAnimationFrame(gambar) : 0;
     };
@@ -67,7 +68,7 @@ export default function Penutup() {
       <section className="ajakan">
         <Bulan />
         <div className="ajakan-isi">
-          <h2>Somewhere on that blue world, someone needs a small step</h2>
+          <Nyala teks="Somewhere on that blue world, someone needs a small step" />
           <div className="ajakan-tombol">
             <a href="#projects" className="tombol">Find a project</a>
             <Link href="/panel/baru" className="tombol tombol-garis">Start your own</Link>

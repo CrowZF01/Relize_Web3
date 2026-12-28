@@ -10,6 +10,7 @@ Gifts wait in a smart contract. The organiser gets them in three stages (20%, 30
 
 | | |
 |---|---|
+| Live site | [relize-web3.vercel.app](https://relize-web3.vercel.app) |
 | Contract | [`0xC1b22104300115eA5E45A76a6d5A01fF0324E112`](https://eth-sepolia.blockscout.com/address/0xC1b22104300115eA5E45A76a6d5A01fF0324E112?tab=contract) (source verified) |
 | Source | [`kontrak/RelizeV2.sol`](kontrak/RelizeV2.sol) |
 | Built with | Solidity, Next.js 16, React 19, Three.js, viem, IPFS (Pinata) |
@@ -33,7 +34,7 @@ flowchart LR
   D -->|Not convinced| H[Donor takes back 50%]
 ```
 
-![The same story in 3D: a hand gives a heart, and it lands in a glass house with a padlock](docs/journey.jpg)
+![The same story in 3D: a hand of light sends a heart to a glass house on the Moon, closed with a padlock](docs/journey.jpg)
 
 | If this happens | Then |
 |---|---|

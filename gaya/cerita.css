@@ -589,6 +589,10 @@
     padding-block: clamp(72px, 16vh, 180px) clamp(48px, 9vh, 96px);
   }
 
+  .kalimat span {
+    color: color-mix(in srgb, var(--terang) var(--putih, 100%), var(--fajar));
+  }
+
   .kalimat {
     max-width: 17em;
     font-size: clamp(1.8rem, 4.9vw, 4.4rem);

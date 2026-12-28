@@ -7,6 +7,7 @@ import { LABEL_KATEGORI, LEWAT_KONTRAK, WARNA_KATEGORI } from '@/lib/konfigurasi
 import { tenang } from '@/lib/tenang';
 import Ikon from './Ikon';
 import LembarKampanye from './LembarKampanye';
+import Nyala from './Nyala';
 import Tanda from './Tanda';
 import pakaiBumi from './pakaiBumi';
 
@@ -20,18 +21,6 @@ const ingat = {
   sudah: () => { try { return !!sessionStorage.getItem('sudahDibuka'); } catch { return false; } },
   simpan: () => { try { sessionStorage.setItem('sudahDibuka', '1'); } catch { /* penyimpanan browser diblokir */ } },
 };
-
-// Huruf judul muncul bergiliran. Pembaca layar tetap membaca kalimat utuhnya.
-function JudulBergiliran({ teks }) {
-  let ke = 0;
-  return (
-    <h1 aria-label={teks}>
-      {teks.split(' ').map((kata) => (
-        <span key={kata} aria-hidden="true">{[...kata].map((huruf, i) => <i key={i} style={{ '--n': ke++ }}>{huruf}</i>)}</span>
-      )).flatMap((kata, i) => (i ? [' ', kata] : [kata]))}
-    </h1>
-  );
-}
 
 // Layar pembuka: bumi di atas sepasang tangan, lalu globe berisi semua kampanye.
 export default function Bumi({ kampanye, fokus, pesan, peran }) {
@@ -254,7 +243,7 @@ export default function Bumi({ kampanye, fokus, pesan, peran }) {
         {pesan && <div className="pesan-atas"><div className="pesan pesan-success" role="status">{pesan}</div></div>}
 
         <div className="babak judul-utama" ref={babak.judul}>
-          <JudulBergiliran teks="Small steps, big impact" />
+          <Nyala tag="h1" langsung teks="Small steps, big impact" />
           <p>{LEWAT_KONTRAK ? 'Fund projects anywhere on Earth. The money goes out step by step, with proof. Not convinced? Take the rest back.' : 'Fund real projects anywhere on Earth, and follow every gift to where it lands.'}</p>
         </div>
         <div className="babak jelajah" ref={babak.jelajah}>

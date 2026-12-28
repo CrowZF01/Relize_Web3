@@ -9,6 +9,7 @@ import { tenang } from '@/lib/tenang';
 import Ikon from './Ikon';
 import pakaiTerlihat from './pakaiTerlihat';
 import Struk from './Struk';
+import Nyala from './Nyala';
 
 const JEDA = 4200;
 // Transaksi saat kontraknya dibuat: nyata, tetapi bukan donasi
@@ -130,7 +131,7 @@ export default function Bukti({ contoh, angka: angkaContoh, angkaAsli, kampanye 
   return (
     <div className="bukti">
       <div className="bukti-kiri">
-        <h2 data-muncul="">Every gift leaves a receipt</h2>
+        <Nyala teks="Every gift leaves a receipt" />
         <p className="pengantar" data-muncul="" style={{ '--i': 1 }}>Who gave, how much, and where it went. Anyone can look, without an account. The stars on each one are drawn from its number, so no two look the same.</p>
         <dl className="angka-besar">
           {angka.map(({ label, lebar, ...a }, i) => <div key={i} className={lebar ? 'lebar' : undefined} data-muncul="" style={{ '--i': i + 1 }}><dt>{label}</dt><dd><Angka {...a} /></dd></div>)}

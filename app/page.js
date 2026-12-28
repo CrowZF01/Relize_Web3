@@ -19,6 +19,7 @@ import { persenDana, urlFoto } from '@/lib/format';
 import { LEWAT_KONTRAK, WARNA_KATEGORI } from '@/lib/konfigurasi';
 import { keadaan } from '@/lib/tahap';
 import { bacaFilter } from '@/lib/saring';
+import Nyala from '@/komponen/Nyala';
 
 const MAKS_DI_GLOBE = 120;
 
@@ -64,7 +65,7 @@ export default async function Beranda({ searchParams }) {
           </section>
 
           <section className="isi cara" id="how">
-            <h2 data-muncul="">Where your gift goes</h2>
+            <Nyala teks="Where your gift goes" />
             <p className="pengantar" data-muncul="" style={{ '--i': 1 }}>{LEWAT_KONTRAK ? 'Follow one gift from start to finish. There are only two ways it can end.' : 'Every gift follows the same three steps.'}</p>
             {LEWAT_KONTRAK ? <AlurHadiah /> : <JalanDana />}
           </section>
@@ -77,7 +78,7 @@ export default async function Beranda({ searchParams }) {
 
           {LEWAT_KONTRAK && (
             <section className="isi" id="trust">
-              <h2 data-muncul="">Go on, try to cheat</h2>
+              <Nyala teks="Go on, try to cheat" />
               <p className="pengantar" data-muncul="" style={{ '--i': 1 }}>A locked box is only worth something if it stays shut. Here are four tricks, played against the rules of our contract.</p>
               <CobaCurang sasaran={semua.find((k) => k.rantai && keadaan(k.rantai) === 'menggalang')?.rantai} terkunci={semua.reduce((n, k) => n + (k.rantai?.saldo ?? 0), 0)} />
               <p className="jujur" data-muncul=""><strong>What the box cannot do:</strong> it cannot tell whether a photo is honest. That is why you get time to look at the proof, and why half of the money waits until the last stage. <Link href="/about">Read what else it cannot do</Link></p>

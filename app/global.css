@@ -410,6 +410,91 @@ input[type="file"]::file-selector-button {
   }
 }
 
+/* ─── JUDUL YANG MENYALA (komponen/Nyala.js) ─── */
+/* --a: huruf ke berapa katanya mulai. --p: panjang katanya. Bintangnya melintas dengan kecepatan tetap. */
+.nyala {
+  --laju: 24ms;
+}
+
+.nyala span {
+  position: relative;
+  display: inline-block;
+}
+
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .nyala span {
+    animation: kata-nyala 0.95s cubic-bezier(0.2, 0.7, 0.2, 1) calc(var(--a) * var(--laju)) both;
+  }
+
+  .nyala span::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 50%;
+    width: 100%;
+    height: 1.1em;
+    margin: -0.6em 0 0 -0.35em;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-10 -10 20 20'%3E%3Ccircle r='6' fill='%23ffd43b' opacity='.25'/%3E%3Cpath fill='%23fff3c0' d='M0-10 1.7-1.7 10 0 1.7 1.7 0 10-1.7 1.7-10 0-1.7-1.7z'/%3E%3C/svg%3E") 0 50% / 0.72em 0.72em no-repeat;
+    opacity: 0;
+    pointer-events: none;
+    animation: bintang-lewat calc((var(--p) + 1) * var(--laju)) linear calc(var(--a) * var(--laju));
+  }
+
+  .nyala:not([data-langsung], [data-tampak]) span,
+  .nyala:not([data-langsung], [data-tampak]) span::before {
+    animation-play-state: paused;
+  }
+
+  /* Kalimat pengantar tersapu cahaya dari kiri ke kanan */
+  .pengantar[data-muncul] {
+    mask: linear-gradient(105deg, #000 42%, transparent 60%) 0 0 / 260% 100% no-repeat;
+    transition: opacity 0.5s, mask-position 1.5s cubic-bezier(0.3, 0.6, 0.3, 1);
+    transition-delay: 0.25s;
+  }
+
+  .pengantar[data-muncul]:not([data-tampak]) {
+    translate: none;
+    mask-position: 100% 0;
+  }
+}
+
+@keyframes kata-nyala {
+  0% {
+    opacity: 0;
+    transform: translateY(0.22em);
+    color: var(--fajar);
+    text-shadow: 0 0 0.5em rgb(255 212 59 / 0.9);
+  }
+
+  12% {
+    opacity: 1;
+  }
+
+  28% {
+    opacity: 1;
+    color: #ffe58a;
+    text-shadow: 0 0 0.6em rgb(255 212 59 / 0.75);
+  }
+
+  100% {
+    opacity: 1;
+    transform: none;
+    text-shadow: 0 0 0.6em rgb(255 212 59 / 0);
+  }
+}
+
+@keyframes bintang-lewat {
+  from {
+    opacity: 1;
+    transform: none;
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(100%);
+  }
+}
+
 /* ─── SARAN (komponen/KotakSaran.js) ─── */
 .saran {
   width: min(520px, calc(100vw - 32px));

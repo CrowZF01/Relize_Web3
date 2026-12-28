@@ -5,6 +5,7 @@ import Bingkai from '@/komponen/Bingkai';
 import KotakSaran from '@/komponen/KotakSaran';
 import Pengamat from '@/komponen/Pengamat';
 import { LINK_KODE } from '@/lib/kontrak';
+import Nyala from '@/komponen/Nyala';
 
 const DESKRIPSI = 'Who can touch the money, what happens when something goes wrong, and what Relize cannot promise.';
 export const metadata = { title: 'About and safety', description: DESKRIPSI, openGraph: { title: 'About Relize, and how safe it is', description: DESKRIPSI } };
@@ -49,7 +50,7 @@ export default function Tentang() {
       <main className="isi">
         <section className="tentang-awal">
           <div>
-            <h1>We built a box that we cannot open</h1>
+            <Nyala tag="h1" langsung teks="We built a box that we cannot open" />
             <p>Relize is crowdfunding where the money waits in a contract instead of with us. It goes out in three stages, and the organiser has to show proof before each new one.</p>
             <p>Right now it runs on Sepolia, a test network. The coins here are free and worth nothing, so you can try everything without risk.</p>
           </div>
@@ -64,7 +65,7 @@ export default function Tentang() {
         </section>
 
         <section data-muncul="">
-          <h2>Who can do what</h2>
+          <Nyala teks="Who can do what" />
           <table className="kuasa">
             <thead><tr><td />{SIAPA.map((s) => <th key={s} scope="col">{s}</th>)}</tr></thead>
             <tbody>
@@ -80,21 +81,21 @@ export default function Tentang() {
         </section>
 
         <section data-muncul="">
-          <h2>What if…</h2>
+          <Nyala teks="What if…" />
           <div className="kalau">
             {KALAU.map(([tanya, jawab], i) => <details key={tanya} open={i === 0}><summary>{tanya}</summary><p>{jawab}</p></details>)}
           </div>
         </section>
 
         <section data-muncul="">
-          <h2>What we cannot promise</h2>
+          <Nyala teks="What we cannot promise" />
           <dl className="batasnya">
             {BATAS.map(([apa, teks]) => <div key={apa}><dt>{apa}</dt><dd>{teks}</dd></div>)}
           </dl>
         </section>
 
         <section className="jaga" data-muncul="">
-          <h2>Keep your wallet safe</h2>
+          <Nyala teks="Keep your wallet safe" />
           <ul>
             <li>Never give anyone your 12 secret words. Relize never asks for them, and no real project does.</li>
             <li>Read the amount and the network in your wallet before you confirm. It should say Sepolia.</li>
@@ -104,12 +105,12 @@ export default function Tentang() {
 
         <section className="pembuat" data-muncul="">
           <div>
-            <h2>Who makes this</h2>
+            <Nyala teks="Who makes this" />
             <p>Relize is made by Felix Benedictus Setiawan, an Informatics student in Yogyakarta, Indonesia. It is his first project on a blockchain, built to learn and to show how giving could work.</p>
             <p>The projects marked Sample are made up. The rest are real entries in the contract, paid with test coins. All of the code is <a href="https://github.com/CrowZF01/Relize_Web3" target="_blank" rel="noreferrer">on GitHub</a>.</p>
           </div>
           <div className="kotak-saran">
-            <h2>Something missing?</h2>
+            <Nyala teks="Something missing?" />
             <p>An idea, a word that is hard to understand, or something that does not work. Every suggestion helps.</p>
             <KotakSaran />
           </div>

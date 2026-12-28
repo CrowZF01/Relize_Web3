@@ -9,6 +9,7 @@ import { PENYELENGGARA_CONTOH } from '@/lib/kontrak';
 import { bacaCatatan, samaAlamat } from '@/lib/proyek';
 import Bulan from './Bulan';
 import RincianKampanye from './RincianKampanye';
+import Nyala from './Nyala';
 
 // Proyek yang belum disetujui. Ceritanya hanya ditampilkan ke pembuatnya dan ke pengelola Relize,
 // supaya orang iseng tidak bisa memakai website ini untuk menampilkan apa saja.
@@ -39,7 +40,7 @@ export default function MenungguTinjauan({ id, r }) {
   return (
     <section className="proyek-jadi">
       <Bulan />
-      <h1>This project is waiting for a check</h1>
+      <Nyala tag="h1" langsung teks="This project is waiting for a check" />
       <p>{!berhak ? 'We look at every new project before we show it here. Please come back later.' : isi === null ? 'Loading your story…' : 'We could not read the story behind this project. It may have been made outside Relize.'}</p>
       <div className="aksi">
         <Link href="/#projects" className="tombol">See other projects</Link>

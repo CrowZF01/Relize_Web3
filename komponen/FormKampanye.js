@@ -4,7 +4,6 @@ import { useState, useTransition } from 'react';
 import { hapusKampanye, simpanKampanye } from '@/app/aksi';
 import { persenDana, uang, urlFoto } from '@/lib/format';
 import { KATEGORI, LABEL_KATEGORI, MIN_NOMINAL } from '@/lib/konfigurasi';
-import { unggah } from '@/lib/supabase/peramban';
 import PilihLokasi from './PilihLokasi';
 
 // Satu formulir untuk membuat dan mengedit. kampanye kosong berarti membuat baru.
@@ -24,7 +23,7 @@ export default function FormKampanye({ kampanye: k = null, penyelenggara }) {
     setError(null);
     mulai(async () => {
       if (foto.size || !k) {
-        const hasil = await unggah('foto', foto, ['jpg', 'png', 'webp']);
+        const hasil = await (await import('@/lib/supabase/peramban')).unggah('foto', foto, ['jpg', 'png', 'webp']);
         if (hasil.error) { tampilkanError(hasil.error); return; }
         isian.gambar = hasil.path;
       }

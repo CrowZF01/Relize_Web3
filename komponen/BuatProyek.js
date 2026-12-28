@@ -13,6 +13,7 @@ import Bulan from './Bulan';
 import PilihLokasi from './PilihLokasi';
 import PilihMedia, { pakaiMedia } from './PilihMedia';
 import Rasi, { SEMUA } from './Rasi';
+import Nyala from './Nyala';
 
 const HARI = 86_400_000;
 const LANGKAH = [
@@ -71,7 +72,7 @@ export default function BuatProyek() {
     return (
       <section className="proyek-jadi terbit" role="status" style={{ '--j': WARNA_KATEGORI[jadi.kategori] }}>
         <Bulan mendarat tempat={jadi.lokasi} />
-        <h1>Your project is on the blockchain</h1>
+        <Nyala tag="h1" langsung teks="Your project is on the blockchain" />
         <p><strong>{jadi.judul}</strong> is project number {jadi.no} in the contract. The goal, the end date and the story are now fixed. We take a look before it appears on the globe.</p>
         <div className="aksi">
           <Link href={`/kampanye/${ID_BARU + jadi.no}`} className="tombol">See your project</Link>
@@ -84,7 +85,7 @@ export default function BuatProyek() {
     <>
       <div className="judul-buat">
         <div className="detail-judul">
-          <h1>Start a project</h1>
+          <Nyala tag="h1" langsung teks="Start a project" />
           <p>Tell people what you want to do, and how much it takes. Gifts wait in the contract, and you receive them in three stages as you show proof.</p>
         </div>
         <figure className="rasi-proyek" style={{ '--j': WARNA_KATEGORI[kategori] }}>

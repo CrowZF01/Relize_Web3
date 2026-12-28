@@ -5,7 +5,6 @@ import Link from 'next/link';
 import { kirimDonasi } from '@/app/aksi';
 import { uang } from '@/lib/format';
 import { LABEL_METODE, METODE, MIN_NOMINAL } from '@/lib/konfigurasi';
-import { unggah } from '@/lib/supabase/peramban';
 
 export default function FormDonasi({ kampanye }) {
   const [nominal, setNominal] = useState('');
@@ -21,7 +20,7 @@ export default function FormDonasi({ kampanye }) {
     setError(null);
     mulai(async () => {
       if (terunggah.current.file !== file.name + file.size + file.lastModified) {
-        const hasil = await unggah('bukti', file, ['jpg', 'png', 'pdf']);
+        const hasil = await (await import('@/lib/supabase/peramban')).unggah('bukti', file, ['jpg', 'png', 'pdf']);
         if (hasil.error) { setError(hasil.error); return; }
         terunggah.current = { file: file.name + file.size + file.lastModified, path: hasil.path };
       }

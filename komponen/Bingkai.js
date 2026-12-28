@@ -9,6 +9,7 @@ import LangitLatar from './LangitLatar';
 import LogoSurya from './LogoSurya';
 import TombolDompet from './TombolDompet';
 import TombolGerak from './TombolGerak';
+import Nyala from './Nyala';
 
 // Header dan footer yang sama di semua halaman. kelas menentukan file CSS mana yang berlaku.
 // warna memberi langitnya cahaya senada kategori proyek. Beranda punya langitnya sendiri.
@@ -42,7 +43,7 @@ export default async function Bingkai({ kelas = '', masuk = false, warna, childr
         <footer className="bawah">
           <div className="bawah-isi">
             <div className="bawah-ajakan">
-              <p className="moto">Small steps, big impact.</p>
+              <Nyala tag="p" className="moto" teks="Small steps, big impact." />
               {LEWAT_KONTRAK && <KotakSaran kelas="tombol tombol-garis" />}
             </div>
             <nav aria-label="Explore">

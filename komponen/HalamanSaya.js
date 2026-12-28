@@ -7,6 +7,7 @@ import { keteranganKartu, tanggalJakarta, uang } from '@/lib/format';
 import { linkAlamat, pendek, PENYELENGGARA_CONTOH } from '@/lib/kontrak';
 import { ID_BARU, samaAlamat } from '@/lib/proyek';
 import Bulan from './Bulan';
+import Nyala from './Nyala';
 
 const jumlahkan = (daftar, apa) => daftar.reduce((n, r) => n + r.milik[apa], 0);
 const keterangan = (r) => keteranganKartu({ rantai: r, target_dana: r.target, dana_terkumpul: r.terkumpul, deadline: tanggalJakarta(new Date(r.batas)) });
@@ -50,7 +51,7 @@ export default function HalamanSaya({ dikenal }) {
     return (
       <section className="proyek-jadi">
         <Bulan />
-        <h1>Your wallet is your account</h1>
+        <Nyala tag="h1" langsung teks="Your wallet is your account" />
         <p>No password and no sign-up. Connect your wallet to see the gifts you gave and the projects you run. Connecting is free and moves no money.</p>
         <div className="aksi">
           <button type="button" className="tombol" onClick={() => { setGalat(null); sambungkan().catch((e) => setGalat(pesanGalat(e))); }}>Connect wallet</button>
@@ -70,7 +71,7 @@ export default function HalamanSaya({ dikenal }) {
     <div className="saya">
       <div className="kepala-saya">
         <div className="detail-judul">
-          <h1>Your page</h1>
+          <Nyala tag="h1" langsung teks="Your page" />
           <p>Read live from the contract for <a href={linkAlamat(alamat)} target="_blank" rel="noreferrer">{pendek(alamat)}</a>.</p>
         </div>
         {semua && (
