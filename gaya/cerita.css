@@ -7,6 +7,25 @@
     background: linear-gradient(var(--langit), transparent 70vh) 0 0 / 100% 70vh no-repeat, url("/bumi/langit.webp") 50% 0 / max(100%, 1100px) auto repeat-y var(--langit);
   }
 
+  .bawah-bumi {
+    isolation: isolate;
+  }
+
+  /* Auroranya diam di layar, dan bagian atasnya menyatu dengan langit globe */
+  .langit-beranda {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+  }
+
+  .langit-beranda::after {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 70vh;
+    background: linear-gradient(var(--langit), transparent);
+  }
+
   .bawah-bumi > .isi {
     padding-block: clamp(56px, 9vh, 104px);
   }
@@ -80,8 +99,6 @@
     height: 100%;
     opacity: 0;
     transition: opacity 1s;
-    -webkit-mask: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
-    mask: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
   }
 
   .alur-panggung.siap canvas {

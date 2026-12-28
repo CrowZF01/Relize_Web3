@@ -8,6 +8,7 @@ import Bukti from '@/komponen/Bukti';
 import Bumi from '@/komponen/Bumi';
 import CobaCurang from '@/komponen/CobaCurang';
 import DaftarKampanye from '@/komponen/DaftarKampanye';
+import LangitLatar from '@/komponen/LangitLatar';
 import JalanDana from '@/komponen/JalanDana';
 import Pengamat from '@/komponen/Pengamat';
 import Penutup from '@/komponen/Penutup';
@@ -56,6 +57,7 @@ export default async function Beranda({ searchParams }) {
         />
 
         <div className="bawah-bumi">
+          <div className="langit-beranda"><LangitLatar lengket /></div>
           <section className="isi" id="projects">
             <DaftarKampanye kampanye={ringkas} filterAwal={bacaFilter(parameter)} />
           </section>

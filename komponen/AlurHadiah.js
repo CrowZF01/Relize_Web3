@@ -75,18 +75,23 @@ export default function AlurHadiah() {
     const selesaiDi = akhir === 'berhasil' ? TAHAP[0] - 0.3 : GAGAL.pulang;
     let nomor = 0;
     let lalu = 0;
+    let rata = 1 / 60;                                 // lama satu gambar, diratakan supaya geraknya tidak tersendat
     let [banyak, total, mengukur] = [-20, 0, true];   // gambar-gambar pertama selalu lambat, jadi tidak ikut dihitung
 
-    function gambar(t, langsung) {
-      setLangkah(t < AWAL.masuk - 0.3 ? 0 : t < selesaiDi ? 1 : 2);
-      setBerita(kabar(t, akhir));
+    let [langkahKini, beritaKini, angkaKini] = [-1, undefined, ''];     // React dan teksnya hanya disentuh saat isinya berubah
+    function gambar(t, langsung, d) {
+      const l = t < AWAL.masuk - 0.3 ? 0 : t < selesaiDi ? 1 : 2;
+      const b = kabar(t, akhir);
+      if (l !== langkahKini) { langkahKini = l; setLangkah(l); }
+      if (b !== beritaKini) { beritaKini = b; setBerita(b); }
       if (!alur.current) return;
-      alur.current.gambar(t, akhir, g.detik, langsung);
+      alur.current.gambar(t, akhir, g.detik, langsung, d);
       const { rumah, proyek } = alur.current.label();
       angka.style.transform = `translate(${rumah[0].toFixed(1)}px,${rumah[1].toFixed(1)}px) translate(-50%,-100%)`;
       tanda.style.transform = `translate(${proyek[0].toFixed(1)}px,${proyek[1].toFixed(1)}px) translate(-50%,-100%)`;
-      angka.textContent = akhir === 'gagal' && t > GAGAL.goyang && t < GAGAL.pulang + 0.6 ? 'Time is up' : `${Math.round(isiKotak(t, akhir))}%`;
-      angka.style.opacity = t > AWAL.masuk - 0.4 ? 1 : 0;
+      const isi = akhir === 'gagal' && t > GAGAL.goyang && t < GAGAL.pulang + 0.6 ? 'Time is up' : `${Math.round(isiKotak(t, akhir))}%`;
+      if (isi !== angkaKini) { angkaKini = isi; angka.textContent = isi; }
+      angka.classList.toggle('ada', t > AWAL.masuk - 0.4);
     }
 
     if (tenang) {
@@ -105,13 +110,15 @@ export default function AlurHadiah() {
         }
       }
       lalu = ms;
-      g.t += d;
-      g.detik += d;
+      if (d) rata += (d - rata) * (d > 0.045 ? 1 : 0.12);
+      const maju = d ? rata : 0;
+      g.t += maju;
+      g.detik += maju;
       if (g.t >= LAMA[akhir]) {
         g.t = 0;
         if (g.otomatis) { setAkhir(akhir === 'berhasil' ? 'gagal' : 'berhasil'); return; }
       }
-      gambar(g.t);
+      gambar(g.t, false, maju);
       nomor = requestAnimationFrame(jalan);
     };
     nomor = requestAnimationFrame(jalan);

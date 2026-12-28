@@ -557,6 +557,28 @@ input[type="file"]::file-selector-button {
   opacity: 1;
 }
 
+.langit-latar .aurora {
+  inset: -2px;
+  width: calc(100% + 4px);
+  height: calc(100% + 4px);
+}
+
+.langit-latar[data-siap] .aurora:not([data-nyala]) {
+  opacity: 0;
+}
+
+/* Kabut dari gambar hanya cadangan sampai auroranya siap */
+.langit-latar:has([data-nyala]) :is(.kabut, .aura) {
+  animation: none;
+}
+
+.langit-latar.lengket {
+  position: sticky;
+  inset: 0 auto auto 0;
+  width: 100%;
+  height: 100vh;
+}
+
 .langit-latar svg {
   position: absolute;
   height: auto;

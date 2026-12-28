@@ -1,8 +1,9 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
+import { buatAurora } from '@/lib/aurora';
 
-// Langit yang bergerak pelan di belakang halaman selain beranda: kabut, dua lapis bintang, bintang berkelip,
+// Langit yang hidup di belakang halaman: aurora dan kabut yang mengalir (lib/aurora.js), dua lapis bintang, bintang berkelip,
 // bintang jatuh, dan cahaya kecil yang naik. Bintangnya digambar sekali saja, setelah itu hanya digeser oleh CSS.
 const acak = (n) => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
 const persen = (x) => `${(x * 100).toFixed(1)}%`;
@@ -32,14 +33,27 @@ function gambarBintang(kanvas, banyak, besar, benih) {
   }
 }
 
-export default function LangitLatar({ warna, tunda = 0 }) {
+// lengket: untuk bagian bawah beranda, langitnya diam di layar selama bagian itu digulir
+export default function LangitLatar({ warna = '#79b1ff', tunda = 0, lengket = false }) {
   const wadah = useRef(null);
 
   useEffect(() => {
     const e = wadah.current;
     const lapis = [...e.querySelectorAll('.geser')];
-    const gambar = () => e.querySelectorAll('canvas').forEach((k, i) => gambarBintang(k, i ? 34 : 190, i ? 1.9 : 1, i ? 900 : 100));
-    const mulai = setTimeout(() => { gambar(); e.dataset.siap = ''; }, tunda);
+    const gambar = () => e.querySelectorAll('.geser canvas').forEach((k, i) => gambarBintang(k, i ? 34 : 190, i ? 1.9 : 1, i ? 900 : 100));
+    // Kanvas aurora dibuat baru setiap kali, karena yang sudah dibersihkan tidak bisa dipakai lagi
+    let padamkan = null;
+    const henti = new AbortController();
+    const aurora = Object.assign(document.createElement('canvas'), { className: 'aurora' });
+    const mulai = setTimeout(() => {
+      gambar();
+      e.querySelector('.aura').before(aurora);
+      e.dataset.siap = '';
+      // Tanpa WebGL, kabut dari gambar tetap tampil
+      buatAurora(aurora, warna, { diam: matchMedia('(prefers-reduced-motion: reduce)').matches, signal: henti.signal })
+        .then((hasil) => { padamkan = hasil; if (hasil) aurora.dataset.nyala = ''; else aurora.remove(); })
+        .catch(() => aurora.remove());
+    }, tunda);
     let lebar = window.innerWidth;
     let pewaktu = 0;
     const ukur = () => {
@@ -67,15 +81,18 @@ export default function LangitLatar({ warna, tunda = 0 }) {
     if (bisa) window.addEventListener('pointermove', kursor, { passive: true });
     return () => {
       clearTimeout(mulai);
+      henti.abort();
+      padamkan?.();
+      aurora.remove();
       clearTimeout(pewaktu);
       cancelAnimationFrame(nomor);
       window.removeEventListener('resize', ukur);
       window.removeEventListener('pointermove', kursor);
     };
-  }, [tunda]);
+  }, [tunda, warna]);
 
   return (
-    <div className="langit-latar" ref={wadah} aria-hidden="true" style={warna && { '--j': warna }}>
+    <div className={lengket ? 'langit-latar lengket' : 'langit-latar'} ref={wadah} aria-hidden="true" style={{ '--j': warna }}>
       <div className="geser" data-dekat="14"><div className="kabut" /></div>
       <div className="aura" />
       <div className="geser" data-dekat="26"><canvas className="jauh" /></div>
