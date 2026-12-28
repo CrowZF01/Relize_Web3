@@ -2,8 +2,8 @@
 
 import { useEffect, useState } from 'react';
 import { tanggal, uang } from '@/lib/format';
-import { pendek } from '@/lib/kontrak';
 import { PORSI, SISA, keadaan, lama } from '@/lib/tahap';
+import BuktiTahap from './BuktiTahap';
 
 const KERJA = ['To start the work', 'To keep going', 'To finish it'];
 
@@ -31,7 +31,7 @@ export default function PerjalananDana({ r }) {
     const pewaktu = setInterval(() => setKini(Date.now()), 20_000);
     return () => clearInterval(pewaktu);
   }, []);
-  const k = keadaan(r, kini ?? Date.now());
+  const k = keadaan(r, kini ?? r.dibaca);
   const [judul, isi] = cerita(r, k, kini && k === 'ditinjau' && lama(r.waktuBukti + r.masaTinjau - kini));
   const dasar = r.tahap ? r.masihIkut : r.terkumpul;
 
@@ -49,7 +49,8 @@ export default function PerjalananDana({ r }) {
               <div>
                 <h3>{KERJA[i]}</h3>
                 <p>{cair ? 'Paid to the organiser.' : r.dibatalkan ? 'Never paid.' : i === 0 ? 'Opens when the goal is reached.' : `Opens after proof of stage ${i}, and time for donors to look at it.`}{!cair && dasar > 0 && !r.dibatalkan && ` About ${uang((dasar * porsi) / 100)}.`}</p>
-                {bukti && <p className="sidik">{i < 2 ? 'Proof' : 'Final report'} recorded{r.tahap === i + 1 && r.waktuBukti ? ` on ${tanggal(new Date(r.waktuBukti).toISOString())}` : ''}. Fingerprint <code>{pendek(bukti)}</code></p>}
+                {bukti && <p className="sidik">{i < 2 ? 'Proof' : 'Final report'} sent{r.tahap === i + 1 && r.waktuBukti ? ` on ${tanggal(new Date(r.waktuBukti).toISOString())}` : ''}</p>}
+                {bukti && <BuktiTahap sidik={bukti} />}
                 {cair && !bukti && r.tahap === i + 1 && !r.dibatalkan && <p className="sidik">{i < 2 ? 'Waiting for proof.' : 'Waiting for the final report.'}</p>}
               </div>
             </li>

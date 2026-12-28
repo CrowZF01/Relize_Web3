@@ -7,6 +7,7 @@ import { inti } from '@/lib/dompet';
 import { masihDibuka, persenDana, tanggal, uang } from '@/lib/format';
 import { LABEL_KATEGORI, LEWAT_KONTRAK, WARNA_KATEGORI } from '@/lib/konfigurasi';
 import { KONTRAK, LINK_KODE, linkAlamat, linkTransaksi } from '@/lib/kontrak';
+import { alamatIpfs, cidDariSidik } from '@/lib/ipfs';
 import { bolehMemberi, keadaan } from '@/lib/tahap';
 import AksiDompet from './AksiDompet';
 import BeriContoh from './BeriContoh';
@@ -27,6 +28,12 @@ export default function RincianKampanye({ kampanye, deskripsi, jejak: jejakServe
   const [segar, setSegar] = useState(null);
   const r = segar ?? rantai;
   const bacaUlang = useCallback(() => inti().then((m) => m.bacaKampanye(kampanye.rantai.no)).then(setSegar).catch(() => {}), [kampanye.rantai]);
+  // Jawaban yang dibawa server bisa tertinggal, jadi angkanya dipastikan lagi begitu halamannya tenang
+  useEffect(() => {
+    if (!kampanye.rantai) return undefined;
+    const pewaktu = setTimeout(bacaUlang, 1500);
+    return () => clearTimeout(pewaktu);
+  }, [kampanye.rantai, bacaUlang]);
   const k = r ? { ...kampanye, target_dana: r.target, dana_terkumpul: r.terkumpul } : { ...kampanye, dana_terkumpul: kampanye.dana_terkumpul + milikku.reduce((a, b) => a + b, 0) };
   // Donasi ke kampanye di kontrak dibaca langsung dari blockchain
   const nomor = kampanye.rantai?.no;
@@ -39,7 +46,7 @@ export default function RincianKampanye({ kampanye, deskripsi, jejak: jejakServe
   }, [nomor]);
   const jejak = nomor === undefined ? jejakServer : asli;
   const persen = Math.round((k.dana_terkumpul / k.target_dana) * 100);
-  const dibuka = r ? bolehMemberi(r) : masihDibuka(k);
+  const dibuka = r ? bolehMemberi(r, r.dibaca) : masihDibuka(k);
 
   return (
     <div className="rincian" style={{ '--j': WARNA_KATEGORI[k.kategori] }}>
@@ -55,11 +62,12 @@ export default function RincianKampanye({ kampanye, deskripsi, jejak: jejakServe
           <div className="batang"><i style={{ width: `${persenDana(k)}%` }} /></div>
           <dl className="fakta">
             <div><dt>Organiser</dt><dd>{k.penyelenggara}</dd></div>
-            {k.kontak && <div><dt>Contact</dt><dd>{k.kontak}</dd></div>}
+            {(k.kontak || r) && <div><dt>Contact</dt><dd>{k.kontak ? <a href={`mailto:${k.kontak}`}>{k.kontak}</a> : 'Demo project, no real team'}</dd></div>}
             {(dibuka || !masihDibuka(k)) && <div><dt>{dibuka ? 'Ends' : 'Ended'}</dt><dd>{tanggal(k.deadline)}</dd></div>}
+            {k.kontak && <div><dt>Story</dt><dd><a href={alamatIpfs(cidDariSidik(r.sidikCerita))} target="_blank" rel="noreferrer">Locked since day one</a></dd></div>}
             {r && <div><dt>Rules</dt><dd><a href={LINK_KODE} target="_blank" rel="noreferrer">Read the contract</a></dd></div>}
           </dl>
-          {!dibuka ? <p className="info-status">{r ? TUTUP[keadaan(r)] ?? 'The goal is reached. This project is closed for new gifts.' : 'This project has ended.'}</p>
+          {!dibuka ? <p className="info-status">{r ? TUTUP[keadaan(r, r.dibaca)] ?? 'The goal is reached. This project is closed for new gifts.' : 'This project has ended.'}</p>
             : r ? <BeriDompet judul={k.judul} no={r.no} saatMemberi={memberi} saatBerubah={bacaUlang} />
             : LEWAT_KONTRAK ? <BeriContoh judul={k.judul} saatMemberi={memberi} />
               : peran === 'pengelola' ? <p className="info-status">Sign in with a donor account to give.</p>

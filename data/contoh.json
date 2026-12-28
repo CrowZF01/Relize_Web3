@@ -12,7 +12,7 @@
     "dana_terkumpul": 0.8,
     "penyelenggara": "Mamasa Bay Growers",
     "deadline": "2027-06-09",
-    "gambar": "/contoh/mangrove.webp"
+    "gambar": "/contoh/hd/mangrove.webp"
   },
   {
     "id": 2,
@@ -27,7 +27,7 @@
     "dana_terkumpul": 1.824,
     "penyelenggara": "Turkana Water Committee",
     "deadline": "2027-02-18",
-    "gambar": "/contoh/well.webp"
+    "gambar": "/contoh/hd/water.webp"
   },
   {
     "id": 3,
@@ -42,7 +42,7 @@
     "dana_terkumpul": 1.104,
     "penyelenggara": "Rio Negro Readers",
     "deadline": "2027-03-02",
-    "gambar": "/contoh/laptops.webp"
+    "gambar": "/contoh/hd/boat.webp"
   },
   {
     "id": 4,
@@ -57,7 +57,7 @@
     "dana_terkumpul": 1.35,
     "penyelenggara": "Jumla Health Circle",
     "deadline": "2027-04-30",
-    "gambar": "/contoh/ambulance.webp"
+    "gambar": "/contoh/hd/mountain-village.webp"
   },
   {
     "id": 5,
@@ -72,7 +72,7 @@
     "dana_terkumpul": 1.26,
     "penyelenggara": "Garut Builders Group",
     "deadline": "2027-08-15",
-    "gambar": "/contoh/laptops.webp"
+    "gambar": "/contoh/hd/classroom.webp"
   },
   {
     "id": 6,
@@ -87,7 +87,7 @@
     "dana_terkumpul": 1.136,
     "penyelenggara": "Evia Forest Volunteers",
     "deadline": "2027-05-20",
-    "gambar": "/contoh/mangrove.webp"
+    "gambar": "/contoh/hd/forest-regrowth.webp"
   },
   {
     "id": 7,
@@ -102,7 +102,7 @@
     "dana_terkumpul": 0.32,
     "penyelenggara": "Clean Ciliwung Crew",
     "deadline": "2027-04-12",
-    "gambar": "/contoh/river.webp"
+    "gambar": "/contoh/hd/river-plastic.webp"
   },
   {
     "id": 8,
@@ -117,7 +117,7 @@
     "dana_terkumpul": 0.75,
     "penyelenggara": "Clear Sight Solo",
     "deadline": "2027-06-30",
-    "gambar": "/contoh/ambulance.webp"
+    "gambar": "/contoh/hd/eye-care.webp"
   },
   {
     "id": 9,
@@ -132,7 +132,7 @@
     "dana_terkumpul": 1.584,
     "penyelenggara": "Sumba Wells",
     "deadline": "2027-10-05",
-    "gambar": "/contoh/well.webp"
+    "gambar": "/contoh/hd/sumba.webp"
   },
   {
     "id": 10,
@@ -147,7 +147,7 @@
     "dana_terkumpul": 0.484,
     "penyelenggara": "Jayapura Tech Teachers",
     "deadline": "2027-12-15",
-    "gambar": "/contoh/laptops.webp"
+    "gambar": "/contoh/hd/laptop.webp"
   },
   {
     "id": 11,
@@ -162,7 +162,7 @@
     "dana_terkumpul": 3.0,
     "penyelenggara": "Warm Shelter Network",
     "deadline": "2027-12-30",
-    "gambar": "/contoh/tents.webp"
+    "gambar": "/contoh/hd/shelter.webp"
   },
   {
     "id": 12,
@@ -177,7 +177,7 @@
     "dana_terkumpul": 0.135,
     "penyelenggara": "Kayes Night School",
     "deadline": "2027-07-11",
-    "gambar": "/contoh/laptops.webp"
+    "gambar": "/contoh/hd/solar.webp"
   },
   {
     "id": 13,
@@ -192,7 +192,7 @@
     "dana_terkumpul": 0.77,
     "penyelenggara": "Mindo Forest Farmers",
     "deadline": "2027-09-08",
-    "gambar": "/contoh/mangrove.webp"
+    "gambar": "/contoh/hd/cloud-forest.webp"
   },
   {
     "id": 14,
@@ -207,7 +207,7 @@
     "dana_terkumpul": 0.238,
     "penyelenggara": "Oaxaca Turtle Watch",
     "deadline": "2027-11-20",
-    "gambar": "/contoh/turtles.webp"
+    "gambar": "/contoh/hd/turtle.webp"
   },
   {
     "id": 15,
@@ -222,7 +222,7 @@
     "dana_terkumpul": 0.748,
     "penyelenggara": "Eastside Garden Neighbours",
     "deadline": "2027-05-01",
-    "gambar": "/contoh/well.webp"
+    "gambar": "/contoh/hd/garden.webp"
   },
   {
     "id": 16,
@@ -237,7 +237,7 @@
     "dana_terkumpul": 2.0,
     "penyelenggara": "Cairns Reef Divers",
     "deadline": "2027-03-03",
-    "gambar": "/contoh/turtles.webp"
+    "gambar": "/contoh/hd/reef.webp"
   },
   {
     "id": 17,
@@ -252,7 +252,7 @@
     "dana_terkumpul": 0.756,
     "penyelenggara": "Steppe Mobile Care",
     "deadline": "2027-08-22",
-    "gambar": "/contoh/ambulance.webp"
+    "gambar": "/contoh/hd/steppe.webp"
   },
   {
     "id": 18,
@@ -267,7 +267,7 @@
     "dana_terkumpul": 2.0,
     "penyelenggara": "Sylhet Home Builders",
     "deadline": "2027-07-14",
-    "gambar": "/contoh/tents.webp"
+    "gambar": "/contoh/hd/river-homes.webp"
   },
   {
     "id": 19,
@@ -282,7 +282,7 @@
     "dana_terkumpul": 1.092,
     "penyelenggara": "Casa da Música Aberta",
     "deadline": "2027-04-09",
-    "gambar": "/contoh/laptops.webp"
+    "gambar": "/contoh/hd/strings.webp"
   },
   {
     "id": 20,
@@ -297,6 +297,6 @@
     "dana_terkumpul": 0.18,
     "penyelenggara": "Outer Islands Nurses",
     "deadline": "2027-10-19",
-    "gambar": "/contoh/ambulance.webp"
+    "gambar": "/contoh/hd/island.webp"
   }
 ]

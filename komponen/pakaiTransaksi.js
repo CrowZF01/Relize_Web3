@@ -8,12 +8,12 @@ export function pakaiTransaksi(no) {
   const [langkah, setLangkah] = useState(null);
   const [galat, setGalat] = useState(null);
 
-  const kirim = useCallback(async (fungsi, nominal, tulis = setLangkah) => {
+  const kirim = useCallback(async (fungsi, nominal, tulis = setLangkah, tambahan = []) => {
     try {
       tulis('Open your wallet…');
       const [dompet, { kirim: lewatKontrak }] = await Promise.all([sambungkan(), inti()]);
       tulis('Confirm in your wallet…');
-      return await lewatKontrak({ ...dompet, fungsi, no, nominal, saatDikirim: () => tulis('Waiting for Sepolia, about 15 seconds…') });
+      return await lewatKontrak({ ...dompet, fungsi, no, nominal, tambahan, saatDikirim: () => tulis('Waiting for Sepolia, about 15 seconds…') });
     } catch (e) {
       throw Object.assign(new Error(e.message), { pesan: pesanGalat(e) });
     }

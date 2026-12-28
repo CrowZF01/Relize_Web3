@@ -1,9 +1,10 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { inti, pakaiDompet, pesanGalat, sambungkan } from '@/lib/dompet';
+import { inti, pakaiDompet, pesanGalat, sambungkan, tandaTangani } from '@/lib/dompet';
 import { uang } from '@/lib/format';
 import { bolehCair, bolehKeluar, cairBerikut, keadaan } from '@/lib/tahap';
+import KirimBukti from './KirimBukti';
 import { pakaiTransaksi } from './pakaiTransaksi';
 
 const KENAPA_BELUM = {
@@ -16,12 +17,13 @@ const KENAPA_BELUM = {
 // Yang bisa dilakukan pemilik dompet pada kampanye ini: mengambil kembali sisa uangnya, atau mengelola kampanyenya.
 export default function AksiDompet({ r, saatBerubah }) {
   const { alamat } = pakaiDompet();
-  const { langkah, galat, jalankan } = pakaiTransaksi(r.no);
+  const { langkah, galat, kirim, jalankan } = pakaiTransaksi(r.no);
   const [milik, setMilik] = useState(null);
   const [kembali, setKembali] = useState(0);           // yang baru saja diambil kembali
   const [yakin, setYakin] = useState(false);
   const [gagalSambung, setGagalSambung] = useState(null);
   const k = keadaan(r);
+  const menungguBukti = r.tahap > 0 && !r.waktuBukti && !r.dibatalkan;
   const penyelenggara = alamat?.toLowerCase() === r.penyelenggara.toLowerCase();
 
   useEffect(() => {
@@ -69,7 +71,8 @@ export default function AksiDompet({ r, saatBerubah }) {
           <h3>You run this project</h3>
           {bolehCair(r) && <button type="button" className="tombol tombol-penuh" disabled={!!langkah} onClick={() => kelola('cairkan')}>{langkah && !yakin ? langkah : `Take stage ${r.tahap + 1}: ${uang(cairBerikut(r))}`}</button>}
           {k === 'menggalang' && <p className="ket">You can take the first 20% once the goal is reached. That also closes the project for new gifts.</p>}
-          {(k === 'bekerja' || k === 'telat') && <p className="ket">Send proof of stage {r.tahap} to open the next one.</p>}
+          {menungguBukti && <KirimBukti no={r.no} tahap={r.tahap} kirim={kirim} tandaTangani={tandaTangani} saatSelesai={saatBerubah} />}
+          {k === 'selesai' && !menungguBukti && <p className="ket">All done. Your final report is public.</p>}
           {k === 'ditinjau' && <p className="ket">Donors are looking at your proof. The next stage opens after that.</p>}
           {r.tahap < 3 && !r.dibatalkan && (yakin ? (
             <div className="yakin">

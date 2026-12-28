@@ -4,18 +4,31 @@ import '@/gaya/rinci.css';
 import Bingkai from '@/komponen/Bingkai';
 import Foto from '@/komponen/Foto';
 import Ikon from '@/komponen/Ikon';
+import MenungguTinjauan from '@/komponen/MenungguTinjauan';
 import RincianKampanye from '@/komponen/RincianKampanye';
 import { akunSaya, jejakDonasi, satuKampanye } from '@/lib/data';
 import { masihDibuka } from '@/lib/format';
+import { ID_BARU } from '@/lib/proyek';
+import { belumDisetujui } from '@/lib/rantai';
+
+// Proyek yang sudah ada di kontrak, tetapi belum disetujui untuk tampil
+const menunggu = async (id) => (/^\d{4,9}$/.test(id) ? belumDisetujui(Number(id) - ID_BARU) : null);
 
 export async function generateMetadata({ params }) {
-  const k = await satuKampanye((await params).id);
-  return k ? { title: k.judul, description: k.sub_judul } : { title: 'Project not found' };
+  const { id } = await params;
+  const k = await satuKampanye(id);
+  if (k) return { title: k.judul, description: k.sub_judul };
+  return { title: await menunggu(id) ? 'Waiting for a check' : 'Project not found', robots: { index: false } };
 }
 
 export default async function Kampanye({ params }) {
-  const k = await satuKampanye((await params).id);
-  if (!k) notFound();
+  const { id } = await params;
+  const k = await satuKampanye(id);
+  if (!k) {
+    const r = await menunggu(id);
+    if (!r) notFound();
+    return <Bingkai><main className="isi"><MenungguTinjauan id={Number(id)} r={r} /></main></Bingkai>;
+  }
   const [akun, jejak] = await Promise.all([akunSaya(), jejakDonasi(k.id)]);
   const { deskripsi, ...kampanye } = k;
 

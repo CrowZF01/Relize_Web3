@@ -40,7 +40,7 @@ export default async function Beranda({ searchParams }) {
   const riwayat = parameter.riwayat && akun?.peran === 'donatur' ? await riwayatSaya() : null;
 
   // Ceritanya tidak ikut dikirim, karena baru diambil saat kampanyenya dibuka
-  const ringkas = semua.map(({ deskripsi, ...k }) => ({ ...k, foto: urlFoto(k.gambar), persen: persenDana(k) }));
+  const ringkas = semua.map(({ deskripsi, ...k }) => ({ ...k, foto: urlFoto(k.gambar, true), fotoHd: urlFoto(k.gambar), persen: persenDana(k) }));
   const diGlobe = ringkas.slice(0, MAKS_DI_GLOBE);
   const koin = Number(parameter.koin) || 0;
 

@@ -4,6 +4,7 @@ import { keluar } from '@/app/aksi';
 import { akunSaya } from '@/lib/data';
 import { LEWAT_KONTRAK } from '@/lib/konfigurasi';
 import { KONTRAK, LINK_KODE, pendek } from '@/lib/kontrak';
+import TombolDompet from './TombolDompet';
 
 // Header dan footer yang sama di semua halaman. kelas menentukan file CSS mana yang berlaku.
 // Saat pindah halaman, header tetap di tempat sementara isinya memudar bergantian.
@@ -25,7 +26,7 @@ export default async function Bingkai({ kelas = '', masuk = false, children }) {
               {akun?.peran === 'donatur' && <Link href="/?riwayat=1" scroll={false}>History</Link>}
               {akun?.peran === 'pengelola' && <Link href="/panel">Panel</Link>}
               {akun && <form action={keluar}><button>Sign out</button></form>}
-              {!akun && !masuk && <Link href="/masuk" className="nav-utama">Sign in</Link>}
+              {LEWAT_KONTRAK ? <TombolDompet /> : !akun && !masuk && <Link href="/masuk" className="nav-utama">Sign in</Link>}
             </nav>
           </header>
         </ViewTransition>

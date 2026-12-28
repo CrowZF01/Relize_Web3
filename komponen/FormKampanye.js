@@ -3,7 +3,7 @@
 import { useState, useTransition } from 'react';
 import { hapusKampanye, simpanKampanye } from '@/app/aksi';
 import { persenDana, uang, urlFoto } from '@/lib/format';
-import { KATEGORI, LABEL_KATEGORI, LEWAT_KONTRAK, MIN_NOMINAL, MODE_CONTOH } from '@/lib/konfigurasi';
+import { KATEGORI, LABEL_KATEGORI, MIN_NOMINAL } from '@/lib/konfigurasi';
 import { unggah } from '@/lib/supabase/peramban';
 import PilihLokasi from './PilihLokasi';
 
@@ -20,7 +20,6 @@ export default function FormKampanye({ kampanye: k = null, penyelenggara }) {
 
   function simpan(ev) {
     ev.preventDefault();
-    if (MODE_CONTOH) { tampilkanError('This is a demo, so the project is not saved. Connect Supabase to publish for real.'); return; }
     const { foto, ...isian } = Object.fromEntries(new FormData(ev.currentTarget));
     setError(null);
     mulai(async () => {
@@ -88,8 +87,8 @@ export default function FormKampanye({ kampanye: k = null, penyelenggara }) {
             </>
           )}
           <div className="kolom">
-            <label htmlFor="target_dana">{LEWAT_KONTRAK ? 'Goal (ETH)' : 'Goal (Rp)'}</label>
-            <input className="masukan" type="number" name="target_dana" id="target_dana" min={LEWAT_KONTRAK ? 0.01 : MIN_NOMINAL} step={LEWAT_KONTRAK ? 'any' : 1} defaultValue={k?.target_dana} required />
+            <label htmlFor="target_dana">Goal (Rp)</label>
+            <input className="masukan" type="number" name="target_dana" id="target_dana" min={MIN_NOMINAL} step={1} defaultValue={k?.target_dana} required />
           </div>
           <div className="kolom">
             <label htmlFor="deadline">End date</label>

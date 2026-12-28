@@ -20,6 +20,22 @@ function fokuskan(e, bingkai) {
 const diDepanGlobe = ({ babak }) => babak.parentElement.getBoundingClientRect().bottom > window.innerHeight * 0.5;
 const TIBA = 'cubic-bezier(.16,.9,.25,1)';
 
+// Dibuka dengan foto kecil yang sudah ada, lalu diganti foto HD setelah animasi pembukanya selesai
+function FotoTajam({ kampanye: { foto, fotoHd, judul } }) {
+  const [src, setSrc] = useState(foto);
+  useEffect(() => {
+    if (fotoHd === foto) return;
+    let aktif = true;
+    const tunggu = setTimeout(() => {
+      const besar = new Image();
+      besar.src = fotoHd;
+      besar.decode().then(() => aktif && setSrc(fotoHd), () => {});
+    }, 1300);
+    return () => { aktif = false; clearTimeout(tunggu); };
+  }, [foto, fotoHd]);
+  return <img src={src} alt={`Photo of ${judul}`} />;
+}
+
 // Foto kartu di daftar menjadi foto halaman kampanye, dan sebaliknya. Kartu aslinya disembunyikan selama terbang,
 // digantikan fotonya sendiri dan salinan tulisannya, yang di awal persis menutupi kartu itu.
 function terbangDariKartu({ e, tambah, sampul, tuju, kartu, elemenKartu }) {
@@ -205,7 +221,7 @@ export default function LembarKampanye({ kampanye, buka, globe, saatMulai, saatT
           deskripsi={rinci?.deskripsi}
           jejak={rinci?.jejak}
           rantai={rinci?.rantai ?? kampanye.rantai}
-          foto={<div className="sampul-foto"><img src={kampanye.foto} alt={`Photo of ${kampanye.judul}`} /></div>}
+          foto={<div className="sampul-foto"><FotoTajam kampanye={kampanye} /></div>}
           kembali={<button type="button" className="tombol tombol-garis tombol-kembali" onClick={saatKembali}><Ikon nama="kiri" />{asal}</button>}
           {...lain}
         />

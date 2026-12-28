@@ -32,6 +32,146 @@
     white-space: pre-line;
   }
 
+  fieldset.detail {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .formulir > fieldset > .panel {
+    position: static;
+  }
+
+  .formulir .tombol-penuh {
+    margin-top: 22px;
+  }
+
+  /* Foto sampul proyek baru */
+  .pilih-sampul {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-height: 150px;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: inset 0 0 0 1px rgb(190 208 255 / 0.32);
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .pilih-sampul.ada {
+    aspect-ratio: 3 / 2;
+  }
+
+  .pilih-sampul:hover {
+    background: var(--bidang);
+  }
+
+  .pilih-sampul:has(input:focus-visible) {
+    outline: 3px solid var(--fajar);
+    outline-offset: 2px;
+  }
+
+  .pilih-sampul input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+  }
+
+  .pilih-sampul img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .pilih-sampul.ada span {
+    position: absolute;
+    left: 14px;
+    bottom: 14px;
+    padding: 8px 16px;
+    border-radius: 99px;
+    background: rgb(5 10 30 / 0.82);
+    font-size: 0.92rem;
+  }
+
+  /* Yang terjadi setelah tombolnya ditekan */
+  .langkah-buat {
+    display: grid;
+    gap: 12px;
+    margin: 22px 0 18px;
+    padding: 0;
+    list-style: none;
+    counter-reset: langkah;
+    font-size: 0.93rem;
+    color: var(--pudar);
+  }
+
+  .langkah-buat li {
+    position: relative;
+    padding-left: 38px;
+    counter-increment: langkah;
+  }
+
+  .langkah-buat li::before {
+    content: counter(langkah);
+    position: absolute;
+    left: 0;
+    top: 2px;
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    box-shadow: inset 0 0 0 1.5px var(--garis);
+    font-weight: 600;
+    font-size: 0.82rem;
+    line-height: 25px;
+    text-align: center;
+    color: var(--terang);
+  }
+
+  .langkah-buat strong {
+    display: block;
+    color: var(--terang);
+  }
+
+  /* Halaman milik satu dompet */
+  .saya section {
+    margin-top: 44px;
+  }
+
+  .saya h2 {
+    margin-bottom: 14px;
+  }
+
+  .daftar-saya {
+    margin: 0 0 22px;
+    padding: 0;
+    list-style: none;
+    border-bottom: 1px solid var(--garis);
+  }
+
+  .daftar-saya a {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1.2fr) auto;
+    align-items: baseline;
+    gap: 4px 24px;
+    padding: 18px 0;
+    border-top: 1px solid var(--garis);
+    text-decoration: none;
+  }
+
+  .daftar-saya a:hover strong {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .daftar-saya span {
+    color: var(--pudar);
+  }
+
   /* Globe kecil untuk menunjuk lokasi kampanye */
   .pilih-lokasi {
     height: min(420px, 90vw);
@@ -199,8 +339,14 @@
       grid-template-columns: minmax(0, 1fr);
     }
 
-    .donasi-baris {
+    .donasi-baris,
+    .daftar-saya a {
       grid-template-columns: 1fr auto;
+    }
+
+    .daftar-saya span {
+      grid-column: 1 / -1;
+      grid-row: 2;
     }
 
     .donasi-baris .ucapan,
