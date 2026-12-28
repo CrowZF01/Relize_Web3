@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { uang } from '@/lib/format';
+import PanduDompet from './PanduDompet';
 import Struk from './Struk';
 
 // Formulir memberi: pilih jumlah, kirim, lalu struknya keluar.
@@ -10,6 +11,7 @@ export default function Beri({ judul, pilihan, awal, sebelum, kirim, saatMemberi
   const [isian, setIsian] = useState(awal);
   const [langkah, setLangkah] = useState(null);
   const [galat, setGalat] = useState(null);
+  const [pandu, setPandu] = useState(false);           // pengunjung belum punya dompet
   const [terima, setTerima] = useState(null);          // struk terakhir, tetap ada selama bagiannya menutup
   const [selesai, setSelesai] = useState(false);
   const teks = isian.trim().replace(',', '.');
@@ -26,7 +28,8 @@ export default function Beri({ judul, pilihan, awal, sebelum, kirim, saatMemberi
       setSelesai(true);
       saatMemberi(nominal);
     } catch (e) {
-      setGalat(e.pesan ?? 'Something went wrong. Please try again.');
+      setPandu(!!e.tanpaDompet);
+      if (!e.tanpaDompet) setGalat(e.pesan ?? 'Something went wrong. Please try again.');
     }
     setLangkah(null);
   }
@@ -44,6 +47,7 @@ export default function Beri({ judul, pilihan, awal, sebelum, kirim, saatMemberi
           </dl>
           <button type="submit" className="tombol tombol-penuh" disabled={!!langkah || !cukup}>{langkah ?? (cukup ? `Give ${uang(nominal)}` : 'Give')}</button>
           <div role="alert">{galat && <p className="galat">{galat}</p>}</div>
+          <div className={pandu ? 'buka-tutup terbuka' : 'buka-tutup'} role="status"><div>{pandu && <PanduDompet />}</div></div>
         </div>
       </div>
       <div className={selesai ? 'buka-tutup terbuka' : 'buka-tutup'} role="status">

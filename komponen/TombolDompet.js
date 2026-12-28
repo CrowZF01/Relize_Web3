@@ -6,5 +6,6 @@ import { pakaiDompet } from '@/lib/dompet';
 // Pengganti tombol masuk: dompetnya sendiri yang menjadi akun. Titik hijau berarti dompetnya tersambung.
 export default function TombolDompet() {
   const { alamat } = pakaiDompet();
-  return <Link href="/saya" className={alamat ? 'nav-utama tersambung' : 'nav-utama'} aria-label={alamat ? 'My page, wallet connected' : undefined}>My page</Link>;
+  if (!alamat) return <Link href="/saya" className="nav-utama">Connect wallet</Link>;
+  return <Link href="/saya" className="nav-utama tersambung" aria-label="My page, wallet connected">My page</Link>;
 }

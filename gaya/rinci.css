@@ -491,6 +491,70 @@
   }
 }
 
+/* Panduan untuk yang belum punya dompet (komponen/PanduDompet.js) */
+.pandu {
+  margin-top: 14px;
+  padding: 18px 18px 6px;
+  border-radius: 16px;
+  background: rgb(5 10 30 / 0.55);
+  box-shadow: inset 0 0 0 1.5px var(--j);
+}
+
+.pandu ol {
+  margin-top: 14px;
+  list-style: none;
+  counter-reset: pandu;
+}
+
+.pandu li {
+  position: relative;
+  padding: 0 0 18px 40px;
+  font-size: 0.93rem;
+  line-height: 1.5;
+  color: var(--pudar);
+  counter-increment: pandu;
+}
+
+.pandu li::before {
+  content: counter(pandu);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 27px;
+  height: 27px;
+  border-radius: 50%;
+  background: var(--j);
+  font-weight: 700;
+  font-size: 0.86rem;
+  line-height: 27px;
+  text-align: center;
+  color: var(--tinta);
+}
+
+.pandu li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 13px;
+  top: 32px;
+  bottom: 5px;
+  width: 1.5px;
+  background: var(--garis);
+}
+
+.pandu strong,
+.pandu a {
+  display: block;
+  width: fit-content;
+  color: var(--terang);
+}
+
+.pandu a {
+  margin-top: 5px;
+  padding: 4px 0;
+  font-weight: 600;
+  text-underline-offset: 4px;
+}
+
 /* Membuka ke bawah dengan halus, setinggi isinya */
 .buka-tutup {
   display: grid;

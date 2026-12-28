@@ -15,7 +15,7 @@ export function pakaiTransaksi(no) {
       tulis('Confirm in your wallet…');
       return await lewatKontrak({ ...dompet, fungsi, no, nominal, tambahan, saatDikirim: () => tulis('Waiting for Sepolia, about 15 seconds…') });
     } catch (e) {
-      throw Object.assign(new Error(e.message), { pesan: pesanGalat(e) });
+      throw Object.assign(new Error(e.message), { pesan: pesanGalat(e), tanpaDompet: e.kode === 'tanpa-dompet' });
     }
   }, [no]);
 
