@@ -63,197 +63,112 @@
     color: var(--tinta);
   }
 
+  /* Panggung 3D selebar layar, dengan tepi yang memudar ke langit */
   .alur-panggung {
-    --isi: 0;
-    --buka: 0;
-    --tiba: 0;
-    --memberi: 1;
-    --menunggu: 0;
     position: relative;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 0 clamp(24px, 6vw, 96px);
-    margin-top: 28px;
-    padding-top: 64px;
+    height: clamp(380px, 37vw, 540px);
+    margin: 6px calc(50% - 50vw) 0;
   }
 
-  .alur-jalur {
-    position: absolute;
-    inset: 0;
+  .alur-panggung.tanpa {
+    display: none;
+  }
+
+  .alur-panggung canvas {
+    display: block;
     width: 100%;
     height: 100%;
-    overflow: visible;
-    fill: none;
+    opacity: 0;
+    transition: opacity 1s;
+    -webkit-mask: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+    mask: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+  }
+
+  .alur-panggung.siap canvas {
+    opacity: 1;
+  }
+
+  .label-alur {
+    position: absolute;
+    left: 0;
+    top: 0;
+    padding: 5px 16px;
+    border-radius: 99px;
+    background: var(--kaca);
+    box-shadow: inset 0 0 0 1.5px var(--fajar);
+    font-size: 1.02rem;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    opacity: 0;
+    transition: opacity 0.4s, box-shadow 0.4s;
     pointer-events: none;
   }
 
-  .alur-jalur > g:not(.cahaya) {
-    opacity: 0;
-    transition: opacity 0.5s;
+  .label-alur.ada {
+    opacity: 1;
   }
 
-  .alur-jalur > .dipakai {
-    opacity: 1 !important;
+  .label-alur.bukti-ada {
+    box-shadow: inset 0 0 0 1.5px #58e0a0;
   }
 
-  .alur-jalur .redup {
-    stroke: rgb(190 208 255 / 0.26);
-    stroke-width: 2;
-    stroke-dasharray: 2 9;
-    stroke-linecap: round;
+  [data-akhir="gagal"] .label-alur.kabar {
+    box-shadow: inset 0 0 0 1.5px var(--garis);
+    color: var(--pudar);
   }
 
-  .alur-jalur .nyala {
-    stroke: var(--fajar);
-    stroke-width: 3;
-    stroke-linecap: round;
-    opacity: 0;
-  }
-
-  .cahaya {
-    opacity: 0;
-    will-change: transform;
-  }
-
-  .cahaya circle {
-    fill: rgb(255 212 59 / 0.28);
-  }
-
-  .cahaya circle + circle {
-    fill: #fff8dc;
-  }
-
-  .simpul {
-    position: relative;
-    text-align: center;
-  }
-
-  .simpul-bulat {
-    --nyala: 0;
-    position: relative;
+  .alur-tulisan {
     display: grid;
-    place-items: center;
-    width: 132px;
-    height: 132px;
-    margin: 0 auto 24px;
-    border-radius: 50%;
-    background: var(--bidang);
-    box-shadow: inset 0 0 0 1px var(--garis);
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
   }
 
-  /* Pijarannya dipisah supaya cukup diubah transparansinya, tanpa menggambar ulang bayangan */
-  .simpul-bulat::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: 50%;
-    box-shadow: inset 0 0 0 2px var(--fajar), 0 0 54px -6px rgb(255 212 59 / 0.6);
-    opacity: var(--nyala);
-  }
-
-  .memberi .simpul-bulat {
-    --nyala: var(--memberi);
-  }
-
-  [data-akhir="gagal"] .memberi .simpul-bulat {
-    --nyala: max(var(--memberi), var(--tiba));
-  }
-
-  .menunggu .simpul-bulat {
-    --nyala: calc(var(--menunggu) * (1 - var(--buka)) * 0.55);
-  }
-
-  [data-akhir="berhasil"] .selesai .simpul-bulat {
-    --nyala: var(--tiba);
-  }
-
-  .simpul-bulat svg:not(.cincin) {
+  .alur-tulisan button {
     position: relative;
-    width: 56px;
-    height: 56px;
-    fill: none;
-    stroke: #fff;
-    stroke-width: 2.2;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    overflow: visible;
+    padding: 20px 22px;
+    border: 0;
+    border-radius: 18px;
+    background: transparent;
+    text-align: center;
+    cursor: pointer;
+    transition: background-color 0.5s, box-shadow 0.5s;
   }
 
-  .hati {
-    fill: var(--fajar);
-    stroke: var(--fajar);
+  .alur-tulisan button:hover {
+    background: rgb(14 22 54 / 0.5);
   }
 
-  .selesai .simpul-bulat svg {
-    transition: opacity 0.6s;
+  .alur-tulisan button.nyala {
+    background: rgb(14 22 54 / 0.72);
+    box-shadow: inset 0 0 0 1.5px var(--fajar), 0 0 46px -18px var(--fajar);
   }
 
-  [data-akhir="gagal"] .selesai .simpul-bulat svg {
-    opacity: 0.35;
+  .alur-tulisan strong {
+    display: block;
+    font-family: var(--judul);
+    font-weight: 600;
+    font-size: 1.12rem;
+    letter-spacing: -0.03em;
   }
 
-  .menunggu .simpul-bulat svg:not(.cincin) {
-    margin-top: -22px;
+  .alur-tulisan .ganti-akhir {
+    display: block;
+    min-height: 8.4em;
+    animation: datang-naik 0.5s ease-out;
   }
 
-  .gembok {
-    transform-origin: 32px 22px;
-    transform: rotate(calc(var(--buka) * 26deg)) translateY(calc(var(--buka) * -2px));
-  }
-
-  .cincin {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    rotate: -90deg;
-    fill: none;
-    stroke-width: 5;
-  }
-
-  .cincin circle:first-child {
-    stroke: rgb(190 208 255 / 0.12);
-  }
-
-  .cincin circle:last-child {
-    stroke: var(--fajar);
-    stroke-linecap: round;
-    stroke-dasharray: 100 200;
-    stroke-dashoffset: calc(100 - var(--isi));
-    opacity: min(1, calc(var(--isi) / 2));
-  }
-
-  .isi-angka {
-    position: absolute;
-    bottom: 24px;
-    font-size: 1.02rem;
-    font-variant-numeric: tabular-nums;
-  }
-
-  .simpul h3 {
-    font-size: 1.15rem;
-    transition: color 0.5s;
-  }
-
-  .ganti-akhir {
-    min-height: 11.5em;
-  }
-
-  .simpul p {
-    max-width: 34ch;
+  .alur-tulisan .ganti-akhir > span {
+    display: block;
+    max-width: 36ch;
     margin: 8px auto 0;
     color: var(--pudar);
     transition: color 0.5s;
   }
 
-  .alur[data-langkah="0"] .memberi p,
-  .alur[data-langkah="1"] .menunggu p,
-  .alur[data-langkah="2"][data-akhir="berhasil"] .selesai p,
-  .alur[data-langkah="2"][data-akhir="gagal"] .memberi p {
+  .alur-tulisan .nyala .ganti-akhir > span {
     color: var(--terang);
   }
 
-  .ganti-akhir,
   .datang-halus {
     animation: datang-naik 0.6s cubic-bezier(0.16, 0.9, 0.25, 1) backwards;
   }
@@ -771,48 +686,35 @@
     }
 
     .alur-panggung {
+      height: 400px;
+      margin-top: 26px;
+    }
+
+    /* Hanya tulisan yang sedang bercerita yang tampil, supaya panggungnya tetap terlihat */
+    .alur-tulisan {
       grid-template-columns: 1fr;
-      gap: 56px;
-      margin-top: 0;
-      padding: 32px 0 0 24px;
     }
 
-    .simpul {
-      display: grid;
-      grid-template-columns: 92px minmax(0, 1fr);
-      grid-template-rows: auto 1fr;
-      gap: 0 18px;
-      align-content: center;
-      min-height: 0;
-      text-align: left;
+    .alur-tulisan button {
+      grid-area: 1 / 1;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.4s, visibility 0.4s;
     }
 
-    .simpul-bulat {
-      grid-row: 1 / 3;
-      width: 92px;
-      height: 92px;
-      margin: 0;
+    .alur-tulisan button.nyala {
+      opacity: 1;
+      visibility: visible;
     }
 
-    .simpul-bulat svg:not(.cincin) {
-      width: 42px;
-      height: 42px;
+    .tanpa + .alur-tulisan button {
+      grid-area: auto;
+      opacity: 1;
+      visibility: visible;
     }
 
-    .isi-angka {
-      bottom: 15px;
-      font-size: 0.9rem;
-    }
-
-    .simpul p {
-      margin: 6px 0 0;
-      font-size: 0.96rem;
-    }
-
-    .ganti-akhir {
-      grid-row: 1 / 3;
-      align-self: center;
-      min-height: 7.6em;
+    .alur-tulisan .ganti-akhir {
+      min-height: 7.4em;
     }
 
     .angka-besar {

@@ -1,95 +1,113 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { AWAL, GAGAL, LAMA, TAHAP, isiKotak, kabar } from '@/lib/tiga/alurWaktu';
 import pakaiTerlihat from './pakaiTerlihat';
 
 const AKHIR = {
-  berhasil: { tombol: 'The goal is reached', isi: 100, judul: 'It goes out in three steps', teks: 'First 20%, then 30%, then 50%. Before each next step the organiser has to show proof. Not convinced? Take the rest back.' },
-  gagal: { tombol: 'The goal is missed', isi: 62, judul: 'The project does not get it', teks: 'The goal is missed, so the box never opens for the organiser.' },
+  berhasil: { tombol: 'The goal is reached', judul: 'It goes out in three steps', teks: 'First 20%, then 30%, then 50%. Before each next step the organiser has to show proof. Not convinced? Take the rest back.' },
+  gagal: { tombol: 'The goal is missed', judul: 'The project does not get it', teks: 'The goal is missed, so the box never opens for the organiser.' },
 };
-// Detik saat tiap bagian cerita dimulai: berjalan ke kotak, kotak terisi, keputusan, berjalan lagi, selesai
-const WAKTU = { jalan: 0.7, isi: 2.0, putus: 4.4, lanjut: 5.0, tiba: 6.5, ulang: 9.6 };
-const halus = (x) => { const t = Math.min(1, Math.max(0, x)); return t * t * t * (t * (t * 6 - 15) + 10); };
-const antara = (t, a, b) => halus((t - a) / (b - a));
 
-// Perjalanan satu hadiah: dari tangan pemberi, menunggu di kotak terkunci, lalu sampai ke proyek atau kembali.
+// Perjalanan satu hadiah: dari tangan pemberi, menunggu di rumah kaca yang terkunci, lalu sampai ke proyek atau kembali.
+// Panggung 3D-nya ada di lib/tiga/alur.js. Tanpa 3D, ceritanya tetap bisa dibaca di tiga tulisan di bawahnya.
 export default function AlurHadiah() {
   const panggung = useRef(null);
-  const terlihat = pakaiTerlihat(panggung);
+  const alur = useRef(null);
+  const terlihat = pakaiTerlihat(panggung, 0.2);
   const [akhir, setAkhir] = useState('berhasil');
   const [langkah, setLangkah] = useState(0);        // 0 memberi, 1 menunggu, 2 selesai
-  const g = useRef({ t: 0, otomatis: true, jalur: {} }).current;
+  const [ada3d, setAda3d] = useState(null);         // null: belum siap, false: perangkatnya tidak bisa
+  const [berita, setBerita] = useState(null);
+  const g = useRef({ t: 0, otomatis: true, detik: 0 }).current;
 
-  // Jalurnya dihitung dari letak lingkaran di layar, jadi tetap pas saat mendatar maupun menurun
+  // Three.js dan panggungnya baru dibuat saat pengunjung hampir sampai ke bagian ini
   useEffect(() => {
     const e = panggung.current;
-    const ukur = () => {
-      const kotak = e.getBoundingClientRect();
-      const [a, b, c] = [...e.querySelectorAll('.simpul-bulat')].map((x) => {
-        const k = x.getBoundingClientRect();
-        return { x: k.left - kotak.left + k.width / 2, y: k.top - kotak.top + k.height / 2, r: k.width / 2 + 10 };
-      });
-      const datar = Math.abs(b.x - a.x) > Math.abs(b.y - a.y);
-      const lurus = (p, q) => (datar
-        ? `M${p.x + p.r},${p.y} C${p.x + p.r + (q.x - p.x) * 0.3},${p.y - 34} ${q.x - q.r - (q.x - p.x) * 0.3},${q.y + 34} ${q.x - q.r},${q.y}`
-        : `M${p.x},${p.y + p.r} L${q.x},${q.y - q.r}`);
-      const s = Math.SQRT1_2;
-      const pulang = datar
-        ? `M${b.x - b.r * s},${b.y - b.r * s} C${b.x - (b.x - a.x) * 0.3},${b.y - b.r * 2.1} ${a.x + (b.x - a.x) * 0.3},${a.y - a.r * 2.1} ${a.x + a.r * s},${a.y - a.r * s}`
-        : `M${b.x - b.r * s},${b.y - b.r * s} C${b.x - b.r * 1.4},${b.y - (b.y - a.y) * 0.3} ${a.x - a.r * 1.4},${a.y + (b.y - a.y) * 0.3} ${a.x - a.r * s},${a.y + a.r * s}`;
-      const d = { pergi: lurus(a, b), berhasil: lurus(b, c), gagal: pulang };
-      for (const [nama, bentuk] of Object.entries(d)) {
-        e.querySelectorAll(`[data-jalur="${nama}"]`).forEach((p) => p.setAttribute('d', bentuk));
-        const p = e.querySelector(`.nyala[data-jalur="${nama}"]`);
-        g.jalur[nama] = { p, panjang: p.getTotalLength() };
-        p.style.strokeDasharray = g.jalur[nama].panjang;
-      }
+    const henti = new AbortController();
+    const canvas = document.createElement('canvas');
+    const ukuran = new ResizeObserver(() => { alur.current?.ukur(); if (g.diam) g.diam(); });
+    const dekat = new IntersectionObserver(([x]) => {
+      if (!x.isIntersecting) return;
+      dekat.disconnect();
+      e.prepend(canvas);
+      import('@/lib/tiga/alur')
+        .then(({ buatAlur }) => (henti.signal.aborted ? null : buatAlur({ canvas, signal: henti.signal })))
+        .then((a) => {
+          if (!a) return;
+          if (henti.signal.aborted) { a.hentikan(); return; }
+          alur.current = a;
+          ukuran.observe(canvas);
+          setAda3d(true);
+        })
+        .catch((galat) => {
+          if (henti.signal.aborted) return;
+          console.warn('Panggung 3D tidak ditampilkan:', galat);
+          canvas.remove();
+          setAda3d(false);
+        });
+    }, { rootMargin: '700px 0px' });
+    dekat.observe(e);
+    const kursor = (ev) => {
+      if (ev.pointerType !== 'mouse') return;
+      const k = e.getBoundingClientRect();
+      alur.current?.kursor((ev.clientX - k.left) / k.width - 0.5, (ev.clientY - k.top) / k.height - 0.5);
     };
-    const pengamat = new ResizeObserver(ukur);
-    pengamat.observe(e);
-    return () => pengamat.disconnect();
+    const lepas = () => alur.current?.kursor(0, 0);
+    e.addEventListener('pointermove', kursor);
+    e.addEventListener('pointerleave', lepas);
+    return () => {
+      henti.abort();
+      dekat.disconnect();
+      ukuran.disconnect();
+      e.removeEventListener('pointermove', kursor);
+      e.removeEventListener('pointerleave', lepas);
+      alur.current?.hentikan();
+      alur.current = null;
+      canvas.remove();
+    };
   }, [g]);
 
   useEffect(() => {
     const e = panggung.current;
-    const cahaya = e.querySelector('.cahaya');
-    const angka = e.querySelector('.isi-angka');
+    const [angka, tanda] = e.querySelectorAll('.label-alur');
     const tenang = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const selesaiDi = akhir === 'berhasil' ? TAHAP[0] - 0.3 : GAGAL.pulang;
     let nomor = 0;
     let lalu = 0;
+    let [banyak, total, mengukur] = [-20, 0, true];   // gambar-gambar pertama selalu lambat, jadi tidak ikut dihitung
 
-    function gambar(t) {
-      const pergi = antara(t, WAKTU.jalan, WAKTU.isi);
-      const isi = antara(t, WAKTU.isi, WAKTU.putus) * AKHIR[akhir].isi;
-      const lanjut = antara(t, WAKTU.lanjut, WAKTU.tiba);
-      const reda = 1 - antara(t, WAKTU.ulang - 0.8, WAKTU.ulang);
-      for (const [nama, k] of [['pergi', pergi], ['berhasil', akhir === 'berhasil' ? lanjut : 0], ['gagal', akhir === 'gagal' ? lanjut : 0]]) {
-        const j = g.jalur[nama];
-        if (!j) return;
-        j.p.style.strokeDashoffset = j.panjang * (1 - k);
-        j.p.style.opacity = k > 0.002 ? reda : 0;
-      }
-      const bergerak = lanjut > 0 ? [g.jalur[akhir], lanjut] : [g.jalur.pergi, pergi];
-      const titik = bergerak[0].p.getPointAtLength(bergerak[0].panjang * bergerak[1]);
-      cahaya.style.transform = `translate(${titik.x}px,${titik.y}px)`;
-      // Cahayanya meredup saat masuk ke lingkaran, dan menyala lagi saat keluar
-      const redup = (k) => Math.min(1, k * 12, (1 - k) * 12);
-      cahaya.style.opacity = Math.max(0, redup(lanjut > 0 ? lanjut : pergi));
-      e.style.setProperty('--isi', isi.toFixed(2));
-      e.style.setProperty('--buka', antara(t, WAKTU.putus, WAKTU.lanjut + 0.2).toFixed(3));
-      e.style.setProperty('--tiba', (antara(t, WAKTU.tiba - 0.25, WAKTU.tiba + 0.5) * reda).toFixed(3));
-      e.style.setProperty('--memberi', (1 - antara(t, WAKTU.jalan, WAKTU.jalan + 0.7)).toFixed(3));
-      e.style.setProperty('--menunggu', (antara(t, WAKTU.isi - 0.2, WAKTU.isi + 0.4) * reda).toFixed(3));
-      angka.textContent = `${Math.round(isi)}%`;
-      setLangkah(t < WAKTU.isi - 0.2 ? 0 : t < WAKTU.lanjut + 0.7 ? 1 : 2);
+    function gambar(t, langsung) {
+      setLangkah(t < AWAL.masuk - 0.3 ? 0 : t < selesaiDi ? 1 : 2);
+      setBerita(kabar(t, akhir));
+      if (!alur.current) return;
+      alur.current.gambar(t, akhir, g.detik, langsung);
+      const { rumah, proyek } = alur.current.label();
+      angka.style.transform = `translate(${rumah[0].toFixed(1)}px,${rumah[1].toFixed(1)}px) translate(-50%,-100%)`;
+      tanda.style.transform = `translate(${proyek[0].toFixed(1)}px,${proyek[1].toFixed(1)}px) translate(-50%,-100%)`;
+      angka.textContent = akhir === 'gagal' && t > GAGAL.goyang && t < GAGAL.pulang + 0.6 ? 'Time is up' : `${Math.round(isiKotak(t, akhir))}%`;
+      angka.style.opacity = t > AWAL.masuk - 0.4 ? 1 : 0;
     }
 
-    if (tenang) { requestAnimationFrame(() => gambar(WAKTU.tiba + 1)); return undefined; }
+    if (tenang) {
+      g.diam = () => gambar(akhir === 'berhasil' ? LAMA.berhasil - 1 : LAMA.gagal - 1, true);
+      g.diam();
+      return () => { g.diam = null; };
+    }
     if (!terlihat) return undefined;
     const jalan = (ms) => {
-      g.t += lalu ? Math.min(0.05, (ms - lalu) / 1000) : 0;
+      const d = lalu ? Math.min(0.05, (ms - lalu) / 1000) : 0;
+      if (alur.current && mengukur && ++banyak > 0) {
+        total += d;
+        if (banyak === 50) {
+          mengukur = total / 50 > 0.0185 && total / 50 < 0.0499 && alur.current.ringankan();
+          [banyak, total] = [-8, 0];
+        }
+      }
       lalu = ms;
-      if (g.t >= WAKTU.ulang) {
+      g.t += d;
+      g.detik += d;
+      if (g.t >= LAMA[akhir]) {
         g.t = 0;
         if (g.otomatis) { setAkhir(akhir === 'berhasil' ? 'gagal' : 'berhasil'); return; }
       }
@@ -98,51 +116,41 @@ export default function AlurHadiah() {
     };
     nomor = requestAnimationFrame(jalan);
     return () => cancelAnimationFrame(nomor);
-  }, [akhir, terlihat, g]);
+  }, [akhir, terlihat, ada3d, g]);
 
   function pilih(nama) {
     g.otomatis = false;
     // Perjalanan yang sedang dilihat tidak diulang dari awal kalau hadiahnya masih menuju kotak
-    if (g.t > WAKTU.isi) g.t = WAKTU.isi;
+    if (g.t > AWAL.masuk) g.t = AWAL.masuk;
     setAkhir(nama);
   }
+  // Menekan salah satu tulisan membawa ceritanya ke bagian itu
+  const loncat = (t) => { g.otomatis = false; g.t = t; if (!terlihat) setLangkah(0); };
 
   const { judul, teks } = AKHIR[akhir];
   const pulang = akhir === 'gagal' && langkah === 2;
+  const bagian = [
+    { kunci: pulang, mulai: 0, judul: pulang ? 'You get it back' : 'You give', isi: pulang ? 'You take back all of it yourself. There is no form, and nobody to ask.' : 'Pick a project and choose an amount. You can follow it from here.' },
+    { kunci: 'tunggu', mulai: AWAL.masuk - 0.2, judul: 'It waits in a locked box', isi: 'Not with the organiser, and not with Relize. While the goal is not reached, nobody can open it.' },
+    { kunci: akhir, mulai: akhir === 'berhasil' ? TAHAP[0] - 0.4 : GAGAL.goyang, judul, isi: teks },
+  ];
+  const menyala = pulang ? 0 : langkah;
   return (
-    <div className="alur" data-langkah={langkah} data-akhir={akhir}>
+    <div className="alur" data-akhir={akhir}>
       <div className="pilih-akhir" role="group" aria-label="What happens if">
         <i aria-hidden="true" />
         {Object.entries(AKHIR).map(([nama, a]) => <button type="button" key={nama} aria-pressed={akhir === nama} onClick={() => pilih(nama)}>{a.tombol}</button>)}
       </div>
-      <div className="alur-panggung" ref={panggung}>
-        <svg className="alur-jalur" aria-hidden="true">
-          {['pergi', 'berhasil', 'gagal'].map((nama) => <g key={nama} className={nama === 'pergi' || nama === akhir ? 'dipakai' : undefined}><path className="redup" data-jalur={nama} /><path className="nyala" data-jalur={nama} /></g>)}
-          <g className="cahaya"><circle r="16" /><circle r="5.5" /></g>
-        </svg>
-        <div className="simpul memberi">
-          <div className="simpul-bulat"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 27.5c3.5-2.800 7-2.700 10-.7l3 2h6.500c3.400 0 3.400 4.700 0 4.700H21M27.500 33.5l9.5-6c3-1.8 5.5 1.5 3 4L30 39.500c-1.5 1.1-3 1.5-5 1.200L8 38" /><path className="hati" d="M25 19.5c-5-3.200-8-6-8-9.200 0-4.600 6-5.600 8-1.600 2-4 8-3 8 1.600 0 3.200-3 6-8 9.200z" /></svg></div>
-          <div className="ganti-akhir" key={pulang}>
-            <h3>{pulang ? 'You get it back' : 'You give'}</h3>
-            <p>{pulang ? 'You take back all of it yourself. There is no form, and nobody to ask.' : 'Pick a project and choose an amount. You can follow it from here.'}</p>
-          </div>
-        </div>
-        <div className="simpul menunggu">
-          <div className="simpul-bulat">
-            <svg className="cincin" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" /><circle cx="60" cy="60" r="56" pathLength="100" /></svg>
-            <svg viewBox="0 0 48 48" aria-hidden="true"><g className="gembok"><path d="M16 22v-6a8 8 0 0 1 16 0v6" /></g><rect x="11" y="22" width="26" height="19" rx="5" /><path d="M24 29.5v4.5" /></svg>
-            <b className="isi-angka">0%</b>
-          </div>
-          <h3>It waits in a locked box</h3>
-          <p>Not with the organiser, and not with Relize. While the goal is not reached, nobody can open it.</p>
-        </div>
-        <div className="simpul selesai">
-          <div className="simpul-bulat"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 42V24M24 29c0-7 5-12 14-12 0 8-5 12-14 12zM24 24c0-6-4-10.5-12-10.5C12 20.5 16.5 24 24 24zM13 42h22" /></svg></div>
-          <div className="ganti-akhir" key={akhir}>
-            <h3>{judul}</h3>
-            <p>{teks}</p>
-          </div>
-        </div>
+      <div className={`alur-panggung${ada3d ? ' siap' : ''}${ada3d === false ? ' tanpa' : ''}`} ref={panggung} aria-hidden="true">
+        <b className="label-alur">0%</b>
+        <b className={`label-alur kabar${berita ? ' ada' : ''}${berita === 'Proof is sent' ? ' bukti-ada' : ''}`}>{berita}</b>
+      </div>
+      <div className="alur-tulisan">
+        {bagian.map((b, i) => (
+          <button type="button" key={i} className={menyala === i ? 'nyala' : undefined} onClick={() => loncat(b.mulai)}>
+            <span className="ganti-akhir" key={String(b.kunci)}><strong>{b.judul}</strong><span>{b.isi}</span></span>
+          </button>
+        ))}
       </div>
     </div>
   );
