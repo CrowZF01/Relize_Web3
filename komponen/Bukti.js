@@ -71,7 +71,7 @@ export default function Bukti({ contoh, angka: angkaContoh, angkaAsli, kampanye 
   useEffect(() => {
     if (!kampanye.length) return;
     donasiTerbaru().then((semua) => {
-      const milik = semua.flatMap((d) => { const k = dariNo(d.no); return k ? [{ ...d, kampanye_id: k.id, judul: k.judul }] : []; }).slice(0, 8);
+      const milik = semua.flatMap((d) => { const k = dariNo(d.no); return k ? [{ ...d, kampanye_id: k.id, judul: k.judul, warna: k.warna }] : []; }).slice(0, 8);
       if (!milik.length) return;
       setSusunan({ depan: 0, gerak: null });
       setDiRantai(milik);
@@ -130,7 +130,7 @@ export default function Bukti({ contoh, angka: angkaContoh, angkaAsli, kampanye 
     <div className="bukti">
       <div className="bukti-kiri">
         <h2 data-muncul="">Every gift leaves a receipt</h2>
-        <p className="pengantar" data-muncul="" style={{ '--i': 1 }}>Who gave, how much, and where it went. Anyone can look, without an account.</p>
+        <p className="pengantar" data-muncul="" style={{ '--i': 1 }}>Who gave, how much, and where it went. Anyone can look, without an account. The stars on each one are drawn from its number, so no two look the same.</p>
         <dl className="angka-besar">
           {angka.map(({ label, lebar, ...a }, i) => <div key={i} className={lebar ? 'lebar' : undefined} data-muncul="" style={{ '--i': i + 1 }}><dt>{label}</dt><dd><Angka {...a} /></dd></div>)}
         </dl>

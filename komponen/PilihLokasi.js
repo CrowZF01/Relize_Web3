@@ -7,7 +7,7 @@ const derajat = (n, a, b) => `${Math.abs(n).toFixed(1)}° ${n >= 0 ? a : b}`;
 const bulat = (n) => Math.round(n * 1000) / 1000;
 
 // Menunjuk lokasi kampanye langsung di globe. Hasilnya ikut terkirim bersama formulir lewat dua isian tersembunyi.
-export default function PilihLokasi({ kategori, awal }) {
+export default function PilihLokasi({ kategori, awal, saatPilih }) {
   const tempat = useRef(null);
   const [titik, setTitik] = useState(Number.isFinite(awal?.bujur) ? { bujur: awal.bujur, lintang: awal.lintang } : null);
   const bumi = pakaiBumi(tempat, () => ({
@@ -18,6 +18,7 @@ export default function PilihLokasi({ kategori, awal }) {
     saatSiap(b) { b.modeTunjuk(true); if (titik) b.pilih(0, 0); },
   }));
 
+  useEffect(() => { if (titik) saatPilih?.(); }, [titik, saatPilih]);
   useEffect(() => {
     if (titik) bumi.current?.pindah({ ...titik, kategori, persen: 60 });
   }, [titik, kategori, bumi]);

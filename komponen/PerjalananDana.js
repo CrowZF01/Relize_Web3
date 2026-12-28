@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { tanggal, uang } from '@/lib/format';
 import { PORSI, SISA, keadaan, lama } from '@/lib/tahap';
 import BuktiTahap from './BuktiTahap';
@@ -31,6 +31,16 @@ export default function PerjalananDana({ r }) {
     const pewaktu = setInterval(() => setKini(Date.now()), 20_000);
     return () => clearInterval(pewaktu);
   }, []);
+  // Tahapnya muncul satu per satu saat bagian ini pertama kali terlihat
+  const daftar = useRef(null);
+  const [gerak, setGerak] = useState('');
+  useLayoutEffect(() => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+    setGerak('tunggu');
+    const pengamat = new IntersectionObserver(([x]) => { if (x.isIntersecting) { setGerak('jalan-mulai'); pengamat.disconnect(); } }, { rootMargin: '0px 0px -18% 0px' });
+    pengamat.observe(daftar.current);
+    return () => pengamat.disconnect();
+  }, []);
   const k = keadaan(r, kini ?? r.dibaca);
   const [judul, isi] = cerita(r, k, kini && k === 'ditinjau' && lama(r.waktuBukti + r.masaTinjau - kini));
   const dasar = r.tahap ? r.masihIkut : r.terkumpul;
@@ -38,13 +48,13 @@ export default function PerjalananDana({ r }) {
   return (
     <div className="jalan perjalanan">
       <div className="kini menyala" aria-live="polite"><h3><i className="lampu" />{judul}</h3><p>{isi}</p></div>
-      <ol>
+      <ol ref={daftar} className={gerak}>
         {PORSI.map((porsi, i) => {
           const cair = r.tahap > i;
           const bukti = r.bukti[i] && !/^0x0+$/.test(r.bukti[i]) ? r.bukti[i] : null;
           const giliran = !r.dibatalkan && r.tahap === i;
           return (
-            <li key={porsi} className={cair ? 'cair' : giliran ? 'giliran' : undefined}>
+            <li key={porsi} style={{ '--n': i }} className={cair ? 'cair' : giliran ? 'giliran' : undefined}>
               <b>{porsi}%</b>
               <div>
                 <h3>{KERJA[i]}</h3>

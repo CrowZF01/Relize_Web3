@@ -137,39 +137,148 @@
     color: var(--terang);
   }
 
+  /* Judul formulir, dengan rasi rumah di sebelahnya */
+  .judul-buat,
+  .kepala-saya {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    gap: 20px clamp(28px, 4vw, 64px);
+    align-items: center;
+    margin-bottom: 28px;
+  }
+
+  .judul-buat .detail-judul,
+  .kepala-saya .detail-judul {
+    margin: 0;
+  }
+
+  .rasi-proyek {
+    display: grid;
+    justify-items: center;
+    gap: 6px;
+    margin: 0;
+    text-align: center;
+  }
+
+  .rasi-proyek svg {
+    width: min(250px, 62vw);
+  }
+
+  .rasi-proyek figcaption {
+    font-size: 0.93rem;
+    color: var(--pudar);
+  }
+
+  .rasi-proyek strong {
+    color: var(--terang);
+  }
+
   /* Halaman milik satu dompet */
   .saya section {
-    margin-top: 44px;
+    margin-top: 52px;
   }
 
   .saya h2 {
-    margin-bottom: 14px;
+    margin-bottom: 18px;
+  }
+
+  .kepala-saya {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+  }
+
+  .ringkasan {
+    display: flex;
+    gap: clamp(20px, 3vw, 44px);
+    animation: tiba-isi 0.8s cubic-bezier(0.16, 0.9, 0.25, 1) backwards;
+  }
+
+  .ringkasan dt {
+    font-size: 0.92rem;
+    color: var(--pudar);
+  }
+
+  .ringkasan dd {
+    font-family: var(--judul);
+    font-weight: 500;
+    font-size: clamp(1.1rem, 2vw, 1.6rem);
+    letter-spacing: -0.03em;
+    white-space: nowrap;
   }
 
   .daftar-saya {
-    margin: 0 0 22px;
+    display: grid;
+    gap: 12px;
+    margin: 0 0 24px;
     padding: 0;
     list-style: none;
-    border-bottom: 1px solid var(--garis);
+  }
+
+  .daftar-saya li {
+    animation: tiba-isi 0.75s cubic-bezier(0.16, 0.9, 0.25, 1) calc(var(--n) * 80ms + 100ms) backwards;
   }
 
   .daftar-saya a {
     display: grid;
-    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1.2fr) auto;
-    align-items: baseline;
-    gap: 4px 24px;
-    padding: 18px 0;
-    border-top: 1px solid var(--garis);
+    grid-template-columns: 116px minmax(0, 1fr) minmax(150px, 230px);
+    align-items: center;
+    gap: 22px;
+    padding: 10px 24px 10px 10px;
+    border-radius: 18px;
+    background: rgb(14 22 54 / 0.72);
+    box-shadow: inset 0 0 0 1px var(--garis);
     text-decoration: none;
+    transition: background-color 0.3s, box-shadow 0.3s, translate 0.4s cubic-bezier(0.16, 0.9, 0.25, 1);
   }
 
-  .daftar-saya a:hover strong {
-    text-decoration: underline;
-    text-underline-offset: 4px;
+  .daftar-saya a:hover {
+    background: rgb(22 32 74 / 0.86);
+    box-shadow: inset 0 0 0 1.5px var(--j), 0 0 46px -16px var(--j);
+    translate: 0 -3px;
   }
 
-  .daftar-saya span {
+  .foto-kecil {
+    height: 74px;
+    border-radius: 11px;
+    overflow: hidden;
+    background: var(--bidang-terang);
+  }
+
+  .foto-kecil img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: scale 0.7s cubic-bezier(0.16, 0.9, 0.25, 1);
+  }
+
+  .daftar-saya a:hover img {
+    scale: 1.08;
+  }
+
+  .tentang strong {
+    display: block;
+    font-size: 1.06rem;
+  }
+
+  .tentang small {
+    font-size: 0.95rem;
     color: var(--pudar);
+  }
+
+  .dana b {
+    display: block;
+    margin-bottom: 9px;
+    text-align: right;
+  }
+
+  .dana .batang {
+    display: block;
+    overflow: hidden;
+  }
+
+  .dana .batang i {
+    animation: terisi 1.1s cubic-bezier(0.2, 0.7, 0.2, 1) calc(var(--n) * 80ms + 420ms) backwards;
   }
 
   /* Globe kecil untuk menunjuk lokasi kampanye */
@@ -339,14 +448,33 @@
       grid-template-columns: minmax(0, 1fr);
     }
 
-    .donasi-baris,
-    .daftar-saya a {
+    .donasi-baris {
       grid-template-columns: 1fr auto;
     }
 
-    .daftar-saya span {
+    .judul-buat,
+    .kepala-saya {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .ringkasan {
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    .daftar-saya a {
+      grid-template-columns: 84px minmax(0, 1fr);
+      gap: 10px 16px;
+      padding: 10px 16px 16px 10px;
+    }
+
+    .dana {
       grid-column: 1 / -1;
-      grid-row: 2;
+      padding-left: 6px;
+    }
+
+    .dana b {
+      text-align: left;
     }
 
     .donasi-baris .ucapan,

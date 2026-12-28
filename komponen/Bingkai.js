@@ -4,15 +4,19 @@ import { keluar } from '@/app/aksi';
 import { akunSaya } from '@/lib/data';
 import { LEWAT_KONTRAK } from '@/lib/konfigurasi';
 import { KONTRAK, LINK_KODE, pendek } from '@/lib/kontrak';
+import LangitLatar from './LangitLatar';
 import TombolDompet from './TombolDompet';
 
 // Header dan footer yang sama di semua halaman. kelas menentukan file CSS mana yang berlaku.
+// warna memberi langitnya cahaya senada kategori proyek. Beranda punya langitnya sendiri.
 // Saat pindah halaman, header tetap di tempat sementara isinya memudar bergantian.
-export default async function Bingkai({ kelas = '', masuk = false, children }) {
+export default async function Bingkai({ kelas = '', masuk = false, warna, children }) {
   const akun = await akunSaya();
+  const langit = kelas !== 'beranda' && kelas !== 'masuk';
   return (
     <ViewTransition enter="halaman" exit="halaman" default="none">
-      <div className={`bingkai ${kelas}`}>
+      <div className={`bingkai ${kelas}${langit ? ' berlangit' : ''}`}>
+        {langit && <LangitLatar warna={warna} />}
         <ViewTransition name="kepala" share="kepala" default="none">
           <header className="atas">
             <Link className="logo" href="/"><img src="/logo/relize.svg" alt="Relize home" /></Link>

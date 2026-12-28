@@ -136,7 +136,7 @@ textarea {
   gap: 16px;
   height: 72px;
   padding: 0 var(--tepi);
-  background: rgb(5 10 30 / 0.92);
+  background: rgb(5 10 30 / 0.97);
   transition: background-color 0.35s, opacity 0.9s, translate 0.9s cubic-bezier(0.16, 0.9, 0.25, 1);
 }
 
@@ -506,6 +506,274 @@ input[type="file"]::file-selector-button {
   }
 }
 
+/* ─── LANGIT DI BELAKANG HALAMAN (komponen/LangitLatar.js) ─── */
+.berlangit {
+  isolation: isolate;
+}
+
+.langit-latar {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background: var(--langit);
+  pointer-events: none;
+}
+
+.langit-latar .geser {
+  position: absolute;
+  inset: -40px;
+  will-change: translate;
+}
+
+.langit-latar .kabut {
+  position: absolute;
+  inset: -12% -6%;
+  background: url("/bumi/langit.webp") 50% 12% / cover;
+  animation: hanyut 70s ease-in-out infinite alternate;
+}
+
+.langit-latar .aura {
+  position: absolute;
+  right: -18vmax;
+  top: -26vmax;
+  width: 78vmax;
+  height: 78vmax;
+  background: radial-gradient(closest-side, var(--j), transparent);
+  opacity: 0.13;
+  animation: bernapas 9s ease-in-out infinite alternate;
+}
+
+.langit-latar canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 1.2s;
+}
+
+.langit-latar[data-siap] canvas {
+  opacity: 1;
+}
+
+.langit-latar svg {
+  position: absolute;
+  height: auto;
+  fill: #e9f0ff;
+  animation: kelip 5s ease-in-out infinite;
+}
+
+.langit-latar .naik-pelan {
+  position: absolute;
+  bottom: -20px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff, var(--j) 45%, transparent 72%);
+  opacity: 0;
+  animation: naik-pelan 24s linear infinite;
+}
+
+.langit-latar .jatuh {
+  position: absolute;
+  left: 78%;
+  top: 8%;
+  width: 190px;
+  height: 2px;
+  border-radius: 9px;
+  background: linear-gradient(90deg, #fff, rgb(190 215 255 / 0.5) 30%, transparent);
+  opacity: 0;
+  animation: jatuh 13s ease-out 2.5s infinite;
+}
+
+.langit-latar .jatuh.dua {
+  left: 46%;
+  top: -2%;
+  width: 130px;
+  animation-duration: 19s;
+  animation-delay: 9s;
+}
+
+/* Di layar sempit, hampir seluruh lebarnya berisi tulisan, jadi bintangnya lebih sedikit dan lebih kecil */
+@media (max-width: 860px) {
+  .langit-latar svg {
+    scale: 0.6;
+  }
+
+  .langit-latar svg:nth-of-type(even),
+  .langit-latar .naik-pelan:nth-of-type(odd) {
+    display: none;
+  }
+}
+
+@keyframes hanyut {
+  to {
+    transform: translate(3.5%, -4%) scale(1.06);
+  }
+}
+
+@keyframes bernapas {
+  to {
+    opacity: 0.2;
+  }
+}
+
+@keyframes kelip {
+  0%,
+  100% {
+    opacity: 0.08;
+    transform: scale(0.5);
+  }
+
+  50% {
+    opacity: 0.75;
+    transform: scale(1) rotate(18deg);
+  }
+}
+
+@keyframes naik-pelan {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(var(--s));
+  }
+
+  12%,
+  60% {
+    opacity: 0.75;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(var(--g), -92vh) scale(var(--s));
+  }
+}
+
+@keyframes jatuh {
+  0% {
+    opacity: 0;
+    transform: rotate(-33deg) translateX(0);
+  }
+
+  1% {
+    opacity: 1;
+  }
+
+  7%,
+  100% {
+    opacity: 0;
+    transform: rotate(-33deg) translateX(-62vw);
+  }
+}
+
+/* ─── RASI RUMAH (komponen/Rasi.js) ─── */
+.rasi-rumah {
+  display: block;
+  width: 100%;
+  overflow: visible;
+
+  line {
+    stroke-width: 1.4;
+    stroke-linecap: round;
+  }
+
+  .samar {
+    stroke: rgb(190 208 255 / 0.5);
+    stroke-width: 1;
+    stroke-dasharray: 2 6;
+  }
+
+  .garis {
+    stroke: var(--j);
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    opacity: 0;
+    transition: stroke-dashoffset 0.8s cubic-bezier(0.4, 0, 0.2, 1) 0.15s, opacity 0.2s;
+  }
+
+  .garis.ada {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+
+  .redup {
+    fill: rgb(210 222 255 / 0.85);
+  }
+
+  .bintang path {
+    fill: #fff;
+    transform: scale(0);
+    transition: transform 0.7s cubic-bezier(0.3, 1.9, 0.5, 1);
+  }
+
+  .bintang.ada path {
+    transform: none;
+  }
+
+  .gema {
+    fill: none;
+    stroke: var(--j);
+    opacity: 0;
+  }
+
+  .ada .gema {
+    animation: gema-bintang 0.9s ease-out;
+  }
+
+  .matahari {
+    fill: var(--fajar);
+    opacity: 0.32;
+    transform-origin: 120px 13px;
+    transition: opacity 0.6s 0.7s;
+  }
+
+  &.lengkap .matahari {
+    opacity: 1;
+    animation: matahari 1s cubic-bezier(0.3, 1.9, 0.5, 1) 0.7s backwards;
+  }
+
+  &.sibuk .garis {
+    animation: garis-sibuk 1.6s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes gema-bintang {
+  from {
+    opacity: 1;
+    transform: scale(0.4);
+  }
+
+  to {
+    opacity: 0;
+    transform: scale(2.6);
+  }
+}
+
+@keyframes matahari {
+  from {
+    transform: scale(0.2);
+  }
+}
+
+@keyframes garis-sibuk {
+  to {
+    opacity: 0.25;
+  }
+}
+
+@keyframes tiba-isi {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+
+@keyframes terisi {
+  from {
+    transform: translateX(-100%);
+  }
+}
+
 /* ─── PINDAH HALAMAN ─── */
 /* Isi lama hilang dulu, baru isi yang baru datang. Header tidak ikut bergerak. */
 ::view-transition-old(.halaman) {
@@ -560,7 +828,9 @@ input[type="file"]::file-selector-button {
     scroll-behavior: auto;
   }
 
-  * {
+  *,
+  *::before,
+  *::after {
     transition: none !important;
     animation: none !important;
   }

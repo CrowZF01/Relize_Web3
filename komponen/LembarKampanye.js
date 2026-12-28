@@ -2,7 +2,9 @@
 
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal, flushSync } from 'react-dom';
+import { WARNA_KATEGORI } from '@/lib/konfigurasi';
 import Ikon from './Ikon';
+import LangitLatar from './LangitLatar';
 import RincianKampanye from './RincianKampanye';
 
 const TOTAL = 1120;          // milidetik, lama seluruh urutan membuka
@@ -214,7 +216,7 @@ export default function LembarKampanye({ kampanye, buka, globe, saatMulai, saatT
 
   return createPortal(
     <div className="lembar" ref={elemen} onScroll={() => kepala().classList.toggle('di-lembar', buka && elemen.current.scrollTop > 20)} role="dialog" aria-modal="true" aria-label={kampanye.judul}>
-      <div className="latar" />
+      <div className="latar"><LangitLatar tunda={900} warna={WARNA_KATEGORI[kampanye.kategori]} /></div>
       <div className="lembar-isi">
         <RincianKampanye
           kampanye={kampanye}

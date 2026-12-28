@@ -7,6 +7,7 @@ import Ikon from '@/komponen/Ikon';
 import MenungguTinjauan from '@/komponen/MenungguTinjauan';
 import RincianKampanye from '@/komponen/RincianKampanye';
 import { akunSaya, jejakDonasi, satuKampanye } from '@/lib/data';
+import { WARNA_KATEGORI } from '@/lib/konfigurasi';
 import { masihDibuka } from '@/lib/format';
 import { ID_BARU } from '@/lib/proyek';
 import { belumDisetujui } from '@/lib/rantai';
@@ -27,13 +28,13 @@ export default async function Kampanye({ params }) {
   if (!k) {
     const r = await menunggu(id);
     if (!r) notFound();
-    return <Bingkai><main className="isi"><MenungguTinjauan id={Number(id)} r={r} /></main></Bingkai>;
+    return <Bingkai><main className="isi bersahaja"><MenungguTinjauan id={Number(id)} r={r} /></main></Bingkai>;
   }
   const [akun, jejak] = await Promise.all([akunSaya(), jejakDonasi(k.id)]);
   const { deskripsi, ...kampanye } = k;
 
   return (
-    <Bingkai>
+    <Bingkai warna={WARNA_KATEGORI[k.kategori]}>
       <main className="isi">
         <RincianKampanye
           kampanye={kampanye}

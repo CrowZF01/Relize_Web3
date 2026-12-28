@@ -313,11 +313,8 @@
     font-weight: 600;
   }
 
-  /* Struk keluar dari celah, seperti dicetak */
   .cetak .struk {
-    margin: 12px auto 18px;
-    filter: none;
-    animation: cetak 1.5s cubic-bezier(0.3, 0.1, 0.2, 1) 0.15s backwards;
+    margin: 10px auto 14px;
   }
 
   small {
@@ -330,32 +327,63 @@
 }
 
 /* ─── STRUK DONASI (komponen/Struk.js) ─── */
+/* Rumah kecil di atas bumi malam. Ukurannya tetap, karena bentuknya dipotong dengan path. */
 .struk {
-  width: min(270px, 100%);
-  filter: drop-shadow(0 18px 26px rgb(1 3 14 / 0.5));
+  position: relative;
+  width: 276px;
+  height: 452px;
+  filter: drop-shadow(0 20px 28px rgb(1 3 14 / 0.65)) drop-shadow(0 0 16px color-mix(in srgb, var(--j) 34%, transparent));
 }
 
-/* Tepi bawahnya bergerigi seperti kertas struk yang disobek */
-.struk-kertas {
-  --g: 9px;
-  padding: 24px 22px 30px;
-  border-radius: 10px 10px 0 0;
-  background: #f7f4ec;
-  color: #1b2138;
-  -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% 100% / calc(2 * var(--g)) 51% repeat-x, linear-gradient(#000 0 0) 0 0 / 100% 50% no-repeat;
-  mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% 100% / calc(2 * var(--g)) 51% repeat-x, linear-gradient(#000 0 0) 0 0 / 100% 50% no-repeat;
+.struk-isi {
+  position: absolute;
+  inset: 0;
+  padding: 32px 28px 0;
+  clip-path: path("M125 15Q138 5 151 15L255 82Q269 91 269 107V424Q269 445 248 445H28Q7 445 7 424V107Q7 91 21 82Z");
+  background:
+    url("/bumi/ufuk.webp") 50% calc(100% + 58px) / 470px auto no-repeat,
+    radial-gradient(75% 34% at 50% 15%, color-mix(in srgb, var(--j) 34%, transparent), transparent),
+    linear-gradient(rgb(20 32 92 / 0.72), rgb(8 14 44 / 0.5) 46%, rgb(4 8 28 / 0.7)),
+    url("/bumi/langit.webp") 58% 24% / 620px auto,
+    #0a1136;
+  color: #fff;
+  text-align: center;
+}
+
+.struk-tepi {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: var(--j);
+  stroke-width: 1.6;
+  stroke-dasharray: 1;
+  pointer-events: none;
+}
+
+/* Matahari kuning dari logo, menjadi jendela di atap */
+.struk-surya {
+  display: block;
+  width: 17px;
+  height: 17px;
+  margin: 0 auto;
+  border-radius: 50%;
+  background: var(--fajar);
+  box-shadow: 0 0 22px 5px rgb(255 212 59 / 0.45);
 }
 
 .struk img {
   display: block;
-  width: 74px;
+  width: 78px;
+  margin: 14px auto 0;
 }
 
 .struk-nominal {
   margin-top: 16px;
   font-family: var(--judul);
   font-weight: 600;
-  font-size: 1.75rem;
+  font-size: 1.85rem;
   line-height: 1.15;
   letter-spacing: -0.04em;
 }
@@ -367,17 +395,36 @@
   font-weight: 600;
   font-size: 0.95rem;
   line-height: 1.4;
+  color: #dfe7ff;
   overflow: hidden;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
 }
 
+.struk-rasi {
+  display: block;
+  width: calc(100% + 20px);
+  margin: 6px -10px 4px;
+  overflow: visible;
+}
+
+.struk-rasi line {
+  stroke: var(--j);
+  stroke-width: 1.2;
+  stroke-dasharray: 1;
+  opacity: 0.85;
+}
+
+.struk-rasi path {
+  fill: #fff;
+}
+
 .struk dl {
-  margin: 14px 0;
-  padding: 10px 0;
-  border: dashed #c9c3b2;
-  border-width: 1.5px 0;
+  padding: 9px 0;
+  border: solid rgb(190 208 255 / 0.24);
+  border-width: 1px 0;
   font-size: 0.88rem;
+  text-align: left;
 }
 
 .struk dl div {
@@ -388,39 +435,59 @@
 }
 
 .struk dt {
-  color: #5d6275;
+  color: var(--pudar);
 }
 
 .struk dd {
   font-weight: 700;
 }
 
-.struk-garis {
-  display: flex;
-  gap: 2px;
-  height: 30px;
-}
-
-.struk-garis i {
-  flex: 1 1 0;
-  background: #1b2138;
-}
-
 .struk-contoh {
-  margin-top: 10px;
-  font-size: 0.8rem;
-  text-align: center;
-  color: #5d6275;
+  margin-top: 34px;
+  font-weight: 600;
+  font-size: 0.86rem;
+  text-shadow: 0 1px 8px #02040c;
 }
 
-@keyframes cetak {
-  from {
-    clip-path: inset(0 -40px 100% -40px);
-    transform: translateY(-14px);
-  }
+/* Kilau yang bergeser mengikuti kemiringan kartunya */
+.struk-kilau {
+  position: absolute;
+  inset: 0 -60%;
+  background: linear-gradient(112deg, transparent 40%, rgb(255 255 255 / 0.15) 49%, rgb(190 215 255 / 0.07) 54%, transparent 62%);
+  transform: translateX(calc(var(--mx, 0) * 60%));
+  pointer-events: none;
+}
 
-  to {
-    clip-path: inset(0 -40px -40px -40px);
+@media (max-width: 350px) {
+  .struk {
+    zoom: 0.88;
+  }
+}
+
+/* Struk baru: garis rumahnya tergambar, isinya menyala, lalu bintangnya terhubung satu per satu */
+.cetak .struk-tepi path {
+  animation: garis-tergambar 1.3s cubic-bezier(0.5, 0, 0.2, 1) backwards;
+}
+
+.cetak .struk-isi {
+  animation: memudar 0.8s ease-out 0.75s backwards;
+}
+
+.cetak .struk-surya {
+  animation: membesar 0.7s cubic-bezier(0.3, 1.9, 0.5, 1) 1.35s backwards;
+}
+
+.cetak .struk-rasi line {
+  animation: garis-tergambar 0.35s ease-in-out calc(var(--n) * 0.13s + 1.55s) backwards;
+}
+
+.cetak .struk-rasi path {
+  animation: memudar 0.4s ease-out calc(var(--n) * 0.13s + 1.45s) backwards;
+}
+
+@keyframes garis-tergambar {
+  from {
+    stroke-dashoffset: 1;
   }
 }
 
@@ -930,15 +997,29 @@
 
 /* ─── PROYEK BARU ─── */
 .proyek-jadi {
-  max-width: 720px;
-  padding: clamp(40px, 9vh, 110px) 0;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-height: calc(100svh - 72px);
+  padding-top: clamp(48px, 11vh, 120px);
 }
 
-.proyek-jadi p {
-  max-width: 56ch;
+.proyek-jadi > :not(.ufuk-diam) {
+  position: relative;
+  animation: tiba-isi 0.9s cubic-bezier(0.16, 0.9, 0.25, 1) backwards;
+}
+
+.proyek-jadi h1 {
+  max-width: 13em;
+}
+
+.proyek-jadi > p {
+  max-width: 54ch;
   margin: 18px 0 28px;
   font-size: 1.08rem;
   color: var(--pudar);
+  animation-delay: 0.12s;
 }
 
 .proyek-jadi p strong {
@@ -949,6 +1030,215 @@
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
+  animation-delay: 0.24s;
+}
+
+/* Halaman yang isinya sedikit: buminya memenuhi bagian bawah layar sampai ke tepi */
+.bersahaja:has(> .proyek-jadi),
+.isi:has(> .terbit) {
+  padding-block: 0;
+}
+
+.ufuk-diam {
+  position: absolute;
+  inset: 0 calc(50% - 50vw);
+  z-index: -1;
+  overflow: clip;
+  background: linear-gradient(transparent 55%, var(--langit-dalam) 98%);
+}
+
+.bola {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: max(100%, 1100px);
+  aspect-ratio: 8 / 3;
+  translate: -50% 0;
+}
+
+.bola > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  -webkit-mask: linear-gradient(#000 52%, transparent 97%);
+  mask: linear-gradient(#000 52%, transparent 97%);
+  animation: terbit-pelan 1.8s cubic-bezier(0.16, 0.9, 0.25, 1) backwards;
+}
+
+/* Rasi rumah mengecil menjadi satu cahaya, turun, lalu menyala di bumi */
+.terbit {
+  --x: 71%;
+  --turun: 1.55s;
+  --awal: -122%;
+}
+
+.rasi-terbang {
+  position: absolute;
+  left: var(--x);
+  bottom: 88%;
+  width: 230px;
+  margin-left: -115px;
+  opacity: 0;
+  animation: rasi-lebur 1.9s ease-in-out;
+}
+
+.turun {
+  position: absolute;
+  left: var(--x);
+  top: 0;
+  height: 38%;
+  opacity: 0;
+  animation: turun 0.95s cubic-bezier(0.55, 0, 0.85, 0.5) var(--turun) both;
+}
+
+.turun i {
+  position: absolute;
+  left: -2px;
+  bottom: 0;
+  width: 4px;
+  height: 130px;
+  border-radius: 9px;
+  background: linear-gradient(transparent, var(--j) 80%, #fff);
+}
+
+.titik-baru {
+  position: absolute;
+  left: var(--x);
+  top: 38%;
+  animation: muncul-titik 0.4s ease-out calc(var(--turun) + 0.9s) backwards;
+}
+
+.titik-baru b {
+  position: absolute;
+  left: -7px;
+  top: -7px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 14px 4px var(--j), 0 0 60px 16px var(--j);
+}
+
+.titik-baru i {
+  position: absolute;
+  left: -70px;
+  top: -24px;
+  width: 140px;
+  height: 48px;
+  border: 1.5px solid var(--j);
+  border-radius: 50%;
+  opacity: 0;
+  animation: riak 3.6s ease-out calc(var(--turun) + 0.95s) infinite;
+}
+
+.titik-baru i:nth-child(2) {
+  animation-delay: calc(var(--turun) + 2.15s);
+}
+
+.titik-baru i:nth-child(3) {
+  animation-delay: calc(var(--turun) + 3.35s);
+}
+
+.titik-baru span {
+  position: absolute;
+  left: 0;
+  bottom: 26px;
+  padding: 5px 14px;
+  border-radius: 99px;
+  background: var(--kaca);
+  box-shadow: inset 0 0 0 1px var(--garis);
+  font-weight: 600;
+  font-size: 0.92rem;
+  white-space: nowrap;
+  translate: -50% 0;
+}
+
+@media (max-width: 860px) {
+  .proyek-jadi {
+    min-height: max(820px, calc(100svh - 62px));
+    padding-top: 40px;
+  }
+
+  .terbit {
+    --x: 59%;
+    --awal: -83%;
+  }
+
+  .rasi-terbang {
+    bottom: 80%;
+    width: 110px;
+    margin-left: -55px;
+  }
+
+  .titik-baru span {
+    translate: -72% 0;
+  }
+}
+
+@keyframes terbit-pelan {
+  from {
+    opacity: 0;
+    transform: translateY(22%);
+  }
+}
+
+@keyframes rasi-lebur {
+  0% {
+    opacity: 0;
+  }
+
+  22%,
+  58% {
+    opacity: 1;
+    transform: none;
+  }
+
+  88% {
+    opacity: 1;
+    transform: scale(0.02);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(0.02);
+  }
+}
+
+@keyframes turun {
+  from {
+    opacity: 0;
+    transform: translateY(var(--awal));
+  }
+
+  12%,
+  90% {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+    transform: none;
+  }
+}
+
+@keyframes muncul-titik {
+  from {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+}
+
+@keyframes riak {
+  from {
+    opacity: 0.9;
+    transform: scale(0.1);
+  }
+
+  to {
+    opacity: 0;
+    transform: scale(1.5);
+  }
 }
 
 .pratinjau {
@@ -963,4 +1253,147 @@
   padding: 2px 7px;
   border-radius: 6px;
   background: rgb(5 10 30 / 0.5);
+}
+
+/* ─── GERAK HALAMAN PROYEK ─── */
+/* Saat dibuka langsung. Di lembar beranda, geraknya diatur LembarKampanye.js. */
+.isi > .rincian [data-naik] {
+  animation: tiba-isi 0.85s cubic-bezier(0.16, 0.9, 0.25, 1) backwards;
+}
+
+.isi > .rincian > .di {
+  animation-delay: 0.06s;
+}
+
+.isi > .rincian > h1 {
+  animation-delay: 0.12s;
+}
+
+.isi > .rincian .panel {
+  animation-delay: 0.26s;
+}
+
+.isi > .rincian .rincian-isi > * {
+  animation-delay: 0.36s;
+}
+
+.isi > .rincian .sampul-foto img {
+  animation: foto-tiba 1.7s cubic-bezier(0.16, 0.9, 0.25, 1) backwards;
+}
+
+/* Kilau yang lewat di batang dana */
+.rincian .batang i {
+  position: relative;
+  overflow: hidden;
+}
+
+.rincian .batang i::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.75), transparent);
+  transform: translateX(-100%);
+  animation: kilau 4.2s ease-in-out 1.4s infinite;
+}
+
+/* Tahapnya datang satu per satu, dan garisnya tergambar dari atas ke bawah */
+.perjalanan .tunggu li {
+  opacity: 0;
+}
+
+.jalan-mulai li {
+  animation: tiba-isi 0.8s cubic-bezier(0.16, 0.9, 0.25, 1) calc(var(--n) * 0.34s) backwards;
+}
+
+.jalan-mulai b {
+  animation: membesar 0.7s cubic-bezier(0.3, 1.6, 0.5, 1) calc(var(--n) * 0.34s) backwards;
+}
+
+.jalan-mulai li:not(:last-child)::before {
+  transform-origin: 0 0;
+  animation: tergambar 0.6s ease-in-out calc(var(--n) * 0.34s + 0.3s) backwards;
+}
+
+/* Cahaya yang berjalan turun dari tahap yang sudah cair */
+.perjalanan li.cair:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 27px;
+  top: 64px;
+  bottom: 0;
+  width: 10px;
+  background: radial-gradient(circle, #fff 1.5px, var(--j) 3px, transparent 5px) 50% 0 / 10px 10px no-repeat;
+  animation: mengalir 3.4s cubic-bezier(0.4, 0, 0.5, 1) 1.6s infinite backwards;
+}
+
+.perjalanan .giliran b {
+  position: relative;
+}
+
+.perjalanan .giliran b::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 2px solid var(--j);
+  border-radius: 50%;
+  animation: gema 2.6s ease-out 1.4s infinite backwards;
+}
+
+@keyframes foto-tiba {
+  from {
+    scale: 1.12;
+  }
+}
+
+@keyframes kilau {
+  0% {
+    transform: translateX(-100%);
+  }
+
+  45%,
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes membesar {
+  from {
+    transform: scale(0.3);
+  }
+}
+
+@keyframes tergambar {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes mengalir {
+  from {
+    background-position: 50% 0;
+    opacity: 0;
+  }
+
+  12%,
+  70% {
+    opacity: 1;
+  }
+
+  85%,
+  to {
+    background-position: 50% 100%;
+    opacity: 0;
+  }
+}
+
+@keyframes gema {
+  from {
+    opacity: 0.8;
+  }
+
+  70%,
+  to {
+    opacity: 0;
+    transform: scale(1.45);
+  }
 }

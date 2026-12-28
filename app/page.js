@@ -14,7 +14,7 @@ import Penutup from '@/komponen/Penutup';
 import Riwayat from '@/komponen/Riwayat';
 import { akunSaya, jejakDonasi, kampanyeDibuka, riwayatSaya } from '@/lib/data';
 import { persenDana, urlFoto } from '@/lib/format';
-import { LEWAT_KONTRAK } from '@/lib/konfigurasi';
+import { LEWAT_KONTRAK, WARNA_KATEGORI } from '@/lib/konfigurasi';
 import { keadaan } from '@/lib/tahap';
 import { bacaFilter } from '@/lib/saring';
 
@@ -68,7 +68,7 @@ export default async function Beranda({ searchParams }) {
 
           {jejak.length > 0 && (
             <section className="isi" id="proof">
-              <Bukti contoh={jejak} angka={angkaBukti(semua)} angkaAsli={angkaBukti(diRantai, true)} kampanye={diRantai.map((k) => ({ id: k.id, no: k.rantai.no, judul: k.judul }))} />
+              <Bukti contoh={jejak.map((j) => ({ ...j, warna: WARNA_KATEGORI[semua.find((k) => k.id === j.kampanye_id)?.kategori] }))} angka={angkaBukti(semua)} angkaAsli={angkaBukti(diRantai, true)} kampanye={diRantai.map((k) => ({ id: k.id, no: k.rantai.no, judul: k.judul, warna: WARNA_KATEGORI[k.kategori] }))} />
             </section>
           )}
 

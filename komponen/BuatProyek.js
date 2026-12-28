@@ -1,14 +1,16 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { inti, pesanGalat, sambungkan, tandaTangani } from '@/lib/dompet';
 import { tanggalJakarta } from '@/lib/format';
-import { KATEGORI, LABEL_KATEGORI } from '@/lib/konfigurasi';
+import { KATEGORI, LABEL_KATEGORI, WARNA_KATEGORI } from '@/lib/konfigurasi';
 import { FAUCET, linkTransaksi } from '@/lib/kontrak';
 import { BATAS_PROYEK, ID_BARU, POLA_EMAIL } from '@/lib/proyek';
 import { unggahProyek } from '@/lib/unggah';
 import PilihLokasi from './PilihLokasi';
+import Rasi, { SEMUA } from './Rasi';
+import Ufuk from './Ufuk';
 
 const HARI = 86_400_000;
 const LANGKAH = [
@@ -26,6 +28,12 @@ export default function BuatProyek() {
   const [jadi, setJadi] = useState(null);              // { no, tx, judul }
   const terunggah = useRef(null);                      // { kunci, sidik }: sudah terunggah, tinggal dicatat di kontrak
   const url = useRef(null);
+  const formulir = useRef(null);
+  const [nyala, setNyala] = useState([]);              // isian yang sudah terisi, masing-masing menyalakan satu bintang
+  const hitung = useCallback(() => {
+    const isi = new FormData(formulir.current);
+    setNyala(SEMUA.filter((nama) => (nama === 'foto' ? url.current : isi.get(nama)?.trim())));
+  }, []);
   useEffect(() => () => URL.revokeObjectURL(url.current), []);
 
   function pilihFoto(ev) {
@@ -34,6 +42,7 @@ export default function BuatProyek() {
     URL.revokeObjectURL(url.current);
     url.current = URL.createObjectURL(file);
     setFoto({ file, url: url.current });
+    hitung();
   }
 
   async function terbitkan(ev) {
@@ -54,7 +63,7 @@ export default function BuatProyek() {
       setLangkah('Confirm in your wallet…');
       const batas = Date.parse(`${deadline}T23:59:59+07:00`) / 1000;
       const hasil = await (await inti()).buat({ ...dompet, target, batas, sidik: terunggah.current.sidik, saatDikirim: () => setLangkah('Waiting for Sepolia, about 15 seconds…') });
-      setJadi({ ...hasil, judul: isi.judul });
+      setJadi({ ...hasil, judul: isi.judul, lokasi: isi.lokasi, kategori });
       window.scrollTo({ top: 0 });
     } catch (e) {
       setGalat(e.pesan ?? pesanGalat(e));
@@ -65,7 +74,8 @@ export default function BuatProyek() {
 
   if (jadi) {
     return (
-      <section className="proyek-jadi" role="status">
+      <section className="proyek-jadi terbit" role="status" style={{ '--j': WARNA_KATEGORI[jadi.kategori] }}>
+        <Ufuk mendarat tempat={jadi.lokasi} />
         <h1>Your project is on the blockchain</h1>
         <p><strong>{jadi.judul}</strong> is project number {jadi.no} in the contract. The goal, the end date and the story are now fixed. We take a look before it appears on the globe.</p>
         <div className="aksi">
@@ -77,11 +87,17 @@ export default function BuatProyek() {
   }
   return (
     <>
-      <div className="detail-judul">
-        <h1>Start a project</h1>
-        <p>Tell people what you want to do, and how much it takes. Gifts wait in the contract, and you receive them in three stages as you show proof.</p>
+      <div className="judul-buat">
+        <div className="detail-judul">
+          <h1>Start a project</h1>
+          <p>Tell people what you want to do, and how much it takes. Gifts wait in the contract, and you receive them in three stages as you show proof.</p>
+        </div>
+        <figure className="rasi-proyek" style={{ '--j': WARNA_KATEGORI[kategori] }}>
+          <Rasi nyala={nyala} sibuk={!!langkah} />
+          <figcaption>{nyala.length === SEMUA.length ? 'All 10 stars are lit. Your project is ready.' : <><strong>{nyala.length} of {SEMUA.length}</strong> stars lit. Every field you fill lights one.</>}</figcaption>
+        </figure>
       </div>
-      <form onSubmit={terbitkan} onInput={() => setGalat(null)} onPointerDown={() => setGalat(null)} className="formulir">
+      <form ref={formulir} onSubmit={terbitkan} onInput={() => { setGalat(null); hitung(); }} onPointerDown={() => setGalat(null)} className="formulir">
         <fieldset className="detail" disabled={!!langkah}>
           <div>
             <div className="kolom">
@@ -117,7 +133,7 @@ export default function BuatProyek() {
                 <input className="masukan" name="lokasi" id="lokasi" maxLength={BATAS_PROYEK.lokasi} placeholder="City, country" required />
               </div>
             </div>
-            <PilihLokasi kategori={kategori} />
+            <PilihLokasi kategori={kategori} saatPilih={hitung} />
           </div>
 
           <aside className="panel">
