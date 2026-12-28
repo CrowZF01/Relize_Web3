@@ -612,6 +612,10 @@
     color: var(--pudar);
   }
 
+  .brankas-jawab .jawaban-asli {
+    color: #cfe0ff;
+  }
+
   .brankas-jawab details {
     margin-top: 10px;
     font-size: 0.93rem;

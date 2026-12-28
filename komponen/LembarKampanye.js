@@ -204,6 +204,7 @@ export default function LembarKampanye({ kampanye, buka, globe, saatMulai, saatT
           kampanye={kampanye}
           deskripsi={rinci?.deskripsi}
           jejak={rinci?.jejak}
+          rantai={rinci?.rantai ?? kampanye.rantai}
           foto={<div className="sampul-foto"><img src={kampanye.foto} alt={`Photo of ${kampanye.judul}`} /></div>}
           kembali={<button type="button" className="tombol tombol-garis tombol-kembali" onClick={saatKembali}><Ikon nama="kiri" />{asal}</button>}
           {...lain}

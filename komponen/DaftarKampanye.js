@@ -31,7 +31,7 @@ export default function DaftarKampanye({ kampanye, filterAwal }) {
   return (
     <>
       <div className="kepala-daftar">
-        <h2 aria-live="polite">{hasil.length} {hasil.length === 1 ? 'project is' : 'projects are'} open for gifts</h2>
+        <h2 aria-live="polite">{hasil.length} {hasil.length === 1 ? 'project' : 'projects'} to explore</h2>
         <div className="urutan" role="group" aria-label="Sort by">
           {URUTAN.map(([urut, label]) => (
             <button type="button" key={urut} aria-pressed={filter.urut === urut} onClick={() => ubah({ urut })}>{label}</button>

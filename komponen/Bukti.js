@@ -2,12 +2,16 @@
 
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
+import { cekTransaksi, donasiTerbaru } from '@/lib/catatan';
+import { uang } from '@/lib/format';
 import { LEWAT_KONTRAK, MODE_CONTOH } from '@/lib/konfigurasi';
 import Ikon from './Ikon';
 import pakaiTerlihat from './pakaiTerlihat';
 import Struk from './Struk';
 
 const JEDA = 4200;
+// Transaksi saat kontraknya dibuat: nyata, tetapi bukan donasi
+const BUKAN_DONASI = '0xc2b1dc45da0697307b370e95c619cb9ed7949018b019e1da062f04645e9957a9';
 
 // Angka yang menghitung naik saat pertama terlihat
 function Angka({ nilai, awalan = '', akhiran = '', desimal = 0 }) {
@@ -37,13 +41,22 @@ function Angka({ nilai, awalan = '', akhiran = '', desimal = 0 }) {
 }
 
 const JAWABAN = {
-  ada: ['Found', (d) => `This gift is on Relize. It went to ${d.judul}.`],
-  tidak: ['Not a Relize gift', () => 'The code looks right, but no gift on Relize has it. Be careful if someone sent it to you as proof.'],
-  rusak: ['We could not read that', () => 'A receipt code looks like RLZ-1A2B. Check for a missing letter and try again.'],
+  ada: ['Found', (d) => `${d.nominal ? `${uang(d.nominal)} from ${d.nama}. ` : ''}This gift is on Relize. It went to ${d.judul}.`],
+  tidak: ['Not a Relize gift', (_, asli) => (asli ? 'This transaction is real, but it did not go to Relize. Be careful if someone sent it to you as proof.' : 'The code looks right, but no gift on Relize has it. Be careful if someone sent it to you as proof.')],
+  rusak: ['We could not read that', (_, asli) => (asli ? 'A transaction number starts with 0x and has 66 characters. Copy it from your wallet and try again.' : 'A receipt code looks like RLZ-1A2B. Check for a missing letter and try again.')],
+  // Hanya untuk nomor transaksi sungguhan
+  kosong: ['Not found', () => 'There is no such transaction on Sepolia. If it is only a few seconds old, wait a moment and try again.'],
+  lain: ['Not a gift', () => 'This transaction did reach the Relize contract, but it is not a gift.'],
+  putus: ['We could not check', () => 'The network did not answer. This does not mean the gift is wrong. Please try again.'],
 };
 
 // Bukti: angka seluruh Relize, struk donasi terbaru, dan alat untuk mengecek satu struk.
-export default function Bukti({ donasi, angka }) {
+// Selama belum ada donasi sungguhan ke kampanye di kontrak, yang tampil struk dan angka contoh.
+export default function Bukti({ contoh, angka: angkaContoh, angkaAsli, kampanye }) {
+  const [diRantai, setDiRantai] = useState([]);
+  const asli = diRantai.length > 0;
+  const donasi = asli ? diRantai : contoh;
+  const angka = asli ? angkaAsli : angkaContoh;
   const tumpukan = useRef(null);
   const terlihat = pakaiTerlihat(tumpukan);
   const [{ depan, gerak }, setSusunan] = useState({ depan: 0, gerak: null });     // gerak: struk mana yang diselipkan, dan ke arah mana
@@ -51,7 +64,20 @@ export default function Bukti({ donasi, angka }) {
   const [diam, setDiam] = useState(false);          // berhenti berganti saat ditunjuk atau dipilih
   const [isian, setIsian] = useState('');
   const [hasil, setHasil] = useState(null);
+  const [mencari, setMencari] = useState(false);
   const n = donasi.length;
+
+  const dariNo = (no) => kampanye.find((k) => k.no === no);
+  useEffect(() => {
+    if (!kampanye.length) return;
+    donasiTerbaru().then((semua) => {
+      const milik = semua.flatMap((d) => { const k = dariNo(d.no); return k ? [{ ...d, kampanye_id: k.id, judul: k.judul }] : []; }).slice(0, 8);
+      if (!milik.length) return;
+      setSusunan({ depan: 0, gerak: null });
+      setDiRantai(milik);
+    }).catch(() => {});                                  // tidak terbaca: yang tampil tetap contoh, dan diberi tanda contoh
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   useEffect(() => {
     if (!terlihat || diam || n < 2 || matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
@@ -69,7 +95,20 @@ export default function Bukti({ donasi, angka }) {
       : { depan: (d - 1 + n) % n, gerak: [(d - 1 + n) % n, 'keluar'] }));
   }
 
+  // Donasi sungguhan dicek ke blockchain lewat nomor transaksinya
+  async function cekAsli(teks) {
+    const hash = teks.trim();
+    setIsian(teks);
+    setMencari(true);
+    const i = donasi.findIndex((d) => d.tx === hash);
+    const h = await cekTransaksi(hash);
+    setMencari(false);
+    if (h.jenis === 'ada' && i >= 0) { if (i !== depan) setSusunan({ depan: i, gerak: [i, 'keluar'] }); setDiam(true); }
+    setHasil({ kode: hash, jenis: h.jenis, donasi: h.jenis === 'ada' ? { ...h, judul: dariNo(h.no)?.judul ?? `project number ${h.no}` } : null });
+  }
+
   function cek(teks) {
+    if (asli) { cekAsli(teks); return; }
     const kode = teks.trim().toUpperCase();
     setIsian(teks);
     const i = donasi.findIndex((d) => d.kode === kode);
@@ -93,20 +132,20 @@ export default function Bukti({ donasi, angka }) {
         <h2 data-muncul="">Every gift leaves a receipt</h2>
         <p className="pengantar" data-muncul="" style={{ '--i': 1 }}>Who gave, how much, and where it went. Anyone can look, without an account.</p>
         <dl className="angka-besar">
-          {angka.map(({ label, lebar, ...a }, i) => <div key={label} className={lebar ? 'lebar' : undefined} data-muncul="" style={{ '--i': i + 1 }}><dt>{label}</dt><dd><Angka {...a} /></dd></div>)}
+          {angka.map(({ label, lebar, ...a }, i) => <div key={i} className={lebar ? 'lebar' : undefined} data-muncul="" style={{ '--i': i + 1 }}><dt>{label}</dt><dd><Angka {...a} /></dd></div>)}
         </dl>
-        {MODE_CONTOH && <p className="ket-contoh">These numbers and receipts are samples.</p>}
+        {MODE_CONTOH && <p className="ket-contoh">{asli ? 'Read live from the contract on Sepolia. This is test money.' : 'These numbers and receipts are samples.'}</p>}
 
         {LEWAT_KONTRAK && (
           <form className="cek" data-muncul="" onSubmit={(ev) => { ev.preventDefault(); if (isian.trim()) cek(isian); }}>
             <label htmlFor="kode-struk">Got a receipt? Check it here.</label>
             <div className="cek-isian">
-              <input id="kode-struk" value={isian} onChange={(ev) => setIsian(ev.target.value)} placeholder="RLZ-1A2B" autoComplete="off" spellCheck="false" />
-              <button className="tombol">Check</button>
+              <input id="kode-struk" value={isian} onChange={(ev) => setIsian(ev.target.value)} placeholder={asli ? '0x… transaction number' : 'RLZ-1A2B'} autoComplete="off" spellCheck="false" />
+              <button className="tombol" disabled={mencari}>{mencari ? 'Checking…' : 'Check'}</button>
             </div>
             <p className="cek-contoh">Try{' '}
-              <button type="button" onClick={() => cek(donasi[(depan + 1) % n].kode)}>a real one</button>,{' '}
-              <button type="button" onClick={() => cek('RLZ-0000')}>a fake one</button> or{' '}
+              <button type="button" onClick={() => cek(donasi[(depan + 1) % n][asli ? 'tx' : 'kode'])}>a real one</button>,{' '}
+              <button type="button" onClick={() => cek(asli ? BUKAN_DONASI : 'RLZ-0000')}>{asli ? 'one that is not a gift' : 'a fake one'}</button> or{' '}
               <button type="button" onClick={() => cek('hello')}>a typo</button>.
             </p>
             <div className={hasil ? 'buka-tutup terbuka' : 'buka-tutup'} role="status">
@@ -114,8 +153,8 @@ export default function Bukti({ donasi, angka }) {
                 {hasil && (
                   <div className={`cek-hasil ${hasil.jenis}`} key={hasil.kode}>
                     <h3>{JAWABAN[hasil.jenis][0]}</h3>
-                    <p>{JAWABAN[hasil.jenis][1](hasil.donasi)}</p>
-                    {hasil.donasi && <p className="batas">What this does not show: how the organiser spent the money afterwards.</p>}
+                    <p>{JAWABAN[hasil.jenis][1](hasil.donasi, asli)}</p>
+                    {hasil.donasi && <p className="batas">What this does not show: whether the organiser did the work. Look at the proof on the project page for that.</p>}
                   </div>
                 )}
               </div>

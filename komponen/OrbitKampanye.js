@@ -2,10 +2,11 @@
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import { persenDana, tanggal, uang } from '@/lib/format';
-import { LABEL_KATEGORI, WARNA_KATEGORI } from '@/lib/konfigurasi';
+import { keteranganKartu, persenDana, uang } from '@/lib/format';
+import { LABEL_KATEGORI, LEWAT_KONTRAK, WARNA_KATEGORI } from '@/lib/konfigurasi';
 import Ikon from './Ikon';
 import Progres from './Progres';
+import Tanda from './Tanda';
 
 const JARAK = 1.05;            // jarak antarkartu, dalam lebar kartu. Sama dengan 105% di gaya/beranda.css
 const MULAI = -0.9;            // mulai sedikit di sebelah, supaya kartunya terlihat berputar masuk
@@ -171,12 +172,12 @@ export default function OrbitKampanye({ kampanye }) {
               <img src={k.foto} alt="" draggable="false" />
               <p className="persen">{persenDana(k)}%</p>
               <div className="isi-kartu">
-                <p>{LABEL_KATEGORI[k.kategori]} in {k.lokasi}</p>
+                <p>{LABEL_KATEGORI[k.kategori]} in {k.lokasi}{' '}{LEWAT_KONTRAK && <Tanda k={k} />}</p>
                 <h3><Link href={`/kampanye/${k.id}`} prefetch={false} draggable="false">{k.judul}</Link></h3>
                 <Progres kampanye={k} />
                 <p className="angka">
                   <span><strong>{uang(k.dana_terkumpul)}</strong> of {uang(k.target_dana)}</span>
-                  <span>Ends {tanggal(k.deadline)}</span>
+                  <span>{keteranganKartu(k)}</span>
                 </p>
               </div>
             </article>

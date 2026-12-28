@@ -2,24 +2,33 @@
 
 import { useRef, useState } from 'react';
 import { uang } from '@/lib/format';
+import { tanyaKontrak } from '@/lib/tanya';
 
 const PERCOBAAN = [
-  { judul: 'Take the money from someone else\u2019s project', jawab: 'Only the person who started the project can open its box.', kode: 'require(msg.sender == k.penyelenggara);' },
-  { judul: 'Withdraw before the goal is reached', jawab: 'The box stays shut until the goal is reached, even for the organiser.', kode: 'require(k.terkumpul >= k.target);' },
-  { judul: 'Take the same gift back twice', jawab: 'Your share is set to zero before anything is sent, so the second try finds nothing.', kode: 'require(jumlah > 0);' },
-  { judul: 'Quietly make the goal smaller', jawab: 'The goal is fixed on the day the project starts. There is no button to change it, not for the organiser and not for us.', kode: null },
+  { judul: 'Take the money from someone else\u2019s project', jawab: 'Only the person who started the project can open its box.', kode: 'require(msg.sender == k.penyelenggara);', tanya: ['cairkan', 'orang-asing'] },
+  { judul: 'Withdraw before the goal is reached', jawab: 'The box stays shut until the goal is reached, even for the organiser.', kode: 'require(k.terkumpul >= k.target);', tanya: ['cairkan', 'penyelenggara'] },
+  { judul: 'Take the next stage without any proof', jawab: 'After each stage the organiser has to send proof, and donors get time to look at it first.', kode: 'require(k.waktuBukti > 0);' },
+  { judul: 'Quietly make the goal smaller', jawab: 'The goal is fixed on the day the project starts. There is no button to change it, not for the organiser and not for us.', kode: null, tanya: ['ubahTarget', 'penyelenggara'] },
 ];
-const TERKUNCI = 4.2;
+const ORANG_ASING = '0x000000000000000000000000000000000000dEaD';
 
-// Empat cara curang yang bisa dicoba pengunjung. Jawabannya sama dengan aturan di kontrak/Relize.sol.
-export default function CobaCurang() {
+// Empat cara curang yang bisa dicoba pengunjung. Jawabannya sama dengan aturan di kontrak/RelizeV2.sol.
+// terkunci: semua uang yang sekarang ada di kontrak. sasaran: satu kampanye sungguhan yang targetnya belum tercapai. Kalau ada, kontraknya benar-benar ditanya.
+export default function CobaCurang({ sasaran = null, terkunci = 0 }) {
   const papan = useRef(null);
   const [pilihan, setPilihan] = useState(null);
   const [dicoba, setDicoba] = useState([]);
+  const [asli, setAsli] = useState({});             // jawaban kontrak untuk tiap percobaan
   const [ke, setKe] = useState(0);                // naik setiap percobaan, supaya jawabannya muncul lagi
 
   function coba(i, ev) {
     const e = papan.current;
+    const [fungsi, sebagai] = PERCOBAAN[i].tanya ?? [];
+    if (sasaran && fungsi) {
+      tanyaKontrak(fungsi, sasaran.no, sebagai === 'penyelenggara' ? sasaran.penyelenggara : ORANG_ASING)
+        .then((jawaban) => { if (jawaban !== null) setAsli((a) => ({ ...a, [i]: jawaban || 'There is no such button.' })); })
+        .catch(() => {});                                // tidak terjawab: penjelasannya tetap ada
+    }
     const catat = () => { setPilihan(i); setKe((n) => n + 1); setDicoba((d) => (d.includes(i) ? d : [...d, i])); };
     e.querySelectorAll('.percik, .perisai, .gelombang, .brankas-isi').forEach((x) => x.getAnimations().forEach((a) => a.cancel()));
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) { catat(); return; }
@@ -64,8 +73,8 @@ export default function CobaCurang() {
           <i className="gelombang" /><i className="perisai" />
           <div className="brankas-isi">
             <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M16 22v-6a8 8 0 0 1 16 0v6" /><rect x="11" y="22" width="26" height="19" rx="5" /><path d="M24 29.5v4.5" /></svg>
-            <strong>{uang(TERKUNCI)}</strong>
-            <span>still locked</span>
+            <strong>{terkunci > 0 ? uang(terkunci) : 'Locked'}</strong>
+            <span>{terkunci > 0 ? 'still locked' : 'and it stays shut'}</span>
           </div>
         </div>
         <div className="brankas-jawab" role="status">
@@ -73,6 +82,7 @@ export default function CobaCurang() {
             <div key={ke} className="datang-halus">
               <h3>{dicoba.length === PERCOBAAN.length ? 'Blocked. That was all four.' : 'Blocked'}</h3>
               <p>{p.jawab}</p>
+              {asli[pilihan] && <p className="jawaban-asli">We just asked the contract on Sepolia. It said: <q>{asli[pilihan]}</q></p>}
               {p.kode && <details><summary>See the rule in the contract</summary><code>{p.kode}</code></details>}
             </div>
           ) : <p className="menunggu-coba">Pick a trick and see what the box does.</p>}

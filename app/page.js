@@ -15,17 +15,18 @@ import Riwayat from '@/komponen/Riwayat';
 import { akunSaya, jejakDonasi, kampanyeDibuka, riwayatSaya } from '@/lib/data';
 import { persenDana, urlFoto } from '@/lib/format';
 import { LEWAT_KONTRAK } from '@/lib/konfigurasi';
+import { keadaan } from '@/lib/tahap';
 import { bacaFilter } from '@/lib/saring';
 
 const MAKS_DI_GLOBE = 120;
 
 // Angka untuk bagian bukti, dihitung dari kampanye yang sedang dibuka
-function angkaBukti(semua) {
+function angkaBukti(semua, asli = false) {
   const total = semua.reduce((n, k) => n + Number(k.dana_terkumpul), 0);
   const tercapai = semua.filter((k) => k.dana_terkumpul >= k.target_dana).length;
   return [
-    LEWAT_KONTRAK ? { label: 'given so far', nilai: total, desimal: 2, akhiran: ' ETH' } : { label: 'given so far', nilai: total, awalan: 'Rp', lebar: true },
-    { label: 'projects open now', nilai: semua.length },
+    LEWAT_KONTRAK ? { label: 'given so far', nilai: total, desimal: 4, akhiran: ' ETH' } : { label: 'given so far', nilai: total, awalan: 'Rp', lebar: true },
+    { label: asli ? 'projects on the blockchain' : 'projects open now', nilai: semua.length },
     ...(LEWAT_KONTRAK
       ? [{ label: 'taken by Relize as a fee', nilai: 0, akhiran: '%' }, { label: 'people at Relize who can touch the money', nilai: 0 }]
       : [{ label: tercapai === 1 ? 'project reached its goal' : 'projects reached their goal', nilai: tercapai }]),
@@ -35,6 +36,7 @@ function angkaBukti(semua) {
 export default async function Beranda({ searchParams }) {
   const parameter = await searchParams;
   const [akun, semua, jejak] = await Promise.all([akunSaya(), kampanyeDibuka(), jejakDonasi()]);
+  const diRantai = semua.filter((k) => k.rantai);
   const riwayat = parameter.riwayat && akun?.peran === 'donatur' ? await riwayatSaya() : null;
 
   // Ceritanya tidak ikut dikirim, karena baru diambil saat kampanyenya dibuka
@@ -66,16 +68,16 @@ export default async function Beranda({ searchParams }) {
 
           {jejak.length > 0 && (
             <section className="isi" id="proof">
-              <Bukti donasi={jejak} angka={angkaBukti(semua)} />
+              <Bukti contoh={jejak} angka={angkaBukti(semua)} angkaAsli={angkaBukti(diRantai, true)} kampanye={diRantai.map((k) => ({ id: k.id, no: k.rantai.no, judul: k.judul }))} />
             </section>
           )}
 
           {LEWAT_KONTRAK && (
             <section className="isi" id="trust">
               <h2 data-muncul="">Go on, try to cheat</h2>
-              <p className="pengantar" data-muncul="" style={{ '--i': 1 }}>A locked box is only worth something if it stays shut. Here are four tricks, played against the same rules as our contract.</p>
-              <CobaCurang />
-              <p className="jujur" data-muncul=""><strong>What the box cannot do:</strong> it cannot see how an organiser spends the money after they take it out. Look at who runs a project before you give.</p>
+              <p className="pengantar" data-muncul="" style={{ '--i': 1 }}>A locked box is only worth something if it stays shut. Here are four tricks, played against the rules of our contract.</p>
+              <CobaCurang sasaran={semua.find((k) => k.rantai && keadaan(k.rantai) === 'menggalang')?.rantai} terkunci={semua.reduce((n, k) => n + (k.rantai?.saldo ?? 0), 0)} />
+              <p className="jujur" data-muncul=""><strong>What the box cannot do:</strong> it cannot tell whether a photo is honest. That is why you get time to look at the proof, and why half of the money waits until the last stage.</p>
             </section>
           )}
 

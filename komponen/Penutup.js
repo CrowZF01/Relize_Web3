@@ -10,7 +10,7 @@ const KALIMAT = LEWAT_KONTRAK
 const CERITA = LEWAT_KONTRAK ? [
   ['The problem', 'When you give online, you rarely see where the money waits, or who can reach it.'],
   ['What we did', 'We took ourselves out of the middle. A locked box holds every gift, and it follows the same rules for everyone.'],
-  ['What you get', 'Your gift reaches a funded project, or it comes back to you.'],
+  ['What you get', 'Your gift moves forward when there is proof. If the proof does not convince you, the rest comes back to you.'],
 ] : [
   ['The problem', 'When you give online, you rarely see whether the money arrived.'],
   ['What we did', 'Every transfer is matched with its proof before it counts.'],
@@ -60,7 +60,7 @@ export default function Penutup() {
         <dl className="cerita-kita">
           {CERITA.map(([judul, teks], i) => <div key={judul} data-muncul="" style={{ '--i': i }}><dt>{judul}</dt><dd>{teks}</dd></div>)}
         </dl>
-        {LEWAT_KONTRAK && <p className="belum" data-muncul=""><strong>Not finished yet.</strong> This site is a demo. The contract is written but not live, so no real money moves here.</p>}
+        {LEWAT_KONTRAK && <p className="belum" data-muncul=""><strong>Not finished yet.</strong> The contract is live on Sepolia, a test network, so only test money moves here. Projects marked Sample are there to show the idea.</p>}
       </section>
       <section className="ajakan">
         <div className="ufuk" aria-hidden="true"><img src="/bumi/ufuk.webp" alt="" width="2400" height="900" loading="lazy" /></div>

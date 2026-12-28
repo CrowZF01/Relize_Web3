@@ -3,12 +3,12 @@ import { LEWAT_KONTRAK } from '@/lib/konfigurasi';
 
 function keadaan(k) {
   if (!k) return ['Your gift goes into a locked box', 'Not to the organiser, and not to Relize. The rules below cannot be changed later.'];
-  if (k.dana_terkumpul >= k.target_dana) return ['Goal reached', 'The organiser can take the money out now. Extra gifts still count until the end date.'];
+  if (k.dana_terkumpul >= k.target_dana) return ['Goal reached', 'The organiser can take out the first 20% now. The rest stays locked until there is proof of the work.'];
   if (!masihDibuka(k)) return ['Goal missed', 'Everyone who gave can take their gift back now.'];
   return ['Waiting in a locked box', `${uang(k.dana_terkumpul)} is in it now. Until the goal is reached, nobody can take it out, not even the organiser. The project ends on ${tanggal(k.deadline)}.`];
 }
 
-// Aturan uangnya. Dengan kontrak: satu tempat, lalu bercabang dua (sama dengan kontrak/Relize.sol).
+// Aturan uangnya. Dengan kontrak: satu tempat, lalu bercabang dua (sama dengan kontrak/RelizeV2.sol).
 // Tanpa kontrak: tiga langkah transfer yang dicek pengelola.
 export default function JalanDana({ kampanye = null }) {
   if (!LEWAT_KONTRAK) {
@@ -28,7 +28,7 @@ export default function JalanDana({ kampanye = null }) {
       <div className="kini menyala"><h3><i className="lampu" />{judul}</h3><p>{isi}</p></div>
       <div className={tercapai ? 'menyala' : undefined}>
         <h3>If the goal is reached</h3>
-        <p>The box opens for the organiser. If they leave the money there for 30 days after the end date, you can take your gift back.</p>
+        <p>It is paid in three stages: 20%, 30% and 50%. Each next stage needs proof first. If the proof does not convince you, take back what is left.</p>
       </div>
       <div className={gagal ? 'menyala' : undefined}>
         <h3>If the goal is missed</h3>

@@ -2,10 +2,11 @@
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
-import { persenDana, tanggal, uang } from '@/lib/format';
+import { keteranganKartu, persenDana, uang } from '@/lib/format';
 import { LABEL_KATEGORI, LEWAT_KONTRAK, WARNA_KATEGORI } from '@/lib/konfigurasi';
 import Ikon from './Ikon';
 import LembarKampanye from './LembarKampanye';
+import Tanda from './Tanda';
 import pakaiBumi from './pakaiBumi';
 
 // Kapan tiap bagian muncul dan hilang, dihitung dari jauhnya halaman digulir (0 sampai 1)
@@ -254,7 +255,7 @@ export default function Bumi({ kampanye, fokus, pesan, peran }) {
 
         <div className="babak judul-utama" ref={babak.judul}>
           <JudulBergiliran teks="Small steps, big impact" />
-          <p>{LEWAT_KONTRAK ? 'Fund real projects anywhere on Earth. If a project misses its goal, you get your gift back.' : 'Fund real projects anywhere on Earth, and follow every gift to where it lands.'}</p>
+          <p>{LEWAT_KONTRAK ? 'Fund projects anywhere on Earth. The money goes out step by step, with proof. Not convinced? Take the rest back.' : 'Fund real projects anywhere on Earth, and follow every gift to where it lands.'}</p>
         </div>
         <div className="babak jelajah" ref={babak.jelajah}>
           <button type="button" className="tombol" onClick={() => keGlobe('smooth')}>Explore projects</button>
@@ -269,12 +270,12 @@ export default function Bumi({ kampanye, fokus, pesan, peran }) {
           </div>
           {k && (
             <section className={aktif === tampil ? 'kartu-globe' : 'kartu-globe berganti'} style={{ '--j': WARNA_KATEGORI[kampanye[aktif].kategori] }} aria-live="polite">
-              <p className="di"><span className="ganti-isi">{LABEL_KATEGORI[k.kategori]} in {k.lokasi}</span></p>
+              <p className="di"><span className="ganti-isi">{LABEL_KATEGORI[k.kategori]} in {k.lokasi}{' '}{LEWAT_KONTRAK && <Tanda k={k} />}</span></p>
               <h2 className="ganti-isi">{k.judul}</h2>
               <div className="batang"><i style={{ width: `${persen}%` }} /></div>
               <p className="angka ganti-isi">
                 <span><strong>{uang(k.dana_terkumpul)}</strong> of {uang(k.target_dana)}</span>
-                <span>{persenDana(k) >= 100 ? 'Fully funded' : `Ends ${tanggal(k.deadline)}`}</span>
+                <span>{keteranganKartu(k)}</span>
               </p>
               <div className="aksi">
                 <button type="button" className="tombol" onClick={() => bukaLembar(k.id)}>View project</button>

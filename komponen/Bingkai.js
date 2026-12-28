@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { keluar } from '@/app/aksi';
 import { akunSaya } from '@/lib/data';
 import { LEWAT_KONTRAK } from '@/lib/konfigurasi';
+import { KONTRAK, LINK_KODE, pendek } from '@/lib/kontrak';
 
 // Header dan footer yang sama di semua halaman. kelas menentukan file CSS mana yang berlaku.
 // Saat pindah halaman, header tetap di tempat sementara isinya memudar bergantian.
@@ -14,7 +15,7 @@ export default async function Bingkai({ kelas = '', masuk = false, children }) {
         <ViewTransition name="kepala" share="kepala" default="none">
           <header className="atas">
             <Link className="logo" href="/"><img src="/logo/relize.svg" alt="Relize home" /></Link>
-            {LEWAT_KONTRAK && <span className="uji">Demo</span>}
+            {LEWAT_KONTRAK && <span className="uji">Testnet</span>}
             {akun && <p className="datang">{akun.nama}</p>}
             <nav>
               <Link href="/#projects" className="lebar">Projects</Link>
@@ -32,6 +33,7 @@ export default async function Bingkai({ kelas = '', masuk = false, children }) {
         <footer className="bawah">
           <p>Small steps, big impact.</p>
           <p>&copy; {new Date().getFullYear()} Relize. Earth imagery: NASA and <a href="https://www.solarsystemscope.com/textures/" target="_blank" rel="noreferrer">Solar System Scope</a> (CC BY 4.0).</p>
+          {LEWAT_KONTRAK && <p>Contract on Sepolia: <a href={LINK_KODE} target="_blank" rel="noreferrer">{pendek(KONTRAK)}</a></p>}
           <div className="logo-besar"><img src="/logo/relize.svg" alt="" loading="lazy" /></div>
         </footer>
       </div>

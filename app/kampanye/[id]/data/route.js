@@ -4,5 +4,5 @@ import { jejakDonasi, satuKampanye } from '@/lib/data';
 export async function GET(_, { params }) {
   const k = await satuKampanye((await params).id);
   if (!k) return Response.json({ error: 'Project not found' }, { status: 404 });
-  return Response.json({ deskripsi: k.deskripsi, jejak: await jejakDonasi(k.id) });
+  return Response.json({ deskripsi: k.deskripsi, rantai: k.rantai, jejak: await jejakDonasi(k.id) });
 }

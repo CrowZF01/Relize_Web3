@@ -1,4 +1,5 @@
 import { tanggal, uang } from '@/lib/format';
+import { linkTransaksi } from '@/lib/kontrak';
 import { MODE_CONTOH } from '@/lib/konfigurasi';
 
 // Struk satu donasi. Garis di bawahnya digambar dari nomor struk, jadi tiap struk berbeda.
@@ -16,7 +17,7 @@ export default function Struk({ donasi, ...lain }) {
           <div><dt>Receipt</dt><dd>{donasi.kode}</dd></div>
         </dl>
         <div className="struk-garis" aria-hidden="true">{garis.slice(0, 34).map((l, i) => <i key={i} style={{ flexGrow: l }} />)}</div>
-        {MODE_CONTOH && <p className="struk-contoh">Sample, not a real payment</p>}
+        {donasi.tx ? <p className="struk-contoh"><a href={linkTransaksi(donasi.tx)} target="_blank" rel="noreferrer">See it on the blockchain</a></p> : MODE_CONTOH && <p className="struk-contoh">Sample, not a real payment</p>}
       </div>
     </article>
   );
