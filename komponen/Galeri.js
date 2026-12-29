@@ -3,6 +3,12 @@
 import { useEffect, useRef, useState } from 'react';
 import Ikon from './Ikon';
 
+// Perbandingan asli foto atau video diteruskan ke CSS, supaya tidak terpotong. Yang terlalu lonjong tetap dibatasi.
+function ukur(e) {
+  const [l, t] = [e?.naturalWidth || e?.videoWidth, e?.naturalHeight || e?.videoHeight];
+  if (l && t) e.closest('li').style.setProperty('--r', Math.min(2.4, Math.max(0.6, l / t)).toFixed(3));
+}
+
 // Beberapa foto dan satu video yang bisa dibuka besar. isi: [{ jenis, url, alt }], url kosong berarti masih dimuat.
 export default function Galeri({ isi, judul }) {
   const [buka, setBuka] = useState(null);              // nomor yang sedang dibuka besar
@@ -15,16 +21,16 @@ export default function Galeri({ isi, judul }) {
   const kini = buka === null ? null : isi[buka];
   return (
     <>
-      <ul className="galeri" data-banyak={Math.min(n, 5)}>
+      <div className="wadah-galeri"><ul className="galeri">
         {isi.map((x, i) => (
           <li key={x.kunci}>
             <button type="button" disabled={!x.url} onClick={() => setBuka(i)} aria-label={x.jenis === 'video' ? 'Play the video' : `Open photo ${i + 1}`}>
-              {x.url && (x.jenis === 'video' ? <><video src={`${x.url}#t=0.1`} muted playsInline preload="metadata" tabIndex="-1" /><i className="putar-video" aria-hidden="true" /></> : <img src={x.url} alt={x.alt} loading="lazy" />)}
+              {x.url && (x.jenis === 'video' ? <><video src={`${x.url}#t=0.1`} muted playsInline preload="metadata" tabIndex="-1" ref={ukur} onLoadedMetadata={(ev) => ukur(ev.target)} /><i className="putar-video" aria-hidden="true" /></> : <img src={x.url} alt={x.alt} loading="lazy" ref={ukur} onLoad={(ev) => ukur(ev.target)} />)}
               {x.gagal && <span>This photo did not load</span>}
             </button>
           </li>
         ))}
-      </ul>
+      </ul></div>
       <dialog
         className="galeri-besar" ref={dialog} aria-label={judul}
         onClose={() => setBuka(null)}

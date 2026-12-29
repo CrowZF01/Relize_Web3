@@ -131,7 +131,8 @@ export default function BuatProyek() {
           <aside className="panel">
             <div className="kolom">
               <label htmlFor="target_dana">Goal in test ETH</label>
-              <input className="masukan" name="target_dana" id="target_dana" inputMode="decimal" autoComplete="off" placeholder="0.05" required />
+              <input className="masukan" name="target_dana" id="target_dana" inputMode="decimal" autoComplete="off" placeholder="0.05" aria-describedby="saran-tahap" required />
+              <small id="saran-tahap">You receive 20%, then 30%, then 50%. Plan each stage so it is useful even if the project stops there.</small>
             </div>
             <div className="kolom">
               <label htmlFor="deadline">End date</label>

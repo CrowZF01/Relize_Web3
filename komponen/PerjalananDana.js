@@ -19,6 +19,7 @@ function cerita(r, k, sisaWaktu) {
     telat: ['No proof for 60 days', `Everyone who gave can take back their part of the ${terkunci} that is still locked.`],
     ditinjau: ['Proof is in. Does it convince you?', `If not, take back what is still locked for you.${sisaWaktu ? ` The next stage can open in ${sisaWaktu}.` : ''}`],
     siap: ['The next stage can open', 'The time to look is over. Until the organiser takes the next stage, you can still take back what is locked.'],
+    berhenti: ['This project has stopped', `More than half of the gifts were taken back, so the organiser cannot take out any more. ${r.saldo > 0 ? `Everyone else can take back their part of the ${terkunci} that is still locked.` : 'Everything that was still locked has been taken back.'}`],
     selesai: ['All three stages are paid', 'The money went out step by step, and nothing is left in the box.'],
     batal: ['The project was cancelled', r.saldo > 0 ? `Everyone who gave can take back their part of the ${terkunci} that is still locked.` : 'Everything that was still locked has been taken back.'],
   }[k];
@@ -45,6 +46,7 @@ export default function PerjalananDana({ r }) {
   const k = keadaan(r, kini ?? r.dibaca);
   const [judul, isi] = cerita(r, k, kini && k === 'ditinjau' && lama(r.waktuBukti + r.masaTinjau - kini));
   const dasar = r.tahap ? r.masihIkut : r.terkumpul;
+  const tutup = k === 'batal' || k === 'berhenti';     // tahap berikutnya tidak akan pernah cair
 
   return (
     <div className="jalan perjalanan">
@@ -53,22 +55,22 @@ export default function PerjalananDana({ r }) {
         {PORSI.map((porsi, i) => {
           const cair = r.tahap > i;
           const bukti = r.bukti[i] && !/^0x0+$/.test(r.bukti[i]) ? r.bukti[i] : null;
-          const giliran = !r.dibatalkan && r.tahap === i;
+          const giliran = !tutup && r.tahap === i;
           return (
             <li key={porsi} style={{ '--n': i }} className={cair ? 'cair' : giliran ? 'giliran' : undefined}>
               <b>{porsi}%</b>
               <div>
                 <h3>{KERJA[i]}</h3>
-                <p>{cair ? 'Paid to the organiser.' : r.dibatalkan ? 'Never paid.' : i === 0 ? 'Opens when the goal is reached.' : `Opens after proof of stage ${i}, and time for donors to look at it.`}{!cair && dasar > 0 && !r.dibatalkan && ` About ${uang((dasar * porsi) / 100)}.`}</p>
+                <p>{cair ? 'Paid to the organiser.' : tutup ? 'Never paid.' : i === 0 ? 'Opens when the goal is reached.' : `Opens after proof of stage ${i}, and time for donors to look at it.`}{!cair && dasar > 0 && !tutup && ` About ${uang((dasar * porsi) / 100)}.`}</p>
                 {bukti && <p className="sidik">{i < 2 ? 'Proof' : 'Final report'} sent{r.tahap === i + 1 && r.waktuBukti ? ` on ${tanggal(new Date(r.waktuBukti).toISOString())}` : ''}</p>}
                 {bukti && <BuktiTahap sidik={bukti} />}
-                {cair && !bukti && r.tahap === i + 1 && !r.dibatalkan && <p className="sidik">{i < 2 ? 'Waiting for proof.' : 'Waiting for the final report.'}</p>}
+                {cair && !bukti && r.tahap === i + 1 && !tutup && <p className="sidik">{i < 2 ? 'Waiting for proof.' : 'Waiting for the final report.'}</p>}
               </div>
             </li>
           );
         })}
       </ol>
-      {r.tahap < 3 && !r.dibatalkan && r.tahap > 0 && <p className="ket">Donors can take back up to {SISA[r.tahap]}% of what they gave when the proof does not convince them.</p>}
+      {r.tahap < 3 && !tutup && r.tahap > 0 && <p className="ket">Donors can take back up to {SISA[r.tahap]}% of what they gave when the proof does not convince them. If more than half of the gifts leave, the project stops.</p>}
     </div>
   );
 }

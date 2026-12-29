@@ -804,7 +804,7 @@
   list-style: none;
 }
 
-.perjalanan li {
+.perjalanan ol > li {
   position: relative;
   display: grid;
   grid-template-columns: 64px minmax(0, 1fr);
@@ -812,11 +812,11 @@
   padding-bottom: 26px;
 }
 
-.perjalanan li:last-child {
+.perjalanan ol > li:last-child {
   padding-bottom: 6px;
 }
 
-.perjalanan li:not(:last-child)::before {
+.perjalanan ol > li:not(:last-child)::before {
   content: "";
   position: absolute;
   left: 31px;
@@ -826,7 +826,7 @@
   background: var(--garis);
 }
 
-.perjalanan li.cair:not(:last-child)::before {
+.perjalanan ol > li.cair:not(:last-child)::before {
   background: var(--j);
 }
 
@@ -856,7 +856,7 @@
   color: var(--tinta);
 }
 
-.perjalanan li h3 {
+.perjalanan ol > li h3 {
   margin-top: 6px;
 }
 
@@ -1085,35 +1085,24 @@
   overflow-wrap: anywhere;
 }
 
+/* Tiap foto memakai perbandingan aslinya (--r, diisi Galeri.js), dan foto sebaris selalu sama tinggi.
+   Ukurannya dihitung dari lebar wadahnya (cqw), jadi sama rapinya di HP, di lembar, dan di halaman penuh. */
+.wadah-galeri {
+  container-type: inline-size;
+}
+
 .galeri {
-  display: grid;
-  grid-template-columns: repeat(6, 1fr);
+  display: flex;
+  flex-wrap: wrap;
   gap: 10px;
   list-style: none;
 }
 
 .galeri li {
-  grid-column: span 2;
-  aspect-ratio: 4 / 3;
-}
-
-.galeri[data-banyak="1"] li {
-  grid-column: 1 / -1;
-  aspect-ratio: 3 / 2;
-}
-
-.galeri:is([data-banyak="2"], [data-banyak="4"]) li {
-  grid-column: span 3;
-}
-
-/* Tiga foto atau lebih: yang pertama paling besar */
-.galeri:is([data-banyak="3"], [data-banyak="5"]) li:first-child {
-  grid-column: 1 / -1;
-  aspect-ratio: 2 / 1;
-}
-
-.galeri[data-banyak="3"] li:not(:first-child) {
-  grid-column: span 3;
+  flex: var(--r, 1.5) 1 calc(var(--r, 1.5) * 29cqw);
+  min-width: 0;
+  max-width: calc(var(--r, 1.5) * 67cqw);
+  aspect-ratio: var(--r, 1.5);
 }
 
 .galeri button {
@@ -1632,11 +1621,11 @@
 }
 
 /* Tahapnya datang satu per satu, dan garisnya tergambar dari atas ke bawah */
-.perjalanan .tunggu li {
+.perjalanan .tunggu > li {
   opacity: 0;
 }
 
-.jalan-mulai li {
+.jalan-mulai > li {
   animation: tiba-isi 0.8s cubic-bezier(0.16, 0.9, 0.25, 1) calc(var(--n) * 0.34s) backwards;
 }
 
@@ -1644,13 +1633,13 @@
   animation: membesar 0.7s cubic-bezier(0.3, 1.6, 0.5, 1) calc(var(--n) * 0.34s) backwards;
 }
 
-.jalan-mulai li:not(:last-child)::before {
+.jalan-mulai > li:not(:last-child)::before {
   transform-origin: 0 0;
   animation: tergambar 0.6s ease-in-out calc(var(--n) * 0.34s + 0.3s) backwards;
 }
 
 /* Cahaya yang berjalan turun dari tahap yang sudah cair */
-.perjalanan li.cair:not(:last-child)::after {
+.perjalanan ol > li.cair:not(:last-child)::after {
   content: "";
   position: absolute;
   left: 27px;

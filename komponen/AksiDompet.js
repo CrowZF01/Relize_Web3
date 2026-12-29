@@ -23,9 +23,10 @@ export default function AksiDompet({ r, saatBerubah }) {
   const [yakin, setYakin] = useState(false);
   const [gagalSambung, setGagalSambung] = useState(null);
   const k = keadaan(r);
-  const menungguBukti = r.tahap > 0 && !r.waktuBukti && !r.dibatalkan;
+  const menungguBukti = r.tahap > 0 && !r.waktuBukti && !['batal', 'berhenti'].includes(k);
   const penyelenggara = alamat?.toLowerCase() === r.penyelenggara.toLowerCase();
 
+  useEffect(() => setKembali(0), [alamat]);            // kabar itu hanya untuk dompet yang mengambilnya
   useEffect(() => {
     setMilik(null);
     if (!alamat) return undefined;
@@ -74,7 +75,8 @@ export default function AksiDompet({ r, saatBerubah }) {
           {menungguBukti && <KirimBukti no={r.no} tahap={r.tahap} kirim={kirim} tandaTangani={tandaTangani} saatSelesai={saatBerubah} />}
           {k === 'selesai' && !menungguBukti && <p className="ket">All done. Your final report is public.</p>}
           {k === 'ditinjau' && <p className="ket">Donors are looking at your proof. The next stage opens after that.</p>}
-          {r.tahap < 3 && !r.dibatalkan && (yakin ? (
+          {k === 'berhenti' && <p className="ket">More than half of the gifts were taken back, so this project has stopped. What is still locked belongs to the donors.</p>}
+          {r.tahap < 3 && !['batal', 'berhenti'].includes(k) && (yakin ? (
             <div className="yakin">
               <p>Cancel for good? Donors can then take back everything that is still locked. You cannot undo this.</p>
               <button type="button" className="tombol tombol-penuh bahaya" disabled={!!langkah} onClick={() => kelola('batalkan')}>{langkah ?? 'Yes, cancel the project'}</button>

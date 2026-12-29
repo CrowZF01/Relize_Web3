@@ -18,7 +18,7 @@ import PerjalananDana from './PerjalananDana';
 import Tanda from './Tanda';
 
 const TIDAK_ADA = [];
-const TUTUP = { batal: 'This project was cancelled.', gagal: 'This project missed its goal.', hangus: 'This project never started.', selesai: 'This project is fully paid.' };
+const TUTUP = { batal: 'This project was cancelled.', berhenti: 'This project has stopped.', gagal: 'This project missed its goal.', hangus: 'This project never started.', selesai: 'This project is fully paid.' };
 
 // Isi halaman kampanye. Dipakai halaman /kampanye/3 dan lembar yang terbuka di atas globe.
 export default function RincianKampanye({ kampanye, deskripsi, jejak: jejakServer, foto, kembali, peran, pemberian, saatMemberi, rantai = kampanye.rantai }) {

@@ -11,8 +11,8 @@ Gifts wait in a smart contract. The organiser gets them in three stages (20%, 30
 | | |
 |---|---|
 | Live site | [relize-web3.vercel.app](https://relize-web3.vercel.app) |
-| Contract | [`0xC1b22104300115eA5E45A76a6d5A01fF0324E112`](https://eth-sepolia.blockscout.com/address/0xC1b22104300115eA5E45A76a6d5A01fF0324E112?tab=contract) (source verified) |
-| Source | [`kontrak/RelizeV2.sol`](kontrak/RelizeV2.sol) |
+| Contract | [`0xc6B61B8229AC13DD19cC7fD7b33Ac5beC884Cbbc`](https://eth-sepolia.blockscout.com/address/0xc6B61B8229AC13DD19cC7fD7b33Ac5beC884Cbbc?tab=contract) (source verified) |
+| Source | [`kontrak/RelizeV3.sol`](kontrak/RelizeV3.sol) |
 | Built with | Solidity, Next.js 16, React 19, Three.js, viem, IPFS (Pinata) |
 
 ## The problem
@@ -42,6 +42,7 @@ flowchart LR
 | The organiser never takes stage 1 | Donors can take everything back 30 days after the end date |
 | No proof arrives | No new stage opens, and donors can take back the rest after 60 days |
 | The proof is not convincing | Donors can take back the locked part from the moment the proof arrives until the next stage is taken |
+| More than half of the gifts are taken back | The project stops. No new stage opens, and everyone who stayed can take back the locked part |
 | The organiser cancels | Donors can take back the locked part right away |
 
 There is no admin key. Nobody can pause the contract, change a goal, or open the box, and that includes the person who deployed it.
@@ -67,13 +68,23 @@ There is no admin key. Nobody can pause the contract, change a goal, or open the
 
 There is no database in this flow. The browser and the server read the contract directly.
 
+## How the contract grew
+
+| Version | What changed | Why |
+|---|---|---|
+| [V1](https://eth-sepolia.blockscout.com/address/0x899FF9C0BdE5b86da087602Bdd3b906a75fDb14e?tab=contract) | All of the money goes out when the goal is reached | The first try. After that moment a donor had no say left |
+| [V2](https://eth-sepolia.blockscout.com/address/0xC1b22104300115eA5E45A76a6d5A01fF0324E112?tab=contract) | Three stages, proof, and refunds of the locked part | Trust is earned step by step |
+| [V3](https://eth-sepolia.blockscout.com/address/0xc6B61B8229AC13DD19cC7fD7b33Ac5beC884Cbbc?tab=contract) | The project stops when more than half of the gifts leave | In V2 a project with too little money kept going, and the donors who stayed paid for work that could not be finished |
+
 ## Limits
+
+- Someone who gave more than half can stop a project alone. They only get their own locked part back, and so does everyone else.
 
 - The contract cannot tell whether a photo is honest. Donors have to judge that.
 - A stage that was paid cannot come back, so a dishonest organiser can leave with the first 20%.
 - The identity of an organiser is not checked.
 - The review time is one hour, to make testing practical. Real use would need days.
-- The contract has had no outside audit. Before it was deployed, 53 checks passed on a local Hardhat chain, including re-entrancy attempts. Those scripts are not in this repository yet.
+- The contract has had no outside audit. Before it was deployed, 65 checks passed on a local Hardhat chain, including re-entrancy attempts and 1,440 random steps. Those scripts are not in this repository yet.
 
 ## Run it on your computer
 
@@ -123,7 +134,7 @@ Names in the code are Indonesian. The website is English.
 |---|---|
 | `app/` | Pages and server routes. `app/unggah` hands out one-time upload addresses, `app/saran` receives suggestions |
 | `komponen/` | Interface parts |
-| `kontrak/` | `RelizeV2.sol` is live. `Relize.sol` is the first version, which paid everything at once |
+| `kontrak/` | `RelizeV3.sol` is live, and the two versions before it are kept |
 | `lib/rantai.js`, `lib/dompetInti.js` | Reading the contract, and sending transactions from the visitor's wallet |
 | `lib/ipfs.js` | Fingerprints and IPFS addresses |
 | `lib/tiga/` | The 3D Earth and the 3D gift story |

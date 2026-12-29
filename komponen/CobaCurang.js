@@ -13,7 +13,7 @@ const PERCOBAAN = [
 ];
 const ORANG_ASING = '0x000000000000000000000000000000000000dEaD';
 
-// Empat cara curang yang bisa dicoba pengunjung. Jawabannya sama dengan aturan di kontrak/RelizeV2.sol.
+// Empat cara curang yang bisa dicoba pengunjung. Jawabannya sama dengan aturan di kontrak/RelizeV3.sol.
 // terkunci: semua uang yang sekarang ada di kontrak. sasaran: satu kampanye sungguhan yang targetnya belum tercapai. Kalau ada, kontraknya benar-benar ditanya.
 export default function CobaCurang({ sasaran = null, terkunci = 0 }) {
   const papan = useRef(null);

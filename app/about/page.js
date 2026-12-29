@@ -31,6 +31,7 @@ const BISA = [
 const KALAU = [
   ['The project misses its goal', 'Nothing was paid, so all of your gift is still in the box. After the end date, open the project and press Take back.'],
   ['The proof does not convince me', 'Take back the part that is still locked. It stays open from the moment the proof arrives until the organiser takes the next stage, which can happen one hour later at the earliest on this test version.'],
+  ['Many donors take their gift back', 'If more than half of the money leaves, the project stops. The organiser cannot take out another stage, and everyone who stayed can take back what is still locked for them, at any time.'],
   ['The organiser disappears', 'Without proof, no further stage opens. If there is still no proof 60 days after a stage was paid, every donor can take back the rest. If the goal was reached but stage 1 was never taken, that opens 30 days after the end date.'],
   ['Someone changes a photo or the story later', 'The contract keeps a fingerprint of every story and every proof. Your browser compares the files with it each time you open them, and warns you when they do not match.'],
   ['This website goes offline', <>Your gift does not live here. It is in the contract, and you can still call <code>mintaKembali</code> (take back) yourself from the <a href={LINK_KODE} target="_blank" rel="noreferrer">contract page on Blockscout</a>.</>],
@@ -39,6 +40,7 @@ const KALAU = [
 const BATAS = [
   ['Honest photos', 'The contract knows a file was not changed. It does not know whether the photo tells the truth. That part is up to you.'],
   ['Money already paid out', 'You can only take back what is still in the box. A stage that was paid is gone, so an organiser who cheats can leave with the first 20%.'],
+  ['A project that always finishes', 'When donors leave, less money is left for the work. Someone who gave more than half can even stop a project alone. Nobody gains from that, and everyone gets back their locked part.'],
   ['Who the organiser is', 'We read each story before it appears, but we do not check identity papers. Look at the contact on the project page and ask them something.'],
   ['A contract without mistakes', 'We tested it ourselves. No outside company has audited it. This is one reason it only runs on a test network.'],
   ['Privacy on the blockchain', 'Your wallet address and the size of your gift are public, and they stay public.'],

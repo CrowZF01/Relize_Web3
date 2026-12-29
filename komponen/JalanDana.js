@@ -8,7 +8,7 @@ function keadaan(k) {
   return ['Waiting in a locked box', `${uang(k.dana_terkumpul)} is in it now. Until the goal is reached, nobody can take it out, not even the organiser. The project ends on ${tanggal(k.deadline)}.`];
 }
 
-// Aturan uangnya. Dengan kontrak: satu tempat, lalu bercabang dua (sama dengan kontrak/RelizeV2.sol).
+// Aturan uangnya. Dengan kontrak: satu tempat, lalu bercabang dua (sama dengan kontrak/RelizeV3.sol).
 // Tanpa kontrak: tiga langkah transfer yang dicek pengelola.
 export default function JalanDana({ kampanye = null }) {
   if (!LEWAT_KONTRAK) {
