@@ -34,7 +34,7 @@ flowchart LR
   D -->|Not convinced| H[Donor takes back 50%]
 ```
 
-![The same story in 3D: a hand of light sends a heart to a glass house on the Moon, closed with a padlock](docs/journey.jpg)
+![The same story in 3D: a hand of light sends a heart to a glass house on the Moon, closed with a padlock](docs/journey.webp)
 
 | If this happens | Then |
 |---|---|
@@ -54,7 +54,7 @@ There is no admin key. Nobody can pause the contract, change a goal, or open the
 - **Check the proof.** Every photo and video has its fingerprint in the contract. Your browser compares them again each time.
 - **Give, and take it back.** With a wallet and free test ETH you can walk through both endings.
 
-![The last part of the home page: an astronaut made of light stands on the Moon and looks at the Earth](docs/moon.jpg)
+![The last part of the home page: an astronaut made of light stands on the Moon and looks at the Earth](docs/moon.webp)
 
 ## What is stored where, and why
 
