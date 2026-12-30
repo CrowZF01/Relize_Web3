@@ -39,11 +39,20 @@ export default function Bumi({ kampanye, fokus, pesan, peran }) {
   const catatan = useRef({ dahulu: '', globe: false, titik: null, aktif });
   catatan.current.aktif = aktif;
 
-  const posisi = () => {
+  // Ukurannya diingat, karena posisi() dipanggil setiap kali halaman digulir
+  const ukuran = useRef(null);
+  const ukur = () => {
     const c = cerita.current;
-    return c ? Math.min(1, Math.max(0, -c.getBoundingClientRect().top / Math.max(1, c.offsetHeight - window.innerHeight))) : 0;
+    const mula = c.offsetTop;
+    ukuran.current = { mula, jarak: Math.max(1, c.offsetHeight - window.innerHeight), lebar: foto.current.querySelector('.bingkai-foto').offsetWidth, tali: foto.current.querySelector('.tali').offsetHeight };
   };
-  const keGlobe = (behavior) => window.scrollTo({ top: cerita.current.offsetTop + cerita.current.offsetHeight - window.innerHeight, behavior: tenang() ? 'instant' : behavior });
+  const ukurKini = () => { if (!ukuran.current) ukur(); return ukuran.current; };
+  const posisi = () => {
+    if (!cerita.current) return 0;
+    const { mula, jarak } = ukurKini();
+    return Math.min(1, Math.max(0, (window.scrollY - mula) / jarak));
+  };
+  const keGlobe = (behavior) => { ukur(); window.scrollTo({ top: ukuran.current.mula + ukuran.current.jarak, behavior: tenang() ? 'instant' : behavior }); };
 
   // Dipanggil setiap gambar, jadi mengubah gayanya langsung tanpa lewat React
   function aturBabak(p, d) {
@@ -77,7 +86,7 @@ export default function Bumi({ kampanye, fokus, pesan, peran }) {
       ];
     },
     saatPembuka(detik) { if (detik > 3.35) { setTerbuka(true); ingat.simpan(); } },
-    ukuranFoto: () => ({ lebar: foto.current.querySelector('.bingkai-foto').offsetWidth, tali: foto.current.querySelector('.tali').offsetHeight }),
+    ukuranFoto: ukurKini,
     saatFoto(ada, i) {
       const k = kampanye[i];
       const gambar = foto.current.querySelector('img');
@@ -94,7 +103,7 @@ export default function Bumi({ kampanye, fokus, pesan, peran }) {
         const gaya = foto.current.style;
         gaya.transform = `translate(${titik.x.toFixed(1)}px,${titik.y.toFixed(1)}px)`;
         // Foto tidak boleh menyentuh menu di atasnya, sependek apa pun layarnya
-        const muat = `${Math.round(Math.max(150, (titik.y - foto.current.querySelector('.tali').offsetHeight - (layarKecil() ? 74 : 100)) * 1.5))}px`;
+        const muat = `${Math.round(Math.max(150, (titik.y - ukurKini().tali - (layarKecil() ? 74 : 100)) * 1.5))}px`;
         if (d > 0.97 && gaya.getPropertyValue('--muat') !== muat) gaya.setProperty('--muat', muat);
       }
       if (p > 0.55 !== catatan.current.globe) {
@@ -150,18 +159,21 @@ export default function Bumi({ kampanye, fokus, pesan, peran }) {
       if (!cerita.current) return;      // halamannya sudah dilepas
       const p = posisi();
       if (bumi.current) bumi.current.gulir(p); else aturBabak(p, 0);
-      const c = cerita.current;
-      kepala.classList.toggle('digulir', window.scrollY > c.offsetTop + c.offsetHeight - window.innerHeight + 24);
+      const { mula, jarak } = ukurKini();
+      kepala.classList.toggle('digulir', window.scrollY > mula + jarak + 24);
     };
     const lewati = () => bumi.current?.lewati();
     const henti = new AbortController();
     const pilihan = { passive: true, signal: henti.signal };
     window.addEventListener('scroll', gulir, pilihan);
+    window.addEventListener('resize', () => { ukuran.current = null; }, pilihan);
+    const pengukur = new ResizeObserver(() => { ukuran.current = null; });
+    [cerita.current, foto.current.querySelector('.bingkai-foto'), foto.current.querySelector('.tali')].forEach((x) => pengukur.observe(x));
     for (const n of ['pointerdown', 'keydown', 'wheel']) window.addEventListener(n, lewati, pilihan);
     gulir();
     if (ingat.sudah() || indeksFokus >= 0) setTerbuka(true);
     const cadangan = setTimeout(() => setTerbuka(true), 9000);       // kalau jaringan lambat, teksnya tidak ikut menunggu
-    return () => { henti.abort(); clearTimeout(cadangan); };
+    return () => { henti.abort(); pengukur.disconnect(); clearTimeout(cadangan); };
     // Cukup dipasang sekali: semua yang dibacanya berupa ref
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);

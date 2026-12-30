@@ -23,7 +23,7 @@ export default function Bulan({ mendarat = false, tempat = '' }) {
       buatBumiKecil(canvas, { diam: tenang(), signal: henti.signal })
         .then((h) => { hentikan = h; if (h) canvas.dataset.siap = ''; else canvas.remove(); })
         .catch(() => canvas.remove());
-    }, { rootMargin: '600px 0px' });
+    }, { rootMargin: '1100px 0px' });
     dekat.observe(e);
     return () => { henti.abort(); dekat.disconnect(); hentikan?.(); canvas.remove(); };
   }, []);

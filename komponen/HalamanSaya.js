@@ -1,11 +1,12 @@
 'use client';
 
-import { useCallback, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { inti, pakaiDompet, pesanGalat, sambungkan } from '@/lib/dompet';
 import { keteranganKartu, tanggalJakarta, uang } from '@/lib/format';
-import { linkAlamat, pendek, PENYELENGGARA_CONTOH } from '@/lib/kontrak';
+import { PENYELENGGARA_CONTOH } from '@/lib/kontrak';
 import { ID_BARU, samaAlamat } from '@/lib/proyek';
+import AkunDipakai from './AkunDipakai';
 import Bulan from './Bulan';
 import Nyala from './Nyala';
 
@@ -34,18 +35,15 @@ export default function HalamanSaya({ dikenal }) {
   const { alamat } = pakaiDompet();
   const [semua, setSemua] = useState(null);
   const [galat, setGalat] = useState(null);
+  const [gagal, setGagal] = useState(false);
 
-  const muat = useCallback(() => {
-    setGalat(null);
-    return inti().then((m) => m.semuaUntuk(alamat));
-  }, [alamat]);
   useEffect(() => {
     setSemua(null);
-    if (!alamat) return undefined;
+    if (!alamat || gagal) return undefined;
     let masih = true;
-    muat().then((x) => { if (masih) setSemua(x); }).catch((e) => { if (masih) setGalat(pesanGalat(e)); });
+    inti().then((m) => m.semuaUntuk(alamat)).then((x) => { if (masih) setSemua(x); }).catch((e) => { console.warn('Sepolia:', e.shortMessage ?? e.message); if (masih) setGagal(true); });
     return () => { masih = false; };
-  }, [alamat, muat]);
+  }, [alamat, gagal]);
 
   if (!alamat) {
     return (
@@ -72,7 +70,7 @@ export default function HalamanSaya({ dikenal }) {
       <div className="kepala-saya">
         <div className="detail-judul">
           <Nyala tag="h1" langsung teks="Your page" />
-          <p>Read live from the contract for <a href={linkAlamat(alamat)} target="_blank" rel="noreferrer">{pendek(alamat)}</a>.</p>
+          <AkunDipakai awalan="Read live from the contract for" />
         </div>
         {semua && (
           <dl className="ringkasan">
@@ -82,8 +80,9 @@ export default function HalamanSaya({ dikenal }) {
           </dl>
         )}
       </div>
-      <div role="alert">{galat && <p className="galat">{galat}</p>}</div>
-      {!semua && !galat && <p className="ket" role="status">Reading the contract…</p>}
+      <div role="alert">{gagal && <p className="galat">The test network is not answering right now, so we cannot show your gifts. They are safe in the contract.</p>}</div>
+      {gagal && <button type="button" className="tombol" onClick={() => setGagal(false)}>Try again</button>}
+      {!semua && !gagal && <p className="ket" role="status">Reading the contract…</p>}
       {semua && (
         <>
           <section>

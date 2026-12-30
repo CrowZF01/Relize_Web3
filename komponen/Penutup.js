@@ -33,17 +33,30 @@ export default function Penutup() {
     let nomor = 0;
     let [kini, bit] = [null, null];             // nilai yang tergambar, mengejar posisi gulir supaya geraknya halus
     const batasi = (x) => Math.min(1, Math.max(0, x));
-    const gambar = () => {
+    let lalu = 0;
+    const tertulis = [];                        // yang sudah tertulis di tiap kata, supaya hanya yang berubah yang digambar ulang
+    const gambar = (ms) => {
+      // Mengikuti waktu, jadi sama halusnya di layar 60 maupun 120 Hz
+      const kejar = 1 - Math.exp(-Math.min(0.05, lalu ? (ms - lalu) / 1000 : 1 / 60) * 9);
+      lalu = ms;
       const h = window.innerHeight;
       const a = kalimat.getBoundingClientRect();
       const b = ajakan.getBoundingClientRect();
       const tujuKata = batasi((h * 0.88 - a.top) / (a.height + h * 0.34));
       const tujuBit = batasi((h - b.top) / Math.min(b.height, h));
-      kini = kini === null ? tujuKata : kini + (tujuKata - kini) * 0.14;
-      bit = bit === null ? tujuBit : bit + (tujuBit - bit) * 0.14;
-      kata.forEach((k, i) => { const n = kini * (kata.length + 7) - i; k.style.opacity = (0.16 + 0.84 * batasi(n)).toFixed(3); k.style.setProperty('--putih', `${Math.round(batasi((n - 0.6) / 3.5) * 100)}%`); });
+      kini = kini === null ? tujuKata : kini + (tujuKata - kini) * kejar;
+      bit = bit === null ? tujuBit : bit + (tujuBit - bit) * kejar;
+      kata.forEach((k, i) => {
+        const n = kini * (kata.length + 7) - i;
+        const [terang, putih] = [(0.16 + 0.84 * batasi(n)).toFixed(3), `${Math.round(batasi((n - 0.6) / 3.5) * 100)}%`];
+        if (tertulis[i] === terang + putih) return;
+        tertulis[i] = terang + putih;
+        k.style.opacity = terang;
+        k.style.setProperty('--putih', putih);
+      });
       ajakan.style.setProperty('--terbit', (1 - (1 - bit) ** 2).toFixed(4));
       nomor = Math.abs(tujuKata - kini) + Math.abs(tujuBit - bit) > 0.0008 ? requestAnimationFrame(gambar) : 0;
+      if (!nomor) lalu = 0;
     };
     const bangun = () => { if (!nomor) nomor = requestAnimationFrame(gambar); };
     // Hanya bekerja selama bagiannya dekat dengan layar

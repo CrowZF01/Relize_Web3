@@ -647,10 +647,19 @@
 }
 
 .lampu {
+  position: relative;
   display: inline-block;
   width: 9px;
   height: 9px;
   margin-right: 9px;
+  border-radius: 50%;
+  background: var(--j);
+}
+
+.lampu::after {
+  content: "";
+  position: absolute;
+  inset: 0;
   border-radius: 50%;
   background: var(--j);
   animation: lampu 2s infinite;
@@ -662,12 +671,13 @@
 
 @keyframes lampu {
   from {
-    box-shadow: 0 0 0 0 var(--j);
+    opacity: 0.8;
   }
 
   70%,
   to {
-    box-shadow: 0 0 0 10px transparent;
+    opacity: 0;
+    transform: scale(3.2);
   }
 }
 
@@ -738,6 +748,17 @@
 
 .tombol-teks:hover {
   text-decoration-color: currentColor;
+}
+
+.akun-dipakai {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 18px;
+
+  a {
+    white-space: nowrap;
+  }
 }
 
 /* Bagian pemilik dompet, di bawah formulir memberi */
@@ -1388,8 +1409,7 @@
 
 .terbang-ke-bumi {
   position: absolute;
-  left: var(--mx);
-  top: calc(var(--cakrawala) - var(--astronot) * 0.45);
+  inset: 0;
   opacity: 0;
   animation: ke-bumi 1.15s cubic-bezier(0.5, 0, 0.75, 0.6) var(--terbang) both;
 }
@@ -1522,8 +1542,7 @@
 
 @keyframes ke-bumi {
   0% {
-    left: var(--mx);
-    top: calc(var(--cakrawala) - var(--astronot) * 0.45);
+    translate: var(--mx) calc(var(--cakrawala) - var(--astronot) * 0.45);
     opacity: 0;
   }
 
@@ -1533,10 +1552,8 @@
   }
 
   100% {
-    left: calc(var(--bx) - 1.1vw);
-    top: calc(var(--by) + 1.1vw);
+    translate: calc(var(--bx) - 1.1vw) calc(var(--by) + 1.1vw);
     opacity: 0;
-    transform: scale(0.3);
   }
 }
 
@@ -1694,7 +1711,6 @@
 
 @keyframes mengalir {
   from {
-    background-position: 50% 0;
     opacity: 0;
   }
 
@@ -1705,7 +1721,7 @@
 
   85%,
   to {
-    background-position: 50% 100%;
+    transform: translateY(calc(100% - 10px));
     opacity: 0;
   }
 }

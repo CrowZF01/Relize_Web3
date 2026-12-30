@@ -47,7 +47,7 @@ export default function AlurHadiah() {
           canvas.remove();
           setAda3d(false);
         });
-    }, { rootMargin: '700px 0px' });
+    }, { rootMargin: '1300px 0px' });
     dekat.observe(e);
     const kursor = (ev) => {
       if (ev.pointerType !== 'mouse') return;

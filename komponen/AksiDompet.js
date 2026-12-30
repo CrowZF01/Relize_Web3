@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { inti, pakaiDompet, pesanGalat, sambungkan, tandaTangani } from '@/lib/dompet';
 import { uang } from '@/lib/format';
 import { bolehCair, bolehKeluar, cairBerikut, keadaan } from '@/lib/tahap';
+import AkunDipakai from './AkunDipakai';
 import KirimBukti from './KirimBukti';
 import { pakaiTransaksi } from './pakaiTransaksi';
 
@@ -54,6 +55,7 @@ export default function AksiDompet({ r, saatBerubah }) {
   }
   return (
     <div className="dompet">
+      <AkunDipakai />
       {kembali > 0 && <p className="beri-hasil" role="status">{uang(kembali)} is back in your wallet.</p>}
       {milik?.beri > 0 && (
         <section>
