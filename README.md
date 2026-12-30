@@ -145,7 +145,7 @@ The heavy parts adapt to the device: the sky is drawn at a quarter of the size, 
 
 ## Who made it
 
-Felix Benedictus Setiawan ([@CrowZF01](https://github.com/CrowZF01)), Informatics student in Yogyakarta, Indonesia. Relize started as a PHP and MySQL website and was rebuilt around a contract.
+Felix Benedictus Setiawan ([@CrowZF01](https://github.com/CrowZF01)), Informatics student in Yogyakarta, Indonesia. Relize started as a PHP and MySQL website, a team project with Arvin and Devon, and was rebuilt around a contract.
 
 ## Credits
 
